@@ -1,0 +1,662 @@
+{
+  "started": "2026-12-12T19:43:18+00:00",
+  "machine": "Windows-11-10.0.26300-SP0",
+  "settle_seconds": 20,
+  "docker": "Docker version 29.1.3, build f52814d",
+  "baseline": {
+    "home_page": true,
+    "list_products": true,
+    "product_detail": true,
+    "recommendations": true,
+    "ads": true,
+    "currency_list": true,
+    "add_to_cart": true,
+    "view_cart": true,
+    "shipping_quote": true,
+    "product_image": true,
+    "flag_admin_ui": true,
+    "checkout": true
+  },
+  "outage": {
+    "accounting": {
+      "journeys": {
+        "home_page": true,
+        "list_products": true,
+        "product_detail": true,
+        "recommendations": true,
+        "ads": true,
+        "currency_list": true,
+        "add_to_cart": true,
+        "view_cart": true,
+        "shipping_quote": true,
+        "product_image": true,
+        "flag_admin_ui": true,
+        "checkout": true
+      },
+      "failed": [],
+      "other_containers_not_running": [],
+      "recovery_seconds": 0.6
+    },
+    "ad": {
+      "journeys": {
+        "home_page": true,
+        "list_products": true,
+        "product_detail": true,
+        "recommendations": true,
+        "ads": false,
+        "currency_list": true,
+        "add_to_cart": true,
+        "view_cart": true,
+        "shipping_quote": true,
+        "product_image": true,
+        "flag_admin_ui": true,
+        "checkout": true
+      },
+      "failed": [
+        "ads"
+      ],
+      "other_containers_not_running": [],
+      "recovery_seconds": 11.8
+    },
+    "astronomy-db": {
+      "journeys": {
+        "home_page": true,
+        "list_products": false,
+        "product_detail": false,
+        "recommendations": false,
+        "ads": true,
+        "currency_list": true,
+        "add_to_cart": true,
+        "view_cart": false,
+        "shipping_quote": true,
+        "product_image": true,
+        "flag_admin_ui": true,
+        "checkout": false
+      },
+      "failed": [
+        "checkout",
+        "list_products",
+        "product_detail",
+        "recommendations",
+        "view_cart"
+      ],
+      "other_containers_not_running": [],
+      "recovery_seconds": 9.5
+    },
+    "cart": {
+      "journeys": {
+        "home_page": true,
+        "list_products": true,
+        "product_detail": true,
+        "recommendations": true,
+        "ads": true,
+        "currency_list": true,
+        "add_to_cart": false,
+        "view_cart": false,
+        "shipping_quote": true,
+        "product_image": true,
+        "flag_admin_ui": true,
+        "checkout": false
+      },
+      "failed": [
+        "add_to_cart",
+        "checkout",
+        "view_cart"
+      ],
+      "other_containers_not_running": [],
+      "recovery_seconds": 6.5
+    },
+    "checkout": {
+      "journeys": {
+        "home_page": true,
+        "list_products": true,
+        "product_detail": true,
+        "recommendations": true,
+        "ads": true,
+        "currency_list": true,
+        "add_to_cart": true,
+        "view_cart": true,
+        "shipping_quote": true,
+        "product_image": true,
+        "flag_admin_ui": true,
+        "checkout": false
+      },
+      "failed": [
+        "checkout"
+      ],
+      "other_containers_not_running": [],
+      "recovery_seconds": 9.5
+    },
+    "currency": {
+      "journeys": {
+        "home_page": true,
+        "list_products": true,
+        "product_detail": true,
+        "recommendations": true,
+        "ads": true,
+        "currency_list": false,
+        "add_to_cart": true,
+        "view_cart": true,
+        "shipping_quote": false,
+        "product_image": true,
+        "flag_admin_ui": true,
+        "checkout": false
+      },
+      "failed": [
+        "checkout",
+        "currency_list",
+        "shipping_quote"
+      ],
+      "other_containers_not_running": [],
+      "recovery_seconds": 23.1
+    },
+    "email": {
+      "journeys": {
+        "home_page": true,
+        "list_products": true,
+        "product_detail": true,
+        "recommendations": true,
+        "ads": true,
+        "currency_list": true,
+        "add_to_cart": true,
+        "view_cart": true,
+        "shipping_quote": true,
+        "product_image": true,
+        "flag_admin_ui": true,
+        "checkout": true
+      },
+      "failed": [],
+      "other_containers_not_running": [],
+      "recovery_seconds": 0.6
+    },
+    "flagd": {
+      "journeys": {
+        "home_page": true,
+        "list_products": true,
+        "product_detail": true,
+        "recommendations": true,
+        "ads": true,
+        "currency_list": true,
+        "add_to_cart": false,
+        "view_cart": false,
+        "shipping_quote": true,
+        "product_image": true,
+        "flag_admin_ui": true,
+        "checkout": false
+      },
+      "failed": [
+        "add_to_cart",
+        "checkout",
+        "view_cart"
+      ],
+      "other_containers_not_running": [],
+      "recovery_seconds": 19.5
+    },
+    "flagd-ui": {
+      "journeys": {
+        "home_page": true,
+        "list_products": true,
+        "product_detail": true,
+        "recommendations": true,
+        "ads": true,
+        "currency_list": true,
+        "add_to_cart": true,
+        "view_cart": true,
+        "shipping_quote": true,
+        "product_image": true,
+        "flag_admin_ui": false,
+        "checkout": true
+      },
+      "failed": [
+        "flag_admin_ui"
+      ],
+      "other_containers_not_running": [],
+      "recovery_seconds": 6.2
+    },
+    "fraud-detection": {
+      "journeys": {
+        "home_page": true,
+        "list_products": true,
+        "product_detail": true,
+        "recommendations": true,
+        "ads": true,
+        "currency_list": true,
+        "add_to_cart": true,
+        "view_cart": true,
+        "shipping_quote": true,
+        "product_image": true,
+        "flag_admin_ui": true,
+        "checkout": true
+      },
+      "failed": [],
+      "other_containers_not_running": [],
+      "recovery_seconds": 0.6
+    },
+    "frontend": {
+      "journeys": {
+        "home_page": false,
+        "list_products": false,
+        "product_detail": false,
+        "recommendations": false,
+        "ads": false,
+        "currency_list": false,
+        "add_to_cart": false,
+        "view_cart": false,
+        "shipping_quote": false,
+        "product_image": true,
+        "flag_admin_ui": true,
+        "checkout": false
+      },
+      "failed": [
+        "add_to_cart",
+        "ads",
+        "checkout",
+        "currency_list",
+        "home_page",
+        "list_products",
+        "product_detail",
+        "recommendations",
+        "shipping_quote",
+        "view_cart"
+      ],
+      "other_containers_not_running": [],
+      "recovery_seconds": 6.4
+    },
+    "frontend-proxy": {
+      "journeys": {
+        "home_page": false,
+        "list_products": false,
+        "product_detail": false,
+        "recommendations": false,
+        "ads": false,
+        "currency_list": false,
+        "add_to_cart": false,
+        "view_cart": false,
+        "shipping_quote": false,
+        "product_image": false,
+        "flag_admin_ui": false,
+        "checkout": false
+      },
+      "failed": [
+        "add_to_cart",
+        "ads",
+        "checkout",
+        "currency_list",
+        "flag_admin_ui",
+        "home_page",
+        "list_products",
+        "product_detail",
+        "product_image",
+        "recommendations",
+        "shipping_quote",
+        "view_cart"
+      ],
+      "other_containers_not_running": [],
+      "recovery_seconds": 11.4
+    },
+    "image-provider": {
+      "journeys": {
+        "home_page": true,
+        "list_products": true,
+        "product_detail": true,
+        "recommendations": true,
+        "ads": true,
+        "currency_list": true,
+        "add_to_cart": true,
+        "view_cart": true,
+        "shipping_quote": true,
+        "product_image": false,
+        "flag_admin_ui": true,
+        "checkout": true
+      },
+      "failed": [
+        "product_image"
+      ],
+      "other_containers_not_running": [],
+      "recovery_seconds": 0.7
+    },
+    "kafka": {
+      "journeys": {
+        "home_page": true,
+        "list_products": true,
+        "product_detail": true,
+        "recommendations": true,
+        "ads": true,
+        "currency_list": true,
+        "add_to_cart": true,
+        "view_cart": true,
+        "shipping_quote": true,
+        "product_image": true,
+        "flag_admin_ui": true,
+        "checkout": true
+      },
+      "failed": [],
+      "other_containers_not_running": [],
+      "recovery_seconds": 0.7
+    },
+    "load-generator": {
+      "journeys": {
+        "home_page": true,
+        "list_products": true,
+        "product_detail": true,
+        "recommendations": true,
+        "ads": true,
+        "currency_list": true,
+        "add_to_cart": true,
+        "view_cart": true,
+        "shipping_quote": true,
+        "product_image": true,
+        "flag_admin_ui": true,
+        "checkout": true
+      },
+      "failed": [],
+      "other_containers_not_running": [],
+      "recovery_seconds": 0.5
+    },
+    "payment": {
+      "journeys": {
+        "home_page": true,
+        "list_products": true,
+        "product_detail": true,
+        "recommendations": true,
+        "ads": true,
+        "currency_list": true,
+        "add_to_cart": true,
+        "view_cart": true,
+        "shipping_quote": true,
+        "product_image": true,
+        "flag_admin_ui": true,
+        "checkout": false
+      },
+      "failed": [
+        "checkout"
+      ],
+      "other_containers_not_running": [],
+      "recovery_seconds": 6.1
+    },
+    "product-catalog": {
+      "journeys": {
+        "home_page": true,
+        "list_products": false,
+        "product_detail": false,
+        "recommendations": false,
+        "ads": true,
+        "currency_list": true,
+        "add_to_cart": true,
+        "view_cart": false,
+        "shipping_quote": true,
+        "product_image": true,
+        "flag_admin_ui": true,
+        "checkout": false
+      },
+      "failed": [
+        "checkout",
+        "list_products",
+        "product_detail",
+        "recommendations",
+        "view_cart"
+      ],
+      "other_containers_not_running": [],
+      "recovery_seconds": 11.7
+    },
+    "quote": {
+      "journeys": {
+        "home_page": true,
+        "list_products": true,
+        "product_detail": true,
+        "recommendations": true,
+        "ads": true,
+        "currency_list": true,
+        "add_to_cart": true,
+        "view_cart": true,
+        "shipping_quote": false,
+        "product_image": true,
+        "flag_admin_ui": true,
+        "checkout": false
+      },
+      "failed": [
+        "checkout",
+        "shipping_quote"
+      ],
+      "other_containers_not_running": [],
+      "recovery_seconds": 0.7
+    },
+    "recommendation": {
+      "journeys": {
+        "home_page": true,
+        "list_products": true,
+        "product_detail": true,
+        "recommendations": false,
+        "ads": true,
+        "currency_list": true,
+        "add_to_cart": true,
+        "view_cart": true,
+        "shipping_quote": true,
+        "product_image": true,
+        "flag_admin_ui": true,
+        "checkout": true
+      },
+      "failed": [
+        "recommendations"
+      ],
+      "other_containers_not_running": [],
+      "recovery_seconds": 32.9
+    },
+    "shipping": {
+      "journeys": {
+        "home_page": true,
+        "list_products": true,
+        "product_detail": true,
+        "recommendations": true,
+        "ads": true,
+        "currency_list": true,
+        "add_to_cart": true,
+        "view_cart": true,
+        "shipping_quote": false,
+        "product_image": true,
+        "flag_admin_ui": true,
+        "checkout": false
+      },
+      "failed": [
+        "checkout",
+        "shipping_quote"
+      ],
+      "other_containers_not_running": [],
+      "recovery_seconds": 0.5
+    },
+    "valkey-cart": {
+      "journeys": {
+        "home_page": true,
+        "list_products": true,
+        "product_detail": true,
+        "recommendations": true,
+        "ads": true,
+        "currency_list": true,
+        "add_to_cart": false,
+        "view_cart": false,
+        "shipping_quote": true,
+        "product_image": true,
+        "flag_admin_ui": true,
+        "checkout": false
+      },
+      "failed": [
+        "add_to_cart",
+        "checkout",
+        "view_cart"
+      ],
+      "other_containers_not_running": [],
+      "recovery_seconds": 1.5
+    }
+  },
+  "flags": {
+    "adFailure": {
+      "variant": "on",
+      "journeys": {
+        "home_page": true,
+        "list_products": true,
+        "product_detail": true,
+        "recommendations": true,
+        "ads": true,
+        "currency_list": true,
+        "add_to_cart": true,
+        "view_cart": true,
+        "shipping_quote": true,
+        "product_image": true,
+        "flag_admin_ui": true,
+        "checkout": true
+      },
+      "failed": []
+    },
+    "cartFailure": {
+      "variant": "100%",
+      "journeys": {
+        "home_page": true,
+        "list_products": true,
+        "product_detail": true,
+        "recommendations": true,
+        "ads": true,
+        "currency_list": true,
+        "add_to_cart": true,
+        "view_cart": true,
+        "shipping_quote": true,
+        "product_image": true,
+        "flag_admin_ui": true,
+        "checkout": false
+      },
+      "failed": [
+        "checkout"
+      ]
+    },
+    "paymentFailure": {
+      "variant": "100%",
+      "journeys": {
+        "home_page": true,
+        "list_products": true,
+        "product_detail": true,
+        "recommendations": true,
+        "ads": true,
+        "currency_list": true,
+        "add_to_cart": true,
+        "view_cart": true,
+        "shipping_quote": true,
+        "product_image": true,
+        "flag_admin_ui": true,
+        "checkout": false
+      },
+      "failed": [
+        "checkout"
+      ]
+    },
+    "paymentUnreachable": {
+      "variant": "on",
+      "journeys": {
+        "home_page": true,
+        "list_products": true,
+        "product_detail": true,
+        "recommendations": true,
+        "ads": true,
+        "currency_list": true,
+        "add_to_cart": true,
+        "view_cart": true,
+        "shipping_quote": true,
+        "product_image": true,
+        "flag_admin_ui": true,
+        "checkout": false
+      },
+      "failed": [
+        "checkout"
+      ]
+    },
+    "productCatalogFailure": {
+      "variant": "on",
+      "journeys": {
+        "home_page": true,
+        "list_products": true,
+        "product_detail": true,
+        "recommendations": true,
+        "ads": true,
+        "currency_list": true,
+        "add_to_cart": true,
+        "view_cart": true,
+        "shipping_quote": true,
+        "product_image": true,
+        "flag_admin_ui": true,
+        "checkout": true
+      },
+      "failed": []
+    },
+    "recommendationCacheFailure": {
+      "variant": "on",
+      "journeys": {
+        "home_page": true,
+        "list_products": true,
+        "product_detail": true,
+        "recommendations": true,
+        "ads": true,
+        "currency_list": true,
+        "add_to_cart": true,
+        "view_cart": true,
+        "shipping_quote": true,
+        "product_image": true,
+        "flag_admin_ui": true,
+        "checkout": true
+      },
+      "failed": []
+    },
+    "kafkaQueueProblems": {
+      "variant": "5sec",
+      "journeys": {
+        "home_page": true,
+        "list_products": true,
+        "product_detail": true,
+        "recommendations": true,
+        "ads": true,
+        "currency_list": true,
+        "add_to_cart": true,
+        "view_cart": true,
+        "shipping_quote": true,
+        "product_image": true,
+        "flag_admin_ui": true,
+        "checkout": true
+      },
+      "failed": []
+    },
+    "kafkaConsumerDead": {
+      "variant": "on",
+      "journeys": {
+        "home_page": true,
+        "list_products": true,
+        "product_detail": true,
+        "recommendations": true,
+        "ads": true,
+        "currency_list": true,
+        "add_to_cart": true,
+        "view_cart": true,
+        "shipping_quote": true,
+        "product_image": true,
+        "flag_admin_ui": true,
+        "checkout": true
+      },
+      "failed": []
+    },
+    "imageSlowLoad": {
+      "variant": "10sec",
+      "journeys": {
+        "home_page": true,
+        "list_products": true,
+        "product_detail": true,
+        "recommendations": true,
+        "ads": true,
+        "currency_list": true,
+        "add_to_cart": true,
+        "view_cart": true,
+        "shipping_quote": true,
+        "product_image": true,
+        "flag_admin_ui": true,
+        "checkout": true
+      },
+      "failed": []
+    }
+  },
+  "finished": "2026-12-12T20:15:09+00:00"
+}

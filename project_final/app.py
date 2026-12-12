@@ -62,6 +62,7 @@ elif page == "New design analysis":
     exclude = st.selectbox("Exclude benchmark from training (if analyzing a known system)", ["None"] + list(SYSTEMS.values()))
     quick = st.checkbox("Quick demo training (not full benchmark quality)", value=True)
     st.info("Live document extraction requires a working local .env. Uploaded design text is sent to the configured LLM provider. Do not upload confidential designs.")
+    generate_advice = st.checkbox("Generate LLM mitigation advice (requires API key)", value=False)
     if st.button("Analyze", type="primary", disabled=selected is None and upload is None):
         name = "ui_" + uuid.uuid4().hex[:12]
         with tempfile.TemporaryDirectory() as tmp:
@@ -83,6 +84,12 @@ elif page == "New design analysis":
                 else:
                     st.session_state["last_result"] = (name, quick)
                     st.success("Analysis complete")
+                    if generate_advice:
+                        advice_result = subprocess.run([sys.executable, str(ROOT / "src/new_advice.py"), name], cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=300)
+                        if advice_result.returncode:
+                            st.warning("Prediction saved, but advice generation failed. Check your API configuration.")
+                        else:
+                            st.success("Mitigation advice saved")
                 with st.expander("Execution log"):
                     st.code(result.stdout + "\n" + result.stderr)
             except subprocess.TimeoutExpired:
@@ -96,6 +103,11 @@ elif page == "New design analysis":
             table(df)
             st.download_button("Download risk report", path.read_bytes(), file_name="risk_report.csv", mime="text/csv")
         show_image(ROOT / "figures/predictions" / f"{name}.png")
+        advice_path = ROOT / "results/predictions" / f"advice_{name}.md"
+        if advice_path.exists():
+            st.subheader("LLM mitigation advice")
+            st.markdown(advice_path.read_text(encoding="utf-8"))
+            st.download_button("Download advice", advice_path.read_bytes(), file_name="mitigation_advice.md", mime="text/markdown")
 elif page == "Research results":
     st.subheader("Full saved benchmark results")
     summary = read_json(FINAL / "summary.json")

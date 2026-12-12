@@ -17,14 +17,13 @@ runs with `python run_final.py`.
    dependencies that source code shows to be soft.
 4. **Risk models.** A random forest on node features only (no graph), a
    2-layer GCN, GIN (an ablation) and GraphGPS (GIN + 4-head global attention,
-   random-walk encoding). Inputs are component attributes only, never graph
-   metrics, so the label cannot leak. Leave-one-system-out, 5 seeds.
+   random-walk encoding). Node attributes exclude explicit graph metrics and target labels; GraphGPS also uses graph-derived structural encoding. Leave-one-system-out, 5 seeds.
 5. **Risk tiers.** K-means on GraphGPS node embeddings (high, medium, low).
 6. **Risk report for a new design.** `src/predict.py` takes a design
    document (or an existing extraction), builds the graph, and ranks every
    component with a GraphGPS model trained on the other systems.
 7. **Design advice.** An LLM drafts plain-English advice from a numbered
-   evidence file; a deterministic checker verifies every claim against it.
+   evidence file; a deterministic checker verifies supported citation and claim fields; it does not establish semantic correctness.
 8. **Reality check.** A fault-injection kit stops each Astronomy Shop
    component (and switches on its built-in failure flags) and compares what
    really breaks with the predictions. Runs on a laptop with Docker.
@@ -112,8 +111,7 @@ python run_final.py --quick    # under a minute; smoke test, writes to results/f
 It runs the midterm pipeline, scores all extractions, rebuilds ground truth
 and the component catalogue, trains and evaluates the models, makes the
 figures, makes an example risk report, checks the saved advice drafts, and
-runs the tests (`87 passed`; a test that needs a repository you have not
-cloned is skipped).
+runs the tests. Latest reported local run: 82 passed, 5 skipped. Quick mode trains reduced models separately but downstream analyses use saved full-run results.
 Seeds are fixed. Results can differ in the last digit on another machine or
 PyTorch version.
 
@@ -144,12 +142,19 @@ python src/advice.py draft --system astronomy_shop               # advice via LL
 
 See `fault_injection/README.md`. Then `python src/fault_analysis.py`.
 
-### 6. SME review (needs you)
+### 6. Saved empirical and supplementary evaluation
 
-`results/final/sme_review.csv` lists every Online Boutique and Astronomy Shop
-component with the model's tier. Fill the `sme_tier` column (high, medium,
-low) with your own judgement, ideally before looking at the model columns,
-then run `python src/sme_review.py score`.
+```bash
+python src/fault_analysis.py
+python src/ai_review.py
+python -m pytest -q tests
+```
+
+The original fault evidence is committed. The Astronomy Shop experiment tested 21 component outages and nine feature flags, with all 12 baseline journeys passing. Hard-edge simulation achieved Spearman 0.556 against observed journey impact, GIN 0.449 and GraphGPS 0.435. These measure a different target from simulated structural labels.
+
+The non-blind AI assessment covers 33 components. GraphGPS agreement was 57.58% (kappa 0.347, macro F1 0.509); structural simulation agreement was 51.52% (kappa 0.221, macro F1 0.397). This is supplementary agreement, not independent expert validation. Comparison tiers are a saved snapshot.
+
+Independent human SME review and arbitrary repository scanning are out of scope. The optional SME script is retained for future research, not called by the final runner. See [FINAL_FINDINGS.md](FINAL_FINDINGS.md).
 
 ## Layout
 
@@ -187,6 +192,7 @@ validation_log.md           test inputs, expected vs actual, fixes
 | `src/predict.py` | risk report for a new design document or extraction |
 | `src/tier_comparison.py` | embedding tiers vs tiers from the predicted score |
 | `src/fault_analysis.py` | compares real outages with predictions |
-| `src/sme_review.py` | SME review sheet and score |
+| `src/ai_review.py` | supplementary non-blind AI agreement |
+| `src/sme_review.py` | optional future human review tooling |
 | `fault_injection/run_faults.py` | stops components / flips failure flags on the real shop |
 | `run_final.py` | runs everything end to end |

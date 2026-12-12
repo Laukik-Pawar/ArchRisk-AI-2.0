@@ -1,0 +1,115 @@
+{
+  "components_tested": 21,
+  "journeys": 12,
+  "baseline_all_pass": true,
+  "observed_impact": {
+    "accounting": 0.0,
+    "ad": 0.08333333333333333,
+    "astronomy-db": 0.4166666666666667,
+    "cart": 0.25,
+    "checkout": 0.08333333333333333,
+    "currency": 0.25,
+    "email": 0.0,
+    "flagd": 0.25,
+    "flagd-ui": 0.08333333333333333,
+    "fraud-detection": 0.0,
+    "frontend": 0.8333333333333334,
+    "frontend-proxy": 1.0,
+    "image-provider": 0.08333333333333333,
+    "kafka": 0.0,
+    "load-generator": 0.0,
+    "payment": 0.08333333333333333,
+    "product-catalog": 0.4166666666666667,
+    "quote": 0.16666666666666666,
+    "recommendation": 0.08333333333333333,
+    "shipping": 0.16666666666666666,
+    "valkey-cart": 0.25
+  },
+  "agreement_with_observed": {
+    "label_all_edges": {
+      "spearman": 0.341,
+      "top5_jaccard": 0.4
+    },
+    "label_hard_only": {
+      "spearman": 0.556,
+      "top5_jaccard": 0.455
+    },
+    "composite": {
+      "spearman": 0.414,
+      "top5_jaccard": 0.444
+    },
+    "in_degree": {
+      "spearman": 0.385,
+      "top5_jaccard": 0.4
+    },
+    "random_forest": {
+      "spearman": -0.064,
+      "top5_jaccard": 0.182
+    },
+    "gcn": {
+      "spearman": 0.224,
+      "top5_jaccard": 0.3
+    },
+    "gin": {
+      "spearman": 0.449,
+      "top5_jaccard": 0.444
+    },
+    "graphgps": {
+      "spearman": 0.435,
+      "top5_jaccard": 0.444
+    }
+  },
+  "soft_edge_checks": {
+    "flagd": {
+      "journeys_that_should_pass": [
+        "home_page",
+        "list_products",
+        "product_detail",
+        "add_to_cart",
+        "view_cart",
+        "checkout",
+        "recommendations",
+        "ads",
+        "shipping_quote",
+        "currency_list"
+      ],
+      "failed_anyway": [
+        "add_to_cart",
+        "checkout",
+        "view_cart"
+      ],
+      "soft_claim_holds": false
+    },
+    "email": {
+      "journeys_that_should_pass": [
+        "checkout"
+      ],
+      "failed_anyway": [],
+      "soft_claim_holds": true
+    },
+    "kafka": {
+      "journeys_that_should_pass": [
+        "checkout"
+      ],
+      "failed_anyway": [],
+      "soft_claim_holds": true
+    }
+  },
+  "flags": {
+    "adFailure": [],
+    "cartFailure": [
+      "checkout"
+    ],
+    "paymentFailure": [
+      "checkout"
+    ],
+    "paymentUnreachable": [
+      "checkout"
+    ],
+    "productCatalogFailure": [],
+    "recommendationCacheFailure": [],
+    "kafkaQueueProblems": [],
+    "kafkaConsumerDead": [],
+    "imageSlowLoad": []
+  }
+}

@@ -1,0 +1,34 @@
+system,component,type,ai_tier,ai_reason,review_method,model_tier,predicted_impact,label_tier,simulation_label
+astronomy_shop,accounting,service,medium,Loss of accounting processing can delay financial reconciliation even if storefront requests succeed.,AI-assisted non-blind functional criticality assessment,medium,0.05,low,0.0
+astronomy_shop,ad,service,low,Advertising is supplementary to browsing and purchasing.,AI-assisted non-blind functional criticality assessment,medium,0.09,medium,0.15
+astronomy_shop,astronomy-db,datastore,high,Persistent product data dependency; loss can disrupt catalog access and purchasing.,AI-assisted non-blind functional criticality assessment,high,0.45,high,0.3
+astronomy_shop,cart,service,high,Cart state and operations are essential to the purchase journey.,AI-assisted non-blind functional criticality assessment,high,0.21,high,0.2
+astronomy_shop,checkout,service,high,Coordinates order completion; failure prevents purchases.,AI-assisted non-blind functional criticality assessment,medium,0.09,medium,0.15
+astronomy_shop,currency,service,high,Currency conversion supports pricing and order totals; failure can block checkout.,AI-assisted non-blind functional criticality assessment,high,0.22,high,0.2
+astronomy_shop,email,service,medium,Confirmation delivery can fail without immediately blocking purchases.,AI-assisted non-blind functional criticality assessment,medium,0.16,low,0.0
+astronomy_shop,flagd,config,high,Shared feature configuration can disrupt cart operations and checkout when unavailable.,AI-assisted non-blind functional criticality assessment,high,0.72,medium,0.1
+astronomy_shop,flagd-ui,frontend,low,Administrative flag interface is not essential to ordinary purchases.,AI-assisted non-blind functional criticality assessment,medium,0.06,medium,0.1
+astronomy_shop,fraud-detection,service,medium,Loss of fraud screening can increase financial exposure or delay downstream processing.,AI-assisted non-blind functional criticality assessment,medium,0.05,low,0.0
+astronomy_shop,frontend,frontend,high,Primary storefront interface; failure prevents most customer interactions.,AI-assisted non-blind functional criticality assessment,medium,0.05,medium,0.1
+astronomy_shop,frontend-proxy,gateway,high,Shared ingress gateway; failure can make otherwise healthy services inaccessible.,AI-assisted non-blind functional criticality assessment,medium,0.07,low,0.05
+astronomy_shop,image-provider,service,low,Product image delivery affects presentation rather than core transaction processing.,AI-assisted non-blind functional criticality assessment,medium,0.11,medium,0.1
+astronomy_shop,kafka,queue,medium,Asynchronous event transport supports downstream processing; backlog or loss can affect business operations.,AI-assisted non-blind functional criticality assessment,high,0.26,medium,0.1
+astronomy_shop,load-generator,load_generator,low,Generates synthetic traffic rather than serving customer requests.,AI-assisted non-blind functional criticality assessment,low,0.01,low,0.05
+astronomy_shop,payment,service,high,Payment processing is essential to successful purchase completion.,AI-assisted non-blind functional criticality assessment,medium,0.16,high,0.2
+astronomy_shop,product-catalog,service,high,Product information supports browsing and order processing.,AI-assisted non-blind functional criticality assessment,high,0.3,high,0.25
+astronomy_shop,quote,service,high,Shipping quotation supports order totals and checkout completion.,AI-assisted non-blind functional criticality assessment,high,0.3,high,0.25
+astronomy_shop,recommendation,service,low,Recommendations enhance discovery but are not inherently required for purchases.,AI-assisted non-blind functional criticality assessment,medium,0.09,medium,0.15
+astronomy_shop,shipping,service,high,Shipping calculations and fulfillment coordination are essential to order completion.,AI-assisted non-blind functional criticality assessment,high,0.22,high,0.2
+astronomy_shop,valkey-cart,cache,high,Cart backing store supports shopping state and checkout.,AI-assisted non-blind functional criticality assessment,high,0.31,high,0.25
+online_boutique,adservice,service,low,Advertising is supplementary to core shopping operations.,AI-assisted non-blind functional criticality assessment,medium,0.11,medium,0.18
+online_boutique,cartservice,service,high,Maintains shopping cart operations needed for purchases.,AI-assisted non-blind functional criticality assessment,high,0.24,high,0.27
+online_boutique,checkoutservice,service,high,Coordinates checkout and order completion.,AI-assisted non-blind functional criticality assessment,medium,0.13,medium,0.18
+online_boutique,currencyservice,service,high,Currency conversion supports price display and checkout calculations.,AI-assisted non-blind functional criticality assessment,high,0.24,high,0.27
+online_boutique,emailservice,service,medium,Order confirmation delivery matters to customers; whether failure blocks checkout requires code or runtime verification.,AI-assisted non-blind functional criticality assessment,medium,0.13,high,0.27
+online_boutique,frontend,frontend,high,Primary customer-facing storefront; outage can prevent access to shopping functions.,AI-assisted non-blind functional criticality assessment,medium,0.07,low,0.09
+online_boutique,loadgenerator,load_generator,low,Synthetic traffic generation is not a core customer-facing dependency.,AI-assisted non-blind functional criticality assessment,low,0.01,low,0.0
+online_boutique,paymentservice,service,high,Payment authorization is required for purchase completion.,AI-assisted non-blind functional criticality assessment,medium,0.14,high,0.27
+online_boutique,productcatalogservice,service,high,Product data is required for browsing and order processing.,AI-assisted non-blind functional criticality assessment,high,0.29,high,0.36
+online_boutique,recommendationservice,service,low,Recommendations are supplementary; actual fallback behavior requires verification.,AI-assisted non-blind functional criticality assessment,medium,0.12,medium,0.18
+online_boutique,redis-cart,cache,high,Cart backing store failure can prevent cart retrieval and updates.,AI-assisted non-blind functional criticality assessment,high,0.33,high,0.36
+online_boutique,shippingservice,service,high,Shipping estimates and fulfillment operations support successful checkout.,AI-assisted non-blind functional criticality assessment,high,0.23,high,0.27

@@ -11,11 +11,11 @@
   6. attention diagnostic, figures, and an example risk report made from an
      LLM extraction with a model that never saw that system (src/predict.py)
   7. design advice: evidence files, grounding check of the saved drafts
-  8. fault-injection analysis and SME score, if those results exist
+  8. fault-injection analysis and supplementary AI agreement, if saved
   9. the automated test suite
 
 Options: --quick  (1 seed, 4 variants, short training, written to results/final_quick/;
-                  a smoke test that leaves the reported results untouched)
+                  a smoke test; downstream analyses use saved full-run results)
 
 LLM steps that need a key are separate scripts, see README.md:
   python src/gemini_runs.py, python src/gemini_runs_more.py, python src/advice.py draft
@@ -99,11 +99,6 @@ def main():
     else:
         print("\nNote: results/fault_injection.json not found; run fault_injection/run_faults.py "
               "on a machine with Docker to add the real-failure check.")
-    sheet = Path("results/final/sme_review.csv")
-    if not sheet.exists():
-        step("SME review sheet", [PY, "src/sme_review.py", "make"])
-    elif any(r.split(",")[3].strip() for r in sheet.read_text(encoding="utf-8").splitlines()[1:]):
-        step("SME review score", [PY, "src/sme_review.py", "score"])
     if Path("results/final/ai_review.csv").exists():
         step("AI-assisted review agreement (non-blind)", [PY, "src/ai_review.py"])
     step("Automated tests", [PY, "-m", "pytest", "-q", "tests"])

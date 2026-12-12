@@ -104,6 +104,8 @@ def main():
         step("SME review sheet", [PY, "src/sme_review.py", "make"])
     elif any(r.split(",")[3].strip() for r in sheet.read_text(encoding="utf-8").splitlines()[1:]):
         step("SME review score", [PY, "src/sme_review.py", "score"])
+    if Path("results/final/ai_review.csv").exists():
+        step("AI-assisted review agreement (non-blind)", [PY, "src/ai_review.py"])
     step("Automated tests", [PY, "-m", "pytest", "-q", "tests"])
     print("\nDone. Results in results/ and results/final/, figures in figures/final/.")
 

@@ -1,0 +1,163 @@
+{
+  "attractions": {
+    "type": "service",
+    "stateful": false,
+    "interfaces": 3,
+    "description": "attractions (service)",
+    "description_source": "template"
+  },
+  "consul": {
+    "type": "config",
+    "stateful": true,
+    "interfaces": 1,
+    "description": "consul (config)",
+    "description_source": "template"
+  },
+  "frontend": {
+    "type": "frontend",
+    "stateful": false,
+    "interfaces": 1,
+    "description": "frontend (frontend)",
+    "description_source": "template"
+  },
+  "geo": {
+    "type": "service",
+    "stateful": false,
+    "interfaces": 1,
+    "description": "geo (service)",
+    "description_source": "template"
+  },
+  "memcached-profile": {
+    "type": "cache",
+    "stateful": true,
+    "interfaces": 1,
+    "description": "memcached profile (cache)",
+    "description_source": "template"
+  },
+  "memcached-rate": {
+    "type": "cache",
+    "stateful": true,
+    "interfaces": 1,
+    "description": "memcached rate (cache)",
+    "description_source": "template"
+  },
+  "memcached-reserve": {
+    "type": "cache",
+    "stateful": true,
+    "interfaces": 1,
+    "description": "memcached reserve (cache)",
+    "description_source": "template"
+  },
+  "memcached-review": {
+    "type": "cache",
+    "stateful": true,
+    "interfaces": 1,
+    "description": "memcached review (cache)",
+    "description_source": "template"
+  },
+  "mongodb-attractions": {
+    "type": "datastore",
+    "stateful": true,
+    "interfaces": 1,
+    "description": "mongodb attractions (datastore)",
+    "description_source": "template"
+  },
+  "mongodb-geo": {
+    "type": "datastore",
+    "stateful": true,
+    "interfaces": 1,
+    "description": "mongodb geo (datastore)",
+    "description_source": "template"
+  },
+  "mongodb-profile": {
+    "type": "datastore",
+    "stateful": true,
+    "interfaces": 1,
+    "description": "mongodb profile (datastore)",
+    "description_source": "template"
+  },
+  "mongodb-rate": {
+    "type": "datastore",
+    "stateful": true,
+    "interfaces": 1,
+    "description": "mongodb rate (datastore)",
+    "description_source": "template"
+  },
+  "mongodb-recommendation": {
+    "type": "datastore",
+    "stateful": true,
+    "interfaces": 1,
+    "description": "mongodb recommendation (datastore)",
+    "description_source": "template"
+  },
+  "mongodb-reservation": {
+    "type": "datastore",
+    "stateful": true,
+    "interfaces": 1,
+    "description": "mongodb reservation (datastore)",
+    "description_source": "template"
+  },
+  "mongodb-review": {
+    "type": "datastore",
+    "stateful": true,
+    "interfaces": 1,
+    "description": "mongodb review (datastore)",
+    "description_source": "template"
+  },
+  "mongodb-user": {
+    "type": "datastore",
+    "stateful": true,
+    "interfaces": 1,
+    "description": "mongodb user (datastore)",
+    "description_source": "template"
+  },
+  "profile": {
+    "type": "service",
+    "stateful": false,
+    "interfaces": 1,
+    "description": "profile (service)",
+    "description_source": "template"
+  },
+  "rate": {
+    "type": "service",
+    "stateful": false,
+    "interfaces": 1,
+    "description": "rate (service)",
+    "description_source": "template"
+  },
+  "recommendation": {
+    "type": "service",
+    "stateful": false,
+    "interfaces": 1,
+    "description": "recommendation (service)",
+    "description_source": "template"
+  },
+  "reservation": {
+    "type": "service",
+    "stateful": false,
+    "interfaces": 2,
+    "description": "reservation (service)",
+    "description_source": "template"
+  },
+  "review": {
+    "type": "service",
+    "stateful": false,
+    "interfaces": 1,
+    "description": "review (service)",
+    "description_source": "template"
+  },
+  "search": {
+    "type": "service",
+    "stateful": false,
+    "interfaces": 1,
+    "description": "search (service)",
+    "description_source": "template"
+  },
+  "user": {
+    "type": "service",
+    "stateful": false,
+    "interfaces": 1,
+    "description": "user (service)",
+    "description_source": "template"
+  }
+}

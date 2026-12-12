@@ -1,0 +1,70 @@
+{
+  "source": "a fresh Claude Opus 5.5 instance given only prompts/advice_prompt.md and the evidence file (Dec 10, 2026)",
+  "grounded": 5,
+  "items": 5,
+  "rows": [
+    {
+      "n": 1,
+      "component": "astronomy-db",
+      "action": "add_redundancy",
+      "evidence": [
+        "E4",
+        "E5"
+      ],
+      "grounded": true,
+      "problems": [],
+      "why": "This datastore is the largest single point of failure in the evidence. In simulation its failure takes down 30% of the other components (the model predicts 45%), and 6 components fail with it, including checkout, frontend and product-catalog. A standby copy with failover would keep the shopping path running."
+    },
+    {
+      "n": 2,
+      "component": "valkey-cart",
+      "action": "add_redundancy",
+      "evidence": [
+        "E6",
+        "E7"
+      ],
+      "grounded": true,
+      "problems": [],
+      "why": "If this cart cache fails, cart, checkout, frontend, frontend-proxy and load-generator fail with it, which is 25% of the other components in simulation. A cache should not be able to stop checkout, so a second copy that can take over is worth the cost."
+    },
+    {
+      "n": 3,
+      "component": "quote",
+      "action": "add_fallback_or_timeout",
+      "evidence": [
+        "E8",
+        "E9"
+      ],
+      "grounded": true,
+      "problems": [],
+      "why": "A quote failure spreads through shipping to checkout, frontend, frontend-proxy and load-generator: 5 components, 25% of the others in simulation. Callers should give up after a short timeout and use a default quote, so shipping and checkout keep working instead of failing together."
+    },
+    {
+      "n": 4,
+      "component": "product-catalog",
+      "action": "add_redundancy",
+      "evidence": [
+        "E10",
+        "E11",
+        "E19"
+      ],
+      "grounded": true,
+      "problems": [],
+      "why": "product-catalog is called directly by checkout, frontend and recommendation, and its failure takes 5 components down with it, 25% of the others in simulation. Running more than one instance lowers the chance that one fault removes the catalog from all three callers at once."
+    },
+    {
+      "n": 5,
+      "component": "flagd",
+      "action": "make_dependency_optional",
+      "evidence": [
+        "E2",
+        "E3",
+        "E15",
+        "E21"
+      ],
+      "grounded": true,
+      "problems": [],
+      "why": "Source code shows 11 of the 12 direct callers of this config service keep working if it fails, but frontend-proxy and load-generator still fail with it. The model's 72% overstates the risk (simulation: 10%). Making the frontend-proxy link soft, like the others, would remove the remaining hard path."
+    }
+  ]
+}

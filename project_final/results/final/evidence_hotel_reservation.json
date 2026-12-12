@@ -1,0 +1,141 @@
+{
+  "system": "Hotel Reservation",
+  "facts": [
+    {
+      "key": "E1",
+      "text": "The system has 23 components and 31 dependencies (edges point from the consumer to the provider).",
+      "components": []
+    },
+    {
+      "key": "E2",
+      "text": "memcached-rate (cache): the GraphGPS model predicts that a failure takes down 17% of the other components; the simulation label is 14%; risk tier high.",
+      "components": [
+        "memcached-rate"
+      ]
+    },
+    {
+      "key": "E3",
+      "text": "If memcached-rate fails, these 3 components fail with it: frontend, rate, search.",
+      "components": [
+        "frontend",
+        "memcached-rate",
+        "rate",
+        "search"
+      ]
+    },
+    {
+      "key": "E4",
+      "text": "mongodb-geo (datastore): the GraphGPS model predicts that a failure takes down 16% of the other components; the simulation label is 14%; risk tier high.",
+      "components": [
+        "mongodb-geo"
+      ]
+    },
+    {
+      "key": "E5",
+      "text": "If mongodb-geo fails, these 3 components fail with it: frontend, geo, search.",
+      "components": [
+        "frontend",
+        "geo",
+        "mongodb-geo",
+        "search"
+      ]
+    },
+    {
+      "key": "E6",
+      "text": "mongodb-rate (datastore): the GraphGPS model predicts that a failure takes down 16% of the other components; the simulation label is 14%; risk tier high.",
+      "components": [
+        "mongodb-rate"
+      ]
+    },
+    {
+      "key": "E7",
+      "text": "If mongodb-rate fails, these 3 components fail with it: frontend, rate, search.",
+      "components": [
+        "frontend",
+        "mongodb-rate",
+        "rate",
+        "search"
+      ]
+    },
+    {
+      "key": "E8",
+      "text": "mongodb-attractions (datastore): the GraphGPS model predicts that a failure takes down 13% of the other components; the simulation label is 9%; risk tier high.",
+      "components": [
+        "mongodb-attractions"
+      ]
+    },
+    {
+      "key": "E9",
+      "text": "If mongodb-attractions fails, these 2 components fail with it: attractions, frontend.",
+      "components": [
+        "attractions",
+        "frontend",
+        "mongodb-attractions"
+      ]
+    },
+    {
+      "key": "E10",
+      "text": "memcached-reserve (cache): the GraphGPS model predicts that a failure takes down 12% of the other components; the simulation label is 9%; risk tier high.",
+      "components": [
+        "memcached-reserve"
+      ]
+    },
+    {
+      "key": "E11",
+      "text": "If memcached-reserve fails, these 2 components fail with it: frontend, reservation.",
+      "components": [
+        "frontend",
+        "memcached-reserve",
+        "reservation"
+      ]
+    },
+    {
+      "key": "E12",
+      "text": "mongodb-reservation (datastore): the GraphGPS model predicts that a failure takes down 12% of the other components; the simulation label is 9%; risk tier high.",
+      "components": [
+        "mongodb-reservation"
+      ]
+    },
+    {
+      "key": "E13",
+      "text": "If mongodb-reservation fails, these 2 components fail with it: frontend, reservation.",
+      "components": [
+        "frontend",
+        "mongodb-reservation",
+        "reservation"
+      ]
+    },
+    {
+      "key": "E14",
+      "text": "consul is called directly by 10 components: attractions, frontend, geo, profile, rate, recommendation, reservation, review, search, user.",
+      "components": [
+        "attractions",
+        "consul",
+        "frontend",
+        "geo",
+        "profile",
+        "rate",
+        "recommendation",
+        "reservation",
+        "review",
+        "search",
+        "user"
+      ]
+    },
+    {
+      "key": "E15",
+      "text": "frontend calls 8 other components directly: attractions, consul, profile, recommendation, reservation, review, search, user.",
+      "components": [
+        "attractions",
+        "consul",
+        "frontend",
+        "profile",
+        "recommendation",
+        "reservation",
+        "review",
+        "search",
+        "user"
+      ]
+    }
+  ]
+}

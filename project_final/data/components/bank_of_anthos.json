@@ -1,0 +1,65 @@
+{
+  "accounts-db": {
+    "type": "datastore",
+    "stateful": true,
+    "interfaces": 1,
+    "description": "PostgreSQL database for user accounts and associated data.",
+    "description_source": "llm_blind_run1"
+  },
+  "balancereader": {
+    "type": "service",
+    "stateful": false,
+    "interfaces": 4,
+    "description": "Java service providing an efficient readable cache of user balances read from ledger-db.",
+    "description_source": "llm_blind_run1"
+  },
+  "contacts": {
+    "type": "service",
+    "stateful": false,
+    "interfaces": 4,
+    "description": "Python service that stores lists of saved accounts associated with a user for payment and deposit forms.",
+    "description_source": "llm_blind_run1"
+  },
+  "frontend": {
+    "type": "frontend",
+    "stateful": false,
+    "interfaces": 11,
+    "description": "Python Flask HTTP server that serves the website, including login, signup, and home pages.",
+    "description_source": "llm_blind_run1"
+  },
+  "ledger-db": {
+    "type": "datastore",
+    "stateful": true,
+    "interfaces": 1,
+    "description": "Append-only PostgreSQL ledger that acts as the source of truth for all transaction data.",
+    "description_source": "llm_blind_run1"
+  },
+  "ledgerwriter": {
+    "type": "service",
+    "stateful": false,
+    "interfaces": 3,
+    "description": "Java service that accepts and validates incoming transactions before writing them to the ledger.",
+    "description_source": "llm_blind_run1"
+  },
+  "loadgenerator": {
+    "type": "load_generator",
+    "stateful": false,
+    "interfaces": 0,
+    "description": "Python/Locust load generator that continuously sends requests imitating users to the frontend.",
+    "description_source": "llm_blind_run1"
+  },
+  "transactionhistory": {
+    "type": "service",
+    "stateful": false,
+    "interfaces": 4,
+    "description": "Java service providing an efficient readable cache of past transactions read from ledger-db.",
+    "description_source": "llm_blind_run1"
+  },
+  "userservice": {
+    "type": "service",
+    "stateful": false,
+    "interfaces": 4,
+    "description": "Python service that manages user accounts and authentication and signs JWTs used by other services.",
+    "description_source": "llm_blind_run1"
+  }
+}

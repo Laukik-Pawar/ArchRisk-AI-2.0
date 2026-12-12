@@ -1,0 +1,47 @@
+{
+  "system": "Bank of Anthos",
+  "recommendations": [
+    {
+      "component": "ledger-db",
+      "action": "add_redundancy",
+      "why": "ledger-db is the riskiest component. In simulation its failure takes down 62% of the other components (the model predicts 34%), rated high risk. 5 components fail with it, including frontend, and 3 services call it directly, so a standby copy would protect most of the system.",
+      "evidence": [
+        "E2",
+        "E3",
+        "E15"
+      ]
+    },
+    {
+      "component": "accounts-db",
+      "action": "add_redundancy",
+      "why": "accounts-db is the second high-risk datastore. In simulation its failure takes down 50% of the other components (the model predicts 24%). 4 components fail with it: contacts, frontend, loadgenerator and userservice. A replica removes this single point of failure.",
+      "evidence": [
+        "E4",
+        "E5"
+      ]
+    },
+    {
+      "component": "frontend",
+      "action": "add_fallback_or_timeout",
+      "why": "frontend calls 5 components directly and goes down whenever any of balancereader, userservice, contacts or transactionhistory fails. Timeouts and fallbacks on these calls would let it degrade gracefully instead of failing completely when one backend service is unavailable.",
+      "evidence": [
+        "E14",
+        "E7",
+        "E9",
+        "E11",
+        "E13"
+      ]
+    },
+    {
+      "component": "balancereader",
+      "action": "add_redundancy",
+      "why": "balancereader is the riskiest service, rated medium risk. In simulation its failure takes down 38% of the other components (the model predicts 18%), and 3 components fail with it: frontend, ledgerwriter and loadgenerator. Running extra instances lowers the chance of that cascade.",
+      "evidence": [
+        "E6",
+        "E7"
+      ]
+    }
+  ],
+  "summary": "The main risk sits in the two shared datastores, ledger-db and accounts-db, which are both rated high risk and whose simulated failures take down 62% and 50% of the other components. Because frontend calls 5 components directly, almost any failure behind it reaches users.",
+  "_drafted_by": "a fresh Claude Opus 5.5 instance given only prompts/advice_prompt.md and the evidence file (Dec 10, 2026)"
+}

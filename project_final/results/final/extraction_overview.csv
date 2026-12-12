@@ -1,0 +1,7 @@
+system,model,precision,recall
+online_boutique,Claude (3 blind runs),1.0,0.958
+astronomy_shop,Claude (3 blind runs),0.962,0.685
+bank_of_anthos,Claude (3 blind runs),1.0,1.0
+social_network,Claude (3 blind runs),0.344,0.535
+online_boutique,Gemini (3 runs),1.0,0.375
+astronomy_shop,Gemini (3 runs),0.906,0.261

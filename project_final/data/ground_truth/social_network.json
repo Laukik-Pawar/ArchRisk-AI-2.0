@@ -1,0 +1,333 @@
+{
+  "system": "DeathStarBench Social Network",
+  "nodes": [
+    "compose-post-service",
+    "home-timeline-redis",
+    "home-timeline-service",
+    "media-frontend",
+    "media-memcached",
+    "media-mongodb",
+    "media-service",
+    "nginx-thrift",
+    "post-storage-memcached",
+    "post-storage-mongodb",
+    "post-storage-service",
+    "social-graph-mongodb",
+    "social-graph-redis",
+    "social-graph-service",
+    "text-service",
+    "unique-id-service",
+    "url-shorten-memcached",
+    "url-shorten-mongodb",
+    "url-shorten-service",
+    "user-memcached",
+    "user-mention-service",
+    "user-mongodb",
+    "user-service",
+    "user-timeline-mongodb",
+    "user-timeline-redis",
+    "user-timeline-service"
+  ],
+  "edges": [
+    [
+      "compose-post-service",
+      "home-timeline-service"
+    ],
+    [
+      "compose-post-service",
+      "media-service"
+    ],
+    [
+      "compose-post-service",
+      "post-storage-service"
+    ],
+    [
+      "compose-post-service",
+      "text-service"
+    ],
+    [
+      "compose-post-service",
+      "unique-id-service"
+    ],
+    [
+      "compose-post-service",
+      "user-service"
+    ],
+    [
+      "compose-post-service",
+      "user-timeline-service"
+    ],
+    [
+      "home-timeline-service",
+      "home-timeline-redis"
+    ],
+    [
+      "home-timeline-service",
+      "post-storage-service"
+    ],
+    [
+      "home-timeline-service",
+      "social-graph-service"
+    ],
+    [
+      "media-frontend",
+      "media-mongodb"
+    ],
+    [
+      "nginx-thrift",
+      "compose-post-service"
+    ],
+    [
+      "nginx-thrift",
+      "home-timeline-service"
+    ],
+    [
+      "nginx-thrift",
+      "social-graph-service"
+    ],
+    [
+      "nginx-thrift",
+      "user-service"
+    ],
+    [
+      "nginx-thrift",
+      "user-timeline-service"
+    ],
+    [
+      "post-storage-service",
+      "post-storage-memcached"
+    ],
+    [
+      "post-storage-service",
+      "post-storage-mongodb"
+    ],
+    [
+      "social-graph-service",
+      "social-graph-mongodb"
+    ],
+    [
+      "social-graph-service",
+      "social-graph-redis"
+    ],
+    [
+      "social-graph-service",
+      "user-service"
+    ],
+    [
+      "text-service",
+      "url-shorten-service"
+    ],
+    [
+      "text-service",
+      "user-mention-service"
+    ],
+    [
+      "url-shorten-service",
+      "url-shorten-memcached"
+    ],
+    [
+      "url-shorten-service",
+      "url-shorten-mongodb"
+    ],
+    [
+      "user-mention-service",
+      "user-memcached"
+    ],
+    [
+      "user-mention-service",
+      "user-mongodb"
+    ],
+    [
+      "user-service",
+      "social-graph-service"
+    ],
+    [
+      "user-service",
+      "user-memcached"
+    ],
+    [
+      "user-service",
+      "user-mongodb"
+    ],
+    [
+      "user-timeline-service",
+      "post-storage-service"
+    ],
+    [
+      "user-timeline-service",
+      "user-timeline-mongodb"
+    ],
+    [
+      "user-timeline-service",
+      "user-timeline-redis"
+    ]
+  ],
+  "evidence": [
+    [
+      "compose-post-service",
+      "home-timeline-service",
+      "src/ComposePostService: config_json[\"home-timeline-service\"]"
+    ],
+    [
+      "compose-post-service",
+      "media-service",
+      "src/ComposePostService: config_json[\"media-service\"]"
+    ],
+    [
+      "compose-post-service",
+      "post-storage-service",
+      "src/ComposePostService: config_json[\"post-storage-service\"]"
+    ],
+    [
+      "compose-post-service",
+      "text-service",
+      "src/ComposePostService: config_json[\"text-service\"]"
+    ],
+    [
+      "compose-post-service",
+      "unique-id-service",
+      "src/ComposePostService: config_json[\"unique-id-service\"]"
+    ],
+    [
+      "compose-post-service",
+      "user-service",
+      "src/ComposePostService: config_json[\"user-service\"]"
+    ],
+    [
+      "compose-post-service",
+      "user-timeline-service",
+      "src/ComposePostService: config_json[\"user-timeline-service\"]"
+    ],
+    [
+      "home-timeline-service",
+      "home-timeline-redis",
+      "src/HomeTimelineService: config_json[\"home-timeline-redis\"]"
+    ],
+    [
+      "home-timeline-service",
+      "post-storage-service",
+      "src/HomeTimelineService: config_json[\"post-storage-service\"]"
+    ],
+    [
+      "home-timeline-service",
+      "social-graph-service",
+      "src/HomeTimelineService: config_json[\"social-graph-service\"]"
+    ],
+    [
+      "media-frontend",
+      "media-mongodb",
+      "media-frontend/lua-scripts: \"media-mongodb\""
+    ],
+    [
+      "nginx-thrift",
+      "compose-post-service",
+      "nginx-web-server/lua-scripts: ComposePostServiceClient"
+    ],
+    [
+      "nginx-thrift",
+      "home-timeline-service",
+      "nginx-web-server/lua-scripts: HomeTimelineServiceClient"
+    ],
+    [
+      "nginx-thrift",
+      "social-graph-service",
+      "nginx-web-server/lua-scripts: SocialGraphServiceClient"
+    ],
+    [
+      "nginx-thrift",
+      "user-service",
+      "nginx-web-server/lua-scripts: UserServiceClient"
+    ],
+    [
+      "nginx-thrift",
+      "user-timeline-service",
+      "nginx-web-server/lua-scripts: UserTimelineServiceClient"
+    ],
+    [
+      "post-storage-service",
+      "post-storage-memcached",
+      "src/PostStorageService: config_json[\"post-storage-memcached\"]"
+    ],
+    [
+      "post-storage-service",
+      "post-storage-mongodb",
+      "src/PostStorageService: config_json[\"post-storage-mongodb\"]"
+    ],
+    [
+      "social-graph-service",
+      "social-graph-mongodb",
+      "src/SocialGraphService: config_json[\"social-graph-mongodb\"]"
+    ],
+    [
+      "social-graph-service",
+      "social-graph-redis",
+      "src/SocialGraphService: config_json[\"social-graph-redis\"]"
+    ],
+    [
+      "social-graph-service",
+      "user-service",
+      "src/SocialGraphService: config_json[\"user-service\"]"
+    ],
+    [
+      "text-service",
+      "url-shorten-service",
+      "src/TextService: config_json[\"url-shorten-service\"]"
+    ],
+    [
+      "text-service",
+      "user-mention-service",
+      "src/TextService: config_json[\"user-mention-service\"]"
+    ],
+    [
+      "url-shorten-service",
+      "url-shorten-memcached",
+      "src/UrlShortenService: config_json[\"url-shorten-memcached\"]"
+    ],
+    [
+      "url-shorten-service",
+      "url-shorten-mongodb",
+      "src/UrlShortenService: config_json[\"url-shorten-mongodb\"]"
+    ],
+    [
+      "user-mention-service",
+      "user-memcached",
+      "src/UserMentionService: config_json[\"user-memcached\"]"
+    ],
+    [
+      "user-mention-service",
+      "user-mongodb",
+      "src/UserMentionService: config_json[\"user-mongodb\"]"
+    ],
+    [
+      "user-service",
+      "social-graph-service",
+      "src/UserService: config_json[\"social-graph-service\"]"
+    ],
+    [
+      "user-service",
+      "user-memcached",
+      "src/UserService: config_json[\"user-memcached\"]"
+    ],
+    [
+      "user-service",
+      "user-mongodb",
+      "src/UserService: config_json[\"user-mongodb\"]"
+    ],
+    [
+      "user-timeline-service",
+      "post-storage-service",
+      "src/UserTimelineService: config_json[\"post-storage-service\"]"
+    ],
+    [
+      "user-timeline-service",
+      "user-timeline-mongodb",
+      "src/UserTimelineService: config_json[\"user-timeline-mongodb\"]"
+    ],
+    [
+      "user-timeline-service",
+      "user-timeline-redis",
+      "src/UserTimelineService: config_json[\"user-timeline-redis\"]"
+    ]
+  ],
+  "source": "delimitrou/DeathStarBench @ 6ecb097 (socialNetwork/)"
+}

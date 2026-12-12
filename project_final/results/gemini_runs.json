@@ -1,0 +1,838 @@
+{
+  "model": "gemini-3.8-flash",
+  "online_boutique": {
+    "runs": [
+      {
+        "node_f1": 1.0,
+        "edge_precision": 1.0,
+        "edge_recall": 0.375,
+        "edge_f1": 0.545,
+        "explicit_recall": 0.125,
+        "implied_correct": 4,
+        "implied_total": 4,
+        "n_edges": 6,
+        "missed_edges": [
+          [
+            "checkoutservice",
+            "currencyservice"
+          ],
+          [
+            "checkoutservice",
+            "productcatalogservice"
+          ],
+          [
+            "frontend",
+            "adservice"
+          ],
+          [
+            "frontend",
+            "cartservice"
+          ],
+          [
+            "frontend",
+            "checkoutservice"
+          ],
+          [
+            "frontend",
+            "currencyservice"
+          ],
+          [
+            "frontend",
+            "productcatalogservice"
+          ],
+          [
+            "frontend",
+            "recommendationservice"
+          ],
+          [
+            "frontend",
+            "shippingservice"
+          ],
+          [
+            "recommendationservice",
+            "productcatalogservice"
+          ]
+        ],
+        "invented_edges": [],
+        "rank_spearman_vs_truth": 0.413
+      },
+      {
+        "node_f1": 1.0,
+        "edge_precision": 1.0,
+        "edge_recall": 0.375,
+        "edge_f1": 0.545,
+        "explicit_recall": 0.125,
+        "implied_correct": 4,
+        "implied_total": 4,
+        "n_edges": 6,
+        "missed_edges": [
+          [
+            "checkoutservice",
+            "currencyservice"
+          ],
+          [
+            "checkoutservice",
+            "productcatalogservice"
+          ],
+          [
+            "frontend",
+            "adservice"
+          ],
+          [
+            "frontend",
+            "cartservice"
+          ],
+          [
+            "frontend",
+            "checkoutservice"
+          ],
+          [
+            "frontend",
+            "currencyservice"
+          ],
+          [
+            "frontend",
+            "productcatalogservice"
+          ],
+          [
+            "frontend",
+            "recommendationservice"
+          ],
+          [
+            "frontend",
+            "shippingservice"
+          ],
+          [
+            "recommendationservice",
+            "productcatalogservice"
+          ]
+        ],
+        "invented_edges": [],
+        "rank_spearman_vs_truth": 0.413
+      },
+      {
+        "node_f1": 1.0,
+        "edge_precision": 1.0,
+        "edge_recall": 0.375,
+        "edge_f1": 0.545,
+        "explicit_recall": 0.312,
+        "implied_correct": 1,
+        "implied_total": 1,
+        "n_edges": 6,
+        "missed_edges": [
+          [
+            "checkoutservice",
+            "currencyservice"
+          ],
+          [
+            "checkoutservice",
+            "productcatalogservice"
+          ],
+          [
+            "frontend",
+            "adservice"
+          ],
+          [
+            "frontend",
+            "cartservice"
+          ],
+          [
+            "frontend",
+            "checkoutservice"
+          ],
+          [
+            "frontend",
+            "currencyservice"
+          ],
+          [
+            "frontend",
+            "productcatalogservice"
+          ],
+          [
+            "frontend",
+            "recommendationservice"
+          ],
+          [
+            "frontend",
+            "shippingservice"
+          ],
+          [
+            "recommendationservice",
+            "productcatalogservice"
+          ]
+        ],
+        "invented_edges": [],
+        "rank_spearman_vs_truth": 0.413
+      }
+    ],
+    "summary": {
+      "node_f1": {
+        "mean": 1.0,
+        "sd": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "edge_precision": {
+        "mean": 1.0,
+        "sd": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "edge_recall": {
+        "mean": 0.375,
+        "sd": 0.0,
+        "min": 0.375,
+        "max": 0.375
+      },
+      "edge_f1": {
+        "mean": 0.545,
+        "sd": 0.0,
+        "min": 0.545,
+        "max": 0.545
+      },
+      "rank_spearman_vs_truth": {
+        "mean": 0.413,
+        "sd": 0.0,
+        "min": 0.413,
+        "max": 0.413
+      }
+    },
+    "consistency": {
+      "edges_in_every_run": 6,
+      "edges_in_any_run": 6,
+      "mean_pairwise_jaccard": 1.0
+    }
+  },
+  "online_boutique_names_hidden": {
+    "runs": [
+      {
+        "node_f1": 1.0,
+        "edge_precision": 1.0,
+        "edge_recall": 0.375,
+        "edge_f1": 0.545,
+        "explicit_recall": 0.125,
+        "implied_correct": 4,
+        "implied_total": 4,
+        "n_edges": 6,
+        "missed_edges": [
+          [
+            "checkoutservice",
+            "currencyservice"
+          ],
+          [
+            "checkoutservice",
+            "productcatalogservice"
+          ],
+          [
+            "frontend",
+            "adservice"
+          ],
+          [
+            "frontend",
+            "cartservice"
+          ],
+          [
+            "frontend",
+            "checkoutservice"
+          ],
+          [
+            "frontend",
+            "currencyservice"
+          ],
+          [
+            "frontend",
+            "productcatalogservice"
+          ],
+          [
+            "frontend",
+            "recommendationservice"
+          ],
+          [
+            "frontend",
+            "shippingservice"
+          ],
+          [
+            "recommendationservice",
+            "productcatalogservice"
+          ]
+        ],
+        "invented_edges": [],
+        "rank_spearman_vs_truth": 0.413
+      },
+      {
+        "node_f1": 1.0,
+        "edge_precision": 1.0,
+        "edge_recall": 0.375,
+        "edge_f1": 0.545,
+        "explicit_recall": 0.125,
+        "implied_correct": 4,
+        "implied_total": 4,
+        "n_edges": 6,
+        "missed_edges": [
+          [
+            "checkoutservice",
+            "currencyservice"
+          ],
+          [
+            "checkoutservice",
+            "productcatalogservice"
+          ],
+          [
+            "frontend",
+            "adservice"
+          ],
+          [
+            "frontend",
+            "cartservice"
+          ],
+          [
+            "frontend",
+            "checkoutservice"
+          ],
+          [
+            "frontend",
+            "currencyservice"
+          ],
+          [
+            "frontend",
+            "productcatalogservice"
+          ],
+          [
+            "frontend",
+            "recommendationservice"
+          ],
+          [
+            "frontend",
+            "shippingservice"
+          ],
+          [
+            "recommendationservice",
+            "productcatalogservice"
+          ]
+        ],
+        "invented_edges": [],
+        "rank_spearman_vs_truth": 0.413
+      },
+      {
+        "node_f1": 1.0,
+        "edge_precision": 1.0,
+        "edge_recall": 0.375,
+        "edge_f1": 0.545,
+        "explicit_recall": 0.125,
+        "implied_correct": 4,
+        "implied_total": 4,
+        "n_edges": 6,
+        "missed_edges": [
+          [
+            "checkoutservice",
+            "currencyservice"
+          ],
+          [
+            "checkoutservice",
+            "productcatalogservice"
+          ],
+          [
+            "frontend",
+            "adservice"
+          ],
+          [
+            "frontend",
+            "cartservice"
+          ],
+          [
+            "frontend",
+            "checkoutservice"
+          ],
+          [
+            "frontend",
+            "currencyservice"
+          ],
+          [
+            "frontend",
+            "productcatalogservice"
+          ],
+          [
+            "frontend",
+            "recommendationservice"
+          ],
+          [
+            "frontend",
+            "shippingservice"
+          ],
+          [
+            "recommendationservice",
+            "productcatalogservice"
+          ]
+        ],
+        "invented_edges": [],
+        "rank_spearman_vs_truth": 0.413
+      }
+    ],
+    "summary": {
+      "node_f1": {
+        "mean": 1.0,
+        "sd": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "edge_precision": {
+        "mean": 1.0,
+        "sd": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "edge_recall": {
+        "mean": 0.375,
+        "sd": 0.0,
+        "min": 0.375,
+        "max": 0.375
+      },
+      "edge_f1": {
+        "mean": 0.545,
+        "sd": 0.0,
+        "min": 0.545,
+        "max": 0.545
+      },
+      "rank_spearman_vs_truth": {
+        "mean": 0.413,
+        "sd": 0.0,
+        "min": 0.413,
+        "max": 0.413
+      }
+    },
+    "consistency": {
+      "edges_in_every_run": 6,
+      "edges_in_any_run": 6,
+      "mean_pairwise_jaccard": 1.0
+    }
+  },
+  "astronomy_shop": {
+    "runs": [
+      {
+        "node_f1": 0.95,
+        "edge_precision": 0.909,
+        "edge_recall": 0.27,
+        "edge_f1": 0.417,
+        "explicit_recall": 0.189,
+        "implied_correct": 3,
+        "implied_total": 3,
+        "n_edges": 11,
+        "missed_edges": [
+          [
+            "cart",
+            "flagd"
+          ],
+          [
+            "checkout",
+            "cart"
+          ],
+          [
+            "checkout",
+            "currency"
+          ],
+          [
+            "checkout",
+            "email"
+          ],
+          [
+            "checkout",
+            "flagd"
+          ],
+          [
+            "checkout",
+            "payment"
+          ],
+          [
+            "checkout",
+            "product-catalog"
+          ],
+          [
+            "checkout",
+            "shipping"
+          ],
+          [
+            "email",
+            "flagd"
+          ],
+          [
+            "fraud-detection",
+            "flagd"
+          ],
+          [
+            "frontend",
+            "ad"
+          ],
+          [
+            "frontend",
+            "cart"
+          ],
+          [
+            "frontend",
+            "checkout"
+          ],
+          [
+            "frontend",
+            "currency"
+          ],
+          [
+            "frontend",
+            "flagd"
+          ],
+          [
+            "frontend",
+            "product-catalog"
+          ],
+          [
+            "frontend",
+            "recommendation"
+          ],
+          [
+            "frontend",
+            "shipping"
+          ],
+          [
+            "frontend-proxy",
+            "flagd"
+          ],
+          [
+            "frontend-proxy",
+            "flagd-ui"
+          ],
+          [
+            "frontend-proxy",
+            "image-provider"
+          ],
+          [
+            "frontend-proxy",
+            "load-generator"
+          ],
+          [
+            "load-generator",
+            "flagd"
+          ],
+          [
+            "load-generator",
+            "frontend-proxy"
+          ],
+          [
+            "payment",
+            "flagd"
+          ],
+          [
+            "product-catalog",
+            "flagd"
+          ],
+          [
+            "recommendation",
+            "flagd"
+          ]
+        ],
+        "invented_edges": [
+          [
+            "load-generator",
+            "frontend"
+          ]
+        ],
+        "rank_spearman_vs_truth": 0.675,
+        "flagd_dependents": 2
+      },
+      {
+        "node_f1": 0.95,
+        "edge_precision": 0.9,
+        "edge_recall": 0.243,
+        "edge_f1": 0.383,
+        "explicit_recall": 0.189,
+        "implied_correct": 2,
+        "implied_total": 2,
+        "n_edges": 10,
+        "missed_edges": [
+          [
+            "ad",
+            "flagd"
+          ],
+          [
+            "cart",
+            "flagd"
+          ],
+          [
+            "checkout",
+            "cart"
+          ],
+          [
+            "checkout",
+            "currency"
+          ],
+          [
+            "checkout",
+            "email"
+          ],
+          [
+            "checkout",
+            "flagd"
+          ],
+          [
+            "checkout",
+            "payment"
+          ],
+          [
+            "checkout",
+            "product-catalog"
+          ],
+          [
+            "checkout",
+            "shipping"
+          ],
+          [
+            "email",
+            "flagd"
+          ],
+          [
+            "fraud-detection",
+            "flagd"
+          ],
+          [
+            "frontend",
+            "ad"
+          ],
+          [
+            "frontend",
+            "cart"
+          ],
+          [
+            "frontend",
+            "checkout"
+          ],
+          [
+            "frontend",
+            "currency"
+          ],
+          [
+            "frontend",
+            "flagd"
+          ],
+          [
+            "frontend",
+            "product-catalog"
+          ],
+          [
+            "frontend",
+            "recommendation"
+          ],
+          [
+            "frontend",
+            "shipping"
+          ],
+          [
+            "frontend-proxy",
+            "flagd"
+          ],
+          [
+            "frontend-proxy",
+            "flagd-ui"
+          ],
+          [
+            "frontend-proxy",
+            "image-provider"
+          ],
+          [
+            "frontend-proxy",
+            "load-generator"
+          ],
+          [
+            "load-generator",
+            "flagd"
+          ],
+          [
+            "load-generator",
+            "frontend-proxy"
+          ],
+          [
+            "payment",
+            "flagd"
+          ],
+          [
+            "product-catalog",
+            "flagd"
+          ],
+          [
+            "recommendation",
+            "flagd"
+          ]
+        ],
+        "invented_edges": [
+          [
+            "load-generator",
+            "frontend"
+          ]
+        ],
+        "rank_spearman_vs_truth": 0.648,
+        "flagd_dependents": 1
+      },
+      {
+        "node_f1": 0.95,
+        "edge_precision": 0.909,
+        "edge_recall": 0.27,
+        "edge_f1": 0.417,
+        "explicit_recall": 0.189,
+        "implied_correct": 3,
+        "implied_total": 3,
+        "n_edges": 11,
+        "missed_edges": [
+          [
+            "cart",
+            "flagd"
+          ],
+          [
+            "checkout",
+            "cart"
+          ],
+          [
+            "checkout",
+            "currency"
+          ],
+          [
+            "checkout",
+            "email"
+          ],
+          [
+            "checkout",
+            "flagd"
+          ],
+          [
+            "checkout",
+            "payment"
+          ],
+          [
+            "checkout",
+            "product-catalog"
+          ],
+          [
+            "checkout",
+            "shipping"
+          ],
+          [
+            "email",
+            "flagd"
+          ],
+          [
+            "fraud-detection",
+            "flagd"
+          ],
+          [
+            "frontend",
+            "ad"
+          ],
+          [
+            "frontend",
+            "cart"
+          ],
+          [
+            "frontend",
+            "checkout"
+          ],
+          [
+            "frontend",
+            "currency"
+          ],
+          [
+            "frontend",
+            "flagd"
+          ],
+          [
+            "frontend",
+            "product-catalog"
+          ],
+          [
+            "frontend",
+            "recommendation"
+          ],
+          [
+            "frontend",
+            "shipping"
+          ],
+          [
+            "frontend-proxy",
+            "flagd"
+          ],
+          [
+            "frontend-proxy",
+            "flagd-ui"
+          ],
+          [
+            "frontend-proxy",
+            "image-provider"
+          ],
+          [
+            "frontend-proxy",
+            "load-generator"
+          ],
+          [
+            "load-generator",
+            "flagd"
+          ],
+          [
+            "load-generator",
+            "frontend-proxy"
+          ],
+          [
+            "payment",
+            "flagd"
+          ],
+          [
+            "product-catalog",
+            "flagd"
+          ],
+          [
+            "recommendation",
+            "flagd"
+          ]
+        ],
+        "invented_edges": [
+          [
+            "load-generator",
+            "frontend"
+          ]
+        ],
+        "rank_spearman_vs_truth": 0.675,
+        "flagd_dependents": 2
+      }
+    ],
+    "summary": {
+      "node_f1": {
+        "mean": 0.95,
+        "sd": 0.0,
+        "min": 0.95,
+        "max": 0.95
+      },
+      "edge_precision": {
+        "mean": 0.906,
+        "sd": 0.005,
+        "min": 0.9,
+        "max": 0.909
+      },
+      "edge_recall": {
+        "mean": 0.261,
+        "sd": 0.016,
+        "min": 0.243,
+        "max": 0.27
+      },
+      "edge_f1": {
+        "mean": 0.406,
+        "sd": 0.02,
+        "min": 0.383,
+        "max": 0.417
+      },
+      "rank_spearman_vs_truth": {
+        "mean": 0.666,
+        "sd": 0.016,
+        "min": 0.648,
+        "max": 0.675
+      }
+    },
+    "consistency": {
+      "edges_in_every_run": 10,
+      "edges_in_any_run": 11,
+      "mean_pairwise_jaccard": 0.939
+    }
+  }
+}

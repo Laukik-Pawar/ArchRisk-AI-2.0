@@ -1,0 +1,119 @@
+{
+  "system": "System X",
+  "components": [
+    {
+      "id": "svc-08",
+      "type": "frontend",
+      "stateful": false,
+      "description": "Exposes an HTTP server to serve the website and automatically generates user session IDs."
+    },
+    {
+      "id": "svc-01",
+      "type": "service",
+      "stateful": false,
+      "description": "Stores and retrieves items in the user's shopping cart using Redis."
+    },
+    {
+      "id": "redis",
+      "type": "cache",
+      "stateful": true,
+      "description": "In-memory datastore used to persist shopping cart items."
+    },
+    {
+      "id": "svc-10",
+      "type": "service",
+      "stateful": false,
+      "description": "Provides product listings from a JSON file, along with search and item retrieval capabilities."
+    },
+    {
+      "id": "svc-03",
+      "type": "service",
+      "stateful": false,
+      "description": "Converts currency amounts using rates fetched from the European Central Bank."
+    },
+    {
+      "id": "svc-06",
+      "type": "service",
+      "stateful": false,
+      "description": "Simulates charging credit cards and returns transaction IDs."
+    },
+    {
+      "id": "svc-11",
+      "type": "service",
+      "stateful": false,
+      "description": "Provides shipping cost estimates and simulates shipping items to specified addresses."
+    },
+    {
+      "id": "svc-09",
+      "type": "service",
+      "stateful": false,
+      "description": "Simulates sending order confirmation emails to users."
+    },
+    {
+      "id": "svc-07",
+      "type": "service",
+      "stateful": false,
+      "description": "Prepares orders and orchestrates cart retrieval, payment, shipping, and email notifications."
+    },
+    {
+      "id": "svc-05",
+      "type": "service",
+      "stateful": false,
+      "description": "Generates product recommendations based on items in the shopping cart."
+    },
+    {
+      "id": "svc-04",
+      "type": "service",
+      "stateful": false,
+      "description": "Serves text-based advertisements based on context keywords."
+    },
+    {
+      "id": "svc-02",
+      "type": "load_generator",
+      "stateful": false,
+      "description": "Generates simulated user shopping traffic directed at the frontend service."
+    }
+  ],
+  "dependencies": [
+    {
+      "source": "svc-02",
+      "target": "svc-08",
+      "evidence": "explicit",
+      "reason": "Continuously sends requests imitating realistic user shopping flows to the svc-08."
+    },
+    {
+      "source": "svc-01",
+      "target": "redis",
+      "evidence": "explicit",
+      "reason": "Stores the items in the user's shopping cart in Redis"
+    },
+    {
+      "source": "svc-07",
+      "target": "svc-01",
+      "evidence": "implied",
+      "reason": "Retrieves user cart"
+    },
+    {
+      "source": "svc-07",
+      "target": "svc-06",
+      "evidence": "implied",
+      "reason": "orchestrates the payment"
+    },
+    {
+      "source": "svc-07",
+      "target": "svc-11",
+      "evidence": "implied",
+      "reason": "orchestrates the payment, shipping"
+    },
+    {
+      "source": "svc-07",
+      "target": "svc-09",
+      "evidence": "implied",
+      "reason": "orchestrates ... the email notification"
+    }
+  ],
+  "llm": "gemini-3.8-flash",
+  "prompt": "prompts/extraction_prompt.md v1",
+  "input": "data/docs/online_boutique_anon.md",
+  "attempts": 1
+}

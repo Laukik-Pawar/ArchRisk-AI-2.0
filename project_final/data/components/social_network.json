@@ -1,0 +1,184 @@
+{
+  "compose-post-service": {
+    "type": "service",
+    "stateful": false,
+    "interfaces": 1,
+    "description": "Assembles a new post from its text, media, URL, tag, ID and user parts.",
+    "description_source": "llm_blind_run1"
+  },
+  "home-timeline-redis": {
+    "type": "cache",
+    "stateful": true,
+    "interfaces": 1,
+    "description": "Redis store for home timeline storage.",
+    "description_source": "llm_blind_run1"
+  },
+  "home-timeline-service": {
+    "type": "service",
+    "stateful": false,
+    "interfaces": 2,
+    "description": "Reads a user's home timeline of posts from followed users.",
+    "description_source": "llm_blind_run1"
+  },
+  "media-frontend": {
+    "type": "frontend",
+    "stateful": false,
+    "interfaces": 1,
+    "description": "Frontend that serves media (images, videos) uploads and downloads.",
+    "description_source": "llm_blind_run1"
+  },
+  "media-memcached": {
+    "type": "cache",
+    "stateful": true,
+    "interfaces": 1,
+    "description": "Memcached cache for media storage.",
+    "description_source": "llm_blind_run1"
+  },
+  "media-mongodb": {
+    "type": "datastore",
+    "stateful": true,
+    "interfaces": 1,
+    "description": "MongoDB database for media storage.",
+    "description_source": "llm_blind_run1"
+  },
+  "media-service": {
+    "type": "service",
+    "stateful": false,
+    "interfaces": 1,
+    "description": "Handles optional media attached to posts.",
+    "description_source": "llm_blind_run1"
+  },
+  "nginx-thrift": {
+    "type": "gateway",
+    "stateful": false,
+    "interfaces": 1,
+    "description": "Front-end web server that routes API requests to the logic tier microservices.",
+    "description_source": "llm_blind_run1"
+  },
+  "post-storage-memcached": {
+    "type": "cache",
+    "stateful": true,
+    "interfaces": 1,
+    "description": "Memcached cache for post storage.",
+    "description_source": "llm_blind_run1"
+  },
+  "post-storage-mongodb": {
+    "type": "datastore",
+    "stateful": true,
+    "interfaces": 1,
+    "description": "MongoDB database for post storage.",
+    "description_source": "llm_blind_run1"
+  },
+  "post-storage-service": {
+    "type": "service",
+    "stateful": false,
+    "interfaces": 3,
+    "description": "Stores and retrieves posts backed by post cache and database.",
+    "description_source": "llm_blind_run1"
+  },
+  "social-graph-mongodb": {
+    "type": "datastore",
+    "stateful": true,
+    "interfaces": 1,
+    "description": "MongoDB database for social graph storage.",
+    "description_source": "llm_blind_run1"
+  },
+  "social-graph-redis": {
+    "type": "cache",
+    "stateful": true,
+    "interfaces": 1,
+    "description": "social graph redis (cache)",
+    "description_source": "template"
+  },
+  "social-graph-service": {
+    "type": "service",
+    "stateful": false,
+    "interfaces": 7,
+    "description": "Manages unidirectional follow and unfollow relationships.",
+    "description_source": "llm_blind_run1"
+  },
+  "text-service": {
+    "type": "service",
+    "stateful": false,
+    "interfaces": 1,
+    "description": "Processes the text content of a post.",
+    "description_source": "llm_blind_run1"
+  },
+  "unique-id-service": {
+    "type": "service",
+    "stateful": false,
+    "interfaces": 1,
+    "description": "Generates unique identifiers for new posts.",
+    "description_source": "llm_blind_run1"
+  },
+  "url-shorten-memcached": {
+    "type": "cache",
+    "stateful": true,
+    "interfaces": 1,
+    "description": "url shorten memcached (cache)",
+    "description_source": "template"
+  },
+  "url-shorten-mongodb": {
+    "type": "datastore",
+    "stateful": true,
+    "interfaces": 1,
+    "description": "url shorten mongodb (datastore)",
+    "description_source": "template"
+  },
+  "url-shorten-service": {
+    "type": "service",
+    "stateful": false,
+    "interfaces": 2,
+    "description": "Creates shortened URLs embedded in posts.",
+    "description_source": "llm_blind_run1"
+  },
+  "user-memcached": {
+    "type": "cache",
+    "stateful": true,
+    "interfaces": 1,
+    "description": "Memcached cache for user storage.",
+    "description_source": "llm_blind_run1"
+  },
+  "user-mention-service": {
+    "type": "service",
+    "stateful": false,
+    "interfaces": 1,
+    "description": "Handles user tags (mentions) in posts.",
+    "description_source": "llm_blind_run1"
+  },
+  "user-mongodb": {
+    "type": "datastore",
+    "stateful": true,
+    "interfaces": 1,
+    "description": "MongoDB database for user storage.",
+    "description_source": "llm_blind_run1"
+  },
+  "user-service": {
+    "type": "service",
+    "stateful": false,
+    "interfaces": 6,
+    "description": "Handles user registration, login and user credentials.",
+    "description_source": "llm_blind_run1"
+  },
+  "user-timeline-mongodb": {
+    "type": "datastore",
+    "stateful": true,
+    "interfaces": 1,
+    "description": "MongoDB database for user timeline storage.",
+    "description_source": "llm_blind_run1"
+  },
+  "user-timeline-redis": {
+    "type": "cache",
+    "stateful": true,
+    "interfaces": 1,
+    "description": "Redis store for user timeline storage.",
+    "description_source": "llm_blind_run1"
+  },
+  "user-timeline-service": {
+    "type": "service",
+    "stateful": false,
+    "interfaces": 2,
+    "description": "Maintains and serves each user's own timeline of posts.",
+    "description_source": "llm_blind_run1"
+  }
+}

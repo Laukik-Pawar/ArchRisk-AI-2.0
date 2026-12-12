@@ -1,0 +1,86 @@
+{
+  "adservice": {
+    "type": "service",
+    "stateful": false,
+    "interfaces": 1,
+    "description": "Java service that provides text ads based on given context words.",
+    "description_source": "llm_blind_run1"
+  },
+  "cartservice": {
+    "type": "service",
+    "stateful": false,
+    "interfaces": 3,
+    "description": "C# service that stores and retrieves the items in the user's shopping cart using Redis.",
+    "description_source": "llm_blind_run1"
+  },
+  "checkoutservice": {
+    "type": "service",
+    "stateful": false,
+    "interfaces": 1,
+    "description": "Go service that retrieves the user cart, prepares the order and orchestrates payment, shipping and email notification.",
+    "description_source": "llm_blind_run1"
+  },
+  "currencyservice": {
+    "type": "service",
+    "stateful": false,
+    "interfaces": 2,
+    "description": "Node.js service that converts money amounts between currencies and is the highest QPS service.",
+    "description_source": "llm_blind_run1"
+  },
+  "emailservice": {
+    "type": "service",
+    "stateful": false,
+    "interfaces": 1,
+    "description": "Python service that sends users an order confirmation email (mock).",
+    "description_source": "llm_blind_run1"
+  },
+  "frontend": {
+    "type": "frontend",
+    "stateful": false,
+    "interfaces": 1,
+    "description": "Go HTTP server that serves the website and automatically generates session IDs for all users.",
+    "description_source": "llm_blind_run1"
+  },
+  "loadgenerator": {
+    "type": "load_generator",
+    "stateful": false,
+    "interfaces": 0,
+    "description": "Python/Locust tool that continuously sends requests imitating realistic user shopping flows to the frontend.",
+    "description_source": "llm_blind_run1"
+  },
+  "paymentservice": {
+    "type": "service",
+    "stateful": false,
+    "interfaces": 1,
+    "description": "Node.js service that charges the given credit card (mock) and returns a transaction ID.",
+    "description_source": "llm_blind_run1"
+  },
+  "productcatalogservice": {
+    "type": "service",
+    "stateful": false,
+    "interfaces": 3,
+    "description": "Go service that provides the product list from a JSON file and supports product search and lookup.",
+    "description_source": "llm_blind_run1"
+  },
+  "recommendationservice": {
+    "type": "service",
+    "stateful": false,
+    "interfaces": 1,
+    "description": "Python service that recommends other products based on what is in the cart.",
+    "description_source": "llm_blind_run1"
+  },
+  "redis-cart": {
+    "type": "cache",
+    "stateful": true,
+    "interfaces": 1,
+    "description": "Redis store holding the items in users' shopping carts.",
+    "description_source": "llm_blind_run1"
+  },
+  "shippingservice": {
+    "type": "service",
+    "stateful": false,
+    "interfaces": 2,
+    "description": "Go service that gives shipping cost estimates based on the cart and ships items to an address (mock).",
+    "description_source": "llm_blind_run1"
+  }
+}

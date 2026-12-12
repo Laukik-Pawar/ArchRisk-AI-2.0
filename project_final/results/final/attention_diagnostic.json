@@ -1,0 +1,38 @@
+[
+  {
+    "weight_decay": 0.0005,
+    "layers": [
+      {
+        "query_norm": 0.0,
+        "key_norm": 0.0,
+        "max_dev_from_uniform": 0.0
+      },
+      {
+        "query_norm": 0.0,
+        "key_norm": 0.0,
+        "max_dev_from_uniform": 0.0
+      }
+    ],
+    "attention_vs_label": null,
+    "attention_vs_composite": null,
+    "prediction_spearman": 0.694
+  },
+  {
+    "weight_decay": 0.0,
+    "layers": [
+      {
+        "query_norm": 6.5301,
+        "key_norm": 6.8751,
+        "max_dev_from_uniform": 0.01813693717122078
+      },
+      {
+        "query_norm": 6.9126,
+        "key_norm": 6.8361,
+        "max_dev_from_uniform": 0.44803231954574585
+      }
+    ],
+    "attention_vs_label": -0.384,
+    "attention_vs_composite": -0.363,
+    "prediction_spearman": 0.738
+  }
+]

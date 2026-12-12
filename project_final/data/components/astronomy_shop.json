@@ -1,0 +1,149 @@
+{
+  "accounting": {
+    "type": "service",
+    "stateful": false,
+    "interfaces": 1,
+    "description": ".NET service that consumes new orders from a Kafka topic.",
+    "description_source": "llm_blind_run1"
+  },
+  "ad": {
+    "type": "service",
+    "stateful": false,
+    "interfaces": 1,
+    "description": "Provides advertisements based on context keys, or random ads when none are given.",
+    "description_source": "llm_blind_run1"
+  },
+  "astronomy-db": {
+    "type": "datastore",
+    "stateful": true,
+    "interfaces": 1,
+    "description": "Relational database queried by the product catalog service.",
+    "description_source": "llm_blind_run1"
+  },
+  "cart": {
+    "type": "service",
+    "stateful": false,
+    "interfaces": 3,
+    "description": "Stores and retrieves user shopping carts using Valkey.",
+    "description_source": "llm_blind_run1"
+  },
+  "checkout": {
+    "type": "service",
+    "stateful": false,
+    "interfaces": 1,
+    "description": "Provides checkout services for the application and publishes new orders to Kafka.",
+    "description_source": "llm_blind_run1"
+  },
+  "currency": {
+    "type": "service",
+    "stateful": false,
+    "interfaces": 2,
+    "description": "C++ service that converts amounts from one currency to another.",
+    "description_source": "llm_blind_run1"
+  },
+  "email": {
+    "type": "service",
+    "stateful": false,
+    "interfaces": 1,
+    "description": "Sends the customer an order confirmation email by rendering it as a log message.",
+    "description_source": "llm_blind_run1"
+  },
+  "flagd": {
+    "type": "config",
+    "stateful": false,
+    "interfaces": 1,
+    "description": "Feature flag service that services query for flag values such as intlShippingSlowdown.",
+    "description_source": "llm_blind_run1"
+  },
+  "flagd-ui": {
+    "type": "frontend",
+    "stateful": false,
+    "interfaces": 1,
+    "description": "flagd ui (frontend)",
+    "description_source": "template"
+  },
+  "fraud-detection": {
+    "type": "service",
+    "stateful": false,
+    "interfaces": 1,
+    "description": "Service that receives new orders from a Kafka topic and flags suspected fraud cases.",
+    "description_source": "llm_blind_run1"
+  },
+  "frontend": {
+    "type": "frontend",
+    "stateful": false,
+    "interfaces": 8,
+    "description": "Next.js webstore with a client-side application and an API layer exposing REST endpoints to backend services.",
+    "description_source": "llm_blind_run1"
+  },
+  "frontend-proxy": {
+    "type": "gateway",
+    "stateful": false,
+    "interfaces": 1,
+    "description": "Envoy-based reverse proxy for the various user-facing web interfaces.",
+    "description_source": "llm_blind_run1"
+  },
+  "image-provider": {
+    "type": "service",
+    "stateful": false,
+    "interfaces": 1,
+    "description": "image provider (service)",
+    "description_source": "template"
+  },
+  "kafka": {
+    "type": "queue",
+    "stateful": true,
+    "interfaces": 1,
+    "description": "KRaft-mode message queue connecting checkout with the accounting and fraud detection services.",
+    "description_source": "llm_blind_run1"
+  },
+  "load-generator": {
+    "type": "load_generator",
+    "stateful": false,
+    "interfaces": 0,
+    "description": "Locust-based generator that creates simulated HTTP and headless-browser traffic against the frontend.",
+    "description_source": "llm_blind_run1"
+  },
+  "payment": {
+    "type": "service",
+    "stateful": false,
+    "interfaces": 1,
+    "description": "Processes and validates payments for the application.",
+    "description_source": "llm_blind_run1"
+  },
+  "product-catalog": {
+    "type": "service",
+    "stateful": false,
+    "interfaces": 3,
+    "description": "Go gRPC service serving the product catalog backed by PostgreSQL.",
+    "description_source": "llm_blind_run1"
+  },
+  "quote": {
+    "type": "service",
+    "stateful": false,
+    "interfaces": 1,
+    "description": "PHP service that calculates shipping costs based on the number of items.",
+    "description_source": "llm_blind_run1"
+  },
+  "recommendation": {
+    "type": "service",
+    "stateful": false,
+    "interfaces": 1,
+    "description": "Spring Boot service recommending other products based on the currently selected product.",
+    "description_source": "llm_blind_run1"
+  },
+  "shipping": {
+    "type": "service",
+    "stateful": false,
+    "interfaces": 2,
+    "description": "Rust service that gets price quotes from quote, provides tracking IDs, and simulates fulfillment and shipping.",
+    "description_source": "llm_blind_run1"
+  },
+  "valkey-cart": {
+    "type": "cache",
+    "stateful": true,
+    "interfaces": 1,
+    "description": "In-memory key-value store holding user shopping carts.",
+    "description_source": "llm_blind_run1"
+  }
+}

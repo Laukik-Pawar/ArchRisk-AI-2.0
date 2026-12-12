@@ -1,0 +1,28 @@
+{
+  "system": "Bank of Anthos",
+  "components": [
+    {"id": "frontend", "type": "frontend", "stateful": false, "description": "Python Flask HTTP server that serves the website, including login, signup, and home pages."},
+    {"id": "ledger-writer", "type": "service", "stateful": false, "description": "Java Spring Boot service that accepts and validates incoming transactions before writing them to the ledger."},
+    {"id": "balance-reader", "type": "service", "stateful": false, "description": "Java Spring Boot service that provides an efficient readable cache of user balances read from ledger-db."},
+    {"id": "transaction-history", "type": "service", "stateful": false, "description": "Java Spring Boot service that provides an efficient readable cache of past transactions read from ledger-db."},
+    {"id": "ledger-db", "type": "datastore", "stateful": true, "description": "Append-only PostgreSQL ledger that is the source of truth for all transaction data."},
+    {"id": "user-service", "type": "service", "stateful": false, "description": "Python Flask service that manages user accounts and authentication and signs JWTs used by other services."},
+    {"id": "contacts", "type": "service", "stateful": false, "description": "Python Flask service that stores the list of saved accounts associated with a user for payment and deposit forms."},
+    {"id": "accounts-db", "type": "datastore", "stateful": true, "description": "PostgreSQL database for user accounts and associated data."},
+    {"id": "loadgenerator", "type": "load_generator", "stateful": false, "description": "Python Locust load generator that continuously sends requests imitating users to the frontend."}
+  ],
+  "dependencies": [
+    {"source": "loadgenerator", "target": "frontend", "evidence": "explicit", "reason": "Continuously sends requests imitating users to the frontend."},
+    {"source": "frontend", "target": "ledger-writer", "evidence": "explicit", "reason": "Submits a new internal payment transaction to `ledgerwriter`"},
+    {"source": "frontend", "target": "user-service", "evidence": "explicit", "reason": "Submits login request to `userservice`"},
+    {"source": "frontend", "target": "balance-reader", "evidence": "implied", "reason": "BALANCES_API_ADDR: the address and port of the `balancereader` service"},
+    {"source": "frontend", "target": "transaction-history", "evidence": "implied", "reason": "HISTORY_API_ADDR: the address and port of the `transactionhistory` service"},
+    {"source": "frontend", "target": "contacts", "evidence": "implied", "reason": "CONTACTS_API_ADDR: the address and port of the `contacts` service"},
+    {"source": "ledger-writer", "target": "ledger-db", "evidence": "explicit", "reason": "validates incoming transactions before writing them to the ledger"},
+    {"source": "ledger-writer", "target": "balance-reader", "evidence": "implied", "reason": "BALANCES_API_ADDR: the address and port of the `balancereader` service"},
+    {"source": "balance-reader", "target": "ledger-db", "evidence": "explicit", "reason": "The `balance-reader` reads and caches data from the `ledger-db`"},
+    {"source": "transaction-history", "target": "ledger-db", "evidence": "explicit", "reason": "The `transaction-history` reads and caches data from the `ledger-db`"},
+    {"source": "user-service", "target": "accounts-db", "evidence": "implied", "reason": "ACCOUNTS_DB_URI: the complete URI for the `accounts-db` database"},
+    {"source": "contacts", "target": "accounts-db", "evidence": "implied", "reason": "ACCOUNTS_DB_URI: the complete URI for the `accounts-db` database"}
+  ]
+}

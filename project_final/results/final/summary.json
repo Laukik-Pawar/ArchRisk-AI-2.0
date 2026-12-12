@@ -1,0 +1,1248 @@
+{
+  "n_seeds": 5,
+  "test_graphs_per_system": 31,
+  "overall_mean_over_systems": {
+    "composite": {
+      "mae": null,
+      "spearman": {
+        "mean": 0.223,
+        "sd": 0.017
+      },
+      "kendall": {
+        "mean": 0.169,
+        "sd": 0.013
+      },
+      "top5_jaccard": {
+        "mean": 0.257,
+        "sd": 0.008
+      }
+    },
+    "gcn": {
+      "mae": {
+        "mean": 0.105,
+        "sd": 0.004
+      },
+      "spearman": {
+        "mean": 0.684,
+        "sd": 0.018
+      },
+      "kendall": {
+        "mean": 0.571,
+        "sd": 0.018
+      },
+      "top5_jaccard": {
+        "mean": 0.444,
+        "sd": 0.027
+      }
+    },
+    "gin": {
+      "mae": {
+        "mean": 0.113,
+        "sd": 0.008
+      },
+      "spearman": {
+        "mean": 0.814,
+        "sd": 0.023
+      },
+      "kendall": {
+        "mean": 0.694,
+        "sd": 0.026
+      },
+      "top5_jaccard": {
+        "mean": 0.529,
+        "sd": 0.033
+      }
+    },
+    "graphgps": {
+      "mae": {
+        "mean": 0.089,
+        "sd": 0.006
+      },
+      "spearman": {
+        "mean": 0.857,
+        "sd": 0.021
+      },
+      "kendall": {
+        "mean": 0.76,
+        "sd": 0.023
+      },
+      "top5_jaccard": {
+        "mean": 0.588,
+        "sd": 0.025
+      }
+    },
+    "in_degree": {
+      "mae": null,
+      "spearman": {
+        "mean": 0.723,
+        "sd": 0.007
+      },
+      "kendall": {
+        "mean": 0.654,
+        "sd": 0.007
+      },
+      "top5_jaccard": {
+        "mean": 0.515,
+        "sd": 0.006
+      }
+    },
+    "random_forest": {
+      "mae": {
+        "mean": 0.147,
+        "sd": 0.006
+      },
+      "spearman": {
+        "mean": 0.237,
+        "sd": 0.058
+      },
+      "kendall": {
+        "mean": 0.179,
+        "sd": 0.045
+      },
+      "top5_jaccard": {
+        "mean": 0.293,
+        "sd": 0.009
+      }
+    }
+  },
+  "true_graphs_only": {
+    "composite": {
+      "mae": null,
+      "spearman": {
+        "mean": 0.007,
+        "sd": 0.0
+      },
+      "kendall": {
+        "mean": 0.005,
+        "sd": 0.0
+      },
+      "top5_jaccard": {
+        "mean": 0.227,
+        "sd": 0.0
+      }
+    },
+    "gcn": {
+      "mae": {
+        "mean": 0.082,
+        "sd": 0.004
+      },
+      "spearman": {
+        "mean": 0.779,
+        "sd": 0.023
+      },
+      "kendall": {
+        "mean": 0.67,
+        "sd": 0.026
+      },
+      "top5_jaccard": {
+        "mean": 0.526,
+        "sd": 0.055
+      }
+    },
+    "gin": {
+      "mae": {
+        "mean": 0.113,
+        "sd": 0.009
+      },
+      "spearman": {
+        "mean": 0.795,
+        "sd": 0.026
+      },
+      "kendall": {
+        "mean": 0.683,
+        "sd": 0.026
+      },
+      "top5_jaccard": {
+        "mean": 0.475,
+        "sd": 0.015
+      }
+    },
+    "graphgps": {
+      "mae": {
+        "mean": 0.085,
+        "sd": 0.007
+      },
+      "spearman": {
+        "mean": 0.842,
+        "sd": 0.03
+      },
+      "kendall": {
+        "mean": 0.751,
+        "sd": 0.032
+      },
+      "top5_jaccard": {
+        "mean": 0.48,
+        "sd": 0.025
+      }
+    },
+    "in_degree": {
+      "mae": null,
+      "spearman": {
+        "mean": 0.606,
+        "sd": 0.0
+      },
+      "kendall": {
+        "mean": 0.559,
+        "sd": 0.0
+      },
+      "top5_jaccard": {
+        "mean": 0.555,
+        "sd": 0.0
+      }
+    },
+    "random_forest": {
+      "mae": {
+        "mean": 0.125,
+        "sd": 0.007
+      },
+      "spearman": {
+        "mean": 0.282,
+        "sd": 0.096
+      },
+      "kendall": {
+        "mean": 0.211,
+        "sd": 0.079
+      },
+      "top5_jaccard": {
+        "mean": 0.351,
+        "sd": 0.024
+      }
+    }
+  },
+  "per_held_out_system": {
+    "astronomy_shop": {
+      "composite": {
+        "mae": null,
+        "spearman": {
+          "mean": 0.151,
+          "sd": 0.026
+        },
+        "kendall": {
+          "mean": 0.103,
+          "sd": 0.02
+        },
+        "top5_jaccard": {
+          "mean": 0.115,
+          "sd": 0.021
+        }
+      },
+      "gcn": {
+        "mae": {
+          "mean": 0.102,
+          "sd": 0.003
+        },
+        "spearman": {
+          "mean": 0.543,
+          "sd": 0.028
+        },
+        "kendall": {
+          "mean": 0.409,
+          "sd": 0.022
+        },
+        "top5_jaccard": {
+          "mean": 0.324,
+          "sd": 0.034
+        }
+      },
+      "gin": {
+        "mae": {
+          "mean": 0.104,
+          "sd": 0.01
+        },
+        "spearman": {
+          "mean": 0.713,
+          "sd": 0.02
+        },
+        "kendall": {
+          "mean": 0.587,
+          "sd": 0.018
+        },
+        "top5_jaccard": {
+          "mean": 0.466,
+          "sd": 0.019
+        }
+      },
+      "graphgps": {
+        "mae": {
+          "mean": 0.095,
+          "sd": 0.019
+        },
+        "spearman": {
+          "mean": 0.748,
+          "sd": 0.032
+        },
+        "kendall": {
+          "mean": 0.634,
+          "sd": 0.034
+        },
+        "top5_jaccard": {
+          "mean": 0.479,
+          "sd": 0.025
+        }
+      },
+      "in_degree": {
+        "mae": null,
+        "spearman": {
+          "mean": 0.596,
+          "sd": 0.019
+        },
+        "kendall": {
+          "mean": 0.514,
+          "sd": 0.014
+        },
+        "top5_jaccard": {
+          "mean": 0.393,
+          "sd": 0.012
+        }
+      },
+      "random_forest": {
+        "mae": {
+          "mean": 0.134,
+          "sd": 0.026
+        },
+        "spearman": {
+          "mean": 0.266,
+          "sd": 0.194
+        },
+        "kendall": {
+          "mean": 0.192,
+          "sd": 0.144
+        },
+        "top5_jaccard": {
+          "mean": 0.165,
+          "sd": 0.074
+        }
+      }
+    },
+    "bank_of_anthos": {
+      "composite": {
+        "mae": null,
+        "spearman": {
+          "mean": 0.374,
+          "sd": 0.054
+        },
+        "kendall": {
+          "mean": 0.299,
+          "sd": 0.045
+        },
+        "top5_jaccard": {
+          "mean": 0.552,
+          "sd": 0.04
+        }
+      },
+      "gcn": {
+        "mae": {
+          "mean": 0.138,
+          "sd": 0.009
+        },
+        "spearman": {
+          "mean": 0.82,
+          "sd": 0.061
+        },
+        "kendall": {
+          "mean": 0.752,
+          "sd": 0.056
+        },
+        "top5_jaccard": {
+          "mean": 0.678,
+          "sd": 0.029
+        }
+      },
+      "gin": {
+        "mae": {
+          "mean": 0.151,
+          "sd": 0.015
+        },
+        "spearman": {
+          "mean": 0.904,
+          "sd": 0.021
+        },
+        "kendall": {
+          "mean": 0.824,
+          "sd": 0.024
+        },
+        "top5_jaccard": {
+          "mean": 0.768,
+          "sd": 0.026
+        }
+      },
+      "graphgps": {
+        "mae": {
+          "mean": 0.141,
+          "sd": 0.015
+        },
+        "spearman": {
+          "mean": 0.949,
+          "sd": 0.013
+        },
+        "kendall": {
+          "mean": 0.889,
+          "sd": 0.021
+        },
+        "top5_jaccard": {
+          "mean": 0.802,
+          "sd": 0.015
+        }
+      },
+      "in_degree": {
+        "mae": null,
+        "spearman": {
+          "mean": 0.898,
+          "sd": 0.02
+        },
+        "kendall": {
+          "mean": 0.844,
+          "sd": 0.022
+        },
+        "top5_jaccard": {
+          "mean": 0.833,
+          "sd": 0.02
+        }
+      },
+      "random_forest": {
+        "mae": {
+          "mean": 0.193,
+          "sd": 0.011
+        },
+        "spearman": {
+          "mean": 0.472,
+          "sd": 0.066
+        },
+        "kendall": {
+          "mean": 0.376,
+          "sd": 0.066
+        },
+        "top5_jaccard": {
+          "mean": 0.593,
+          "sd": 0.018
+        }
+      }
+    },
+    "hotel_reservation": {
+      "composite": {
+        "mae": null,
+        "spearman": {
+          "mean": 0.047,
+          "sd": 0.045
+        },
+        "kendall": {
+          "mean": 0.038,
+          "sd": 0.032
+        },
+        "top5_jaccard": {
+          "mean": 0.175,
+          "sd": 0.008
+        }
+      },
+      "gcn": {
+        "mae": {
+          "mean": 0.094,
+          "sd": 0.008
+        },
+        "spearman": {
+          "mean": 0.574,
+          "sd": 0.041
+        },
+        "kendall": {
+          "mean": 0.458,
+          "sd": 0.038
+        },
+        "top5_jaccard": {
+          "mean": 0.229,
+          "sd": 0.033
+        }
+      },
+      "gin": {
+        "mae": {
+          "mean": 0.084,
+          "sd": 0.005
+        },
+        "spearman": {
+          "mean": 0.835,
+          "sd": 0.048
+        },
+        "kendall": {
+          "mean": 0.71,
+          "sd": 0.056
+        },
+        "top5_jaccard": {
+          "mean": 0.464,
+          "sd": 0.091
+        }
+      },
+      "graphgps": {
+        "mae": {
+          "mean": 0.051,
+          "sd": 0.009
+        },
+        "spearman": {
+          "mean": 0.854,
+          "sd": 0.049
+        },
+        "kendall": {
+          "mean": 0.756,
+          "sd": 0.036
+        },
+        "top5_jaccard": {
+          "mean": 0.592,
+          "sd": 0.073
+        }
+      },
+      "in_degree": {
+        "mae": null,
+        "spearman": {
+          "mean": 0.755,
+          "sd": 0.01
+        },
+        "kendall": {
+          "mean": 0.698,
+          "sd": 0.008
+        },
+        "top5_jaccard": {
+          "mean": 0.425,
+          "sd": 0.007
+        }
+      },
+      "random_forest": {
+        "mae": {
+          "mean": 0.135,
+          "sd": 0.014
+        },
+        "spearman": {
+          "mean": 0.146,
+          "sd": 0.108
+        },
+        "kendall": {
+          "mean": 0.114,
+          "sd": 0.092
+        },
+        "top5_jaccard": {
+          "mean": 0.215,
+          "sd": 0.082
+        }
+      }
+    },
+    "online_boutique": {
+      "composite": {
+        "mae": null,
+        "spearman": {
+          "mean": 0.245,
+          "sd": 0.026
+        },
+        "kendall": {
+          "mean": 0.185,
+          "sd": 0.024
+        },
+        "top5_jaccard": {
+          "mean": 0.376,
+          "sd": 0.023
+        }
+      },
+      "gcn": {
+        "mae": {
+          "mean": 0.124,
+          "sd": 0.014
+        },
+        "spearman": {
+          "mean": 0.787,
+          "sd": 0.015
+        },
+        "kendall": {
+          "mean": 0.676,
+          "sd": 0.014
+        },
+        "top5_jaccard": {
+          "mean": 0.624,
+          "sd": 0.036
+        }
+      },
+      "gin": {
+        "mae": {
+          "mean": 0.12,
+          "sd": 0.024
+        },
+        "spearman": {
+          "mean": 0.865,
+          "sd": 0.034
+        },
+        "kendall": {
+          "mean": 0.744,
+          "sd": 0.044
+        },
+        "top5_jaccard": {
+          "mean": 0.69,
+          "sd": 0.044
+        }
+      },
+      "graphgps": {
+        "mae": {
+          "mean": 0.071,
+          "sd": 0.029
+        },
+        "spearman": {
+          "mean": 0.899,
+          "sd": 0.027
+        },
+        "kendall": {
+          "mean": 0.812,
+          "sd": 0.038
+        },
+        "top5_jaccard": {
+          "mean": 0.704,
+          "sd": 0.033
+        }
+      },
+      "in_degree": {
+        "mae": null,
+        "spearman": {
+          "mean": 0.747,
+          "sd": 0.017
+        },
+        "kendall": {
+          "mean": 0.684,
+          "sd": 0.015
+        },
+        "top5_jaccard": {
+          "mean": 0.628,
+          "sd": 0.024
+        }
+      },
+      "random_forest": {
+        "mae": {
+          "mean": 0.155,
+          "sd": 0.008
+        },
+        "spearman": {
+          "mean": 0.025,
+          "sd": 0.265
+        },
+        "kendall": {
+          "mean": 0.009,
+          "sd": 0.21
+        },
+        "top5_jaccard": {
+          "mean": 0.274,
+          "sd": 0.109
+        }
+      }
+    },
+    "social_network": {
+      "composite": {
+        "mae": null,
+        "spearman": {
+          "mean": 0.295,
+          "sd": 0.031
+        },
+        "kendall": {
+          "mean": 0.221,
+          "sd": 0.025
+        },
+        "top5_jaccard": {
+          "mean": 0.065,
+          "sd": 0.012
+        }
+      },
+      "gcn": {
+        "mae": {
+          "mean": 0.064,
+          "sd": 0.006
+        },
+        "spearman": {
+          "mean": 0.696,
+          "sd": 0.039
+        },
+        "kendall": {
+          "mean": 0.562,
+          "sd": 0.044
+        },
+        "top5_jaccard": {
+          "mean": 0.367,
+          "sd": 0.077
+        }
+      },
+      "gin": {
+        "mae": {
+          "mean": 0.107,
+          "sd": 0.003
+        },
+        "spearman": {
+          "mean": 0.75,
+          "sd": 0.056
+        },
+        "kendall": {
+          "mean": 0.604,
+          "sd": 0.054
+        },
+        "top5_jaccard": {
+          "mean": 0.257,
+          "sd": 0.072
+        }
+      },
+      "graphgps": {
+        "mae": {
+          "mean": 0.088,
+          "sd": 0.023
+        },
+        "spearman": {
+          "mean": 0.837,
+          "sd": 0.063
+        },
+        "kendall": {
+          "mean": 0.707,
+          "sd": 0.067
+        },
+        "top5_jaccard": {
+          "mean": 0.363,
+          "sd": 0.079
+        }
+      },
+      "in_degree": {
+        "mae": null,
+        "spearman": {
+          "mean": 0.62,
+          "sd": 0.027
+        },
+        "kendall": {
+          "mean": 0.531,
+          "sd": 0.027
+        },
+        "top5_jaccard": {
+          "mean": 0.297,
+          "sd": 0.016
+        }
+      },
+      "random_forest": {
+        "mae": {
+          "mean": 0.116,
+          "sd": 0.008
+        },
+        "spearman": {
+          "mean": 0.277,
+          "sd": 0.068
+        },
+        "kendall": {
+          "mean": 0.206,
+          "sd": 0.052
+        },
+        "top5_jaccard": {
+          "mean": 0.216,
+          "sd": 0.059
+        }
+      }
+    }
+  },
+  "attention": {
+    "astronomy_shop": {
+      "attention_vs_label": {
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "attention_vs_composite": {
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "composite_vs_label": {
+        "mean": -0.055,
+        "sd": 0.0
+      },
+      "graphgps_pred_vs_label": {
+        "mean": 0.685,
+        "sd": 0.033
+      }
+    },
+    "bank_of_anthos": {
+      "attention_vs_label": {
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "attention_vs_composite": {
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "composite_vs_label": {
+        "mean": 0.454,
+        "sd": 0.0
+      },
+      "graphgps_pred_vs_label": {
+        "mean": 0.957,
+        "sd": 0.0
+      }
+    },
+    "hotel_reservation": {
+      "attention_vs_label": {
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "attention_vs_composite": {
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "composite_vs_label": {
+        "mean": -0.493,
+        "sd": 0.0
+      },
+      "graphgps_pred_vs_label": {
+        "mean": 0.805,
+        "sd": 0.092
+      }
+    },
+    "online_boutique": {
+      "attention_vs_label": {
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "attention_vs_composite": {
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "composite_vs_label": {
+        "mean": -0.002,
+        "sd": 0.0
+      },
+      "graphgps_pred_vs_label": {
+        "mean": 0.897,
+        "sd": 0.08
+      }
+    },
+    "social_network": {
+      "attention_vs_label": {
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "attention_vs_composite": {
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "composite_vs_label": {
+        "mean": 0.131,
+        "sd": 0.0
+      },
+      "graphgps_pred_vs_label": {
+        "mean": 0.865,
+        "sd": 0.047
+      }
+    }
+  },
+  "tiers": {
+    "astronomy_shop": {
+      "ari": {
+        "mean": 0.276,
+        "sd": 0.085
+      },
+      "high_tier_recall": {
+        "mean": 0.8,
+        "sd": 0.314
+      }
+    },
+    "bank_of_anthos": {
+      "ari": {
+        "mean": 0.699,
+        "sd": 0.291
+      },
+      "high_tier_recall": {
+        "mean": 1.0,
+        "sd": 0.0
+      }
+    },
+    "hotel_reservation": {
+      "ari": {
+        "mean": 0.729,
+        "sd": 0.185
+      },
+      "high_tier_recall": {
+        "mean": 0.2,
+        "sd": 0.447
+      }
+    },
+    "online_boutique": {
+      "ari": {
+        "mean": 0.216,
+        "sd": 0.135
+      },
+      "high_tier_recall": {
+        "mean": 0.657,
+        "sd": 0.329
+      }
+    },
+    "social_network": {
+      "ari": {
+        "mean": 0.258,
+        "sd": 0.092
+      },
+      "high_tier_recall": {
+        "mean": 1.0,
+        "sd": 0.0
+      }
+    }
+  },
+  "pipeline_on_extracted": {
+    "astronomy_shop": {
+      "gcn": {
+        "mae": {
+          "mean": 0.089,
+          "sd": 0.005
+        },
+        "spearman": {
+          "mean": 0.477,
+          "sd": 0.038
+        },
+        "kendall": {
+          "mean": 0.367,
+          "sd": 0.029
+        },
+        "top5_jaccard": {
+          "mean": 0.3,
+          "sd": 0.0
+        }
+      },
+      "gin": {
+        "mae": {
+          "mean": 0.077,
+          "sd": 0.006
+        },
+        "spearman": {
+          "mean": 0.644,
+          "sd": 0.039
+        },
+        "kendall": {
+          "mean": 0.553,
+          "sd": 0.045
+        },
+        "top5_jaccard": {
+          "mean": 0.416,
+          "sd": 0.065
+        }
+      },
+      "graphgps": {
+        "mae": {
+          "mean": 0.075,
+          "sd": 0.005
+        },
+        "spearman": {
+          "mean": 0.679,
+          "sd": 0.048
+        },
+        "kendall": {
+          "mean": 0.566,
+          "sd": 0.04
+        },
+        "top5_jaccard": {
+          "mean": 0.387,
+          "sd": 0.079
+        }
+      },
+      "random_forest": {
+        "mae": {
+          "mean": 0.124,
+          "sd": 0.033
+        },
+        "spearman": {
+          "mean": 0.198,
+          "sd": 0.252
+        },
+        "kendall": {
+          "mean": 0.131,
+          "sd": 0.186
+        },
+        "top5_jaccard": {
+          "mean": 0.146,
+          "sd": 0.096
+        }
+      },
+      "simulation_on_extracted": {
+        "mae": {
+          "mean": 0.023,
+          "sd": 0.0
+        },
+        "spearman": {
+          "mean": 0.958,
+          "sd": 0.0
+        },
+        "kendall": {
+          "mean": 0.909,
+          "sd": 0.0
+        },
+        "top5_jaccard": {
+          "mean": 0.875,
+          "sd": 0.0
+        }
+      }
+    },
+    "bank_of_anthos": {
+      "gcn": {
+        "mae": {
+          "mean": 0.107,
+          "sd": 0.012
+        },
+        "spearman": {
+          "mean": 0.957,
+          "sd": 0.0
+        },
+        "kendall": {
+          "mean": 0.913,
+          "sd": 0.0
+        },
+        "top5_jaccard": {
+          "mean": 0.714,
+          "sd": 0.0
+        }
+      },
+      "gin": {
+        "mae": {
+          "mean": 0.15,
+          "sd": 0.021
+        },
+        "spearman": {
+          "mean": 0.896,
+          "sd": 0.05
+        },
+        "kendall": {
+          "mean": 0.828,
+          "sd": 0.069
+        },
+        "top5_jaccard": {
+          "mean": 0.714,
+          "sd": 0.0
+        }
+      },
+      "graphgps": {
+        "mae": {
+          "mean": 0.143,
+          "sd": 0.019
+        },
+        "spearman": {
+          "mean": 0.957,
+          "sd": 0.0
+        },
+        "kendall": {
+          "mean": 0.913,
+          "sd": 0.0
+        },
+        "top5_jaccard": {
+          "mean": 0.714,
+          "sd": 0.0
+        }
+      },
+      "random_forest": {
+        "mae": {
+          "mean": 0.159,
+          "sd": 0.007
+        },
+        "spearman": {
+          "mean": 0.541,
+          "sd": 0.075
+        },
+        "kendall": {
+          "mean": 0.426,
+          "sd": 0.075
+        },
+        "top5_jaccard": {
+          "mean": 0.714,
+          "sd": 0.0
+        }
+      },
+      "simulation_on_extracted": {
+        "mae": {
+          "mean": 0.0,
+          "sd": 0.0
+        },
+        "spearman": {
+          "mean": 1.0,
+          "sd": 0.0
+        },
+        "kendall": {
+          "mean": 1.0,
+          "sd": 0.0
+        },
+        "top5_jaccard": {
+          "mean": 1.0,
+          "sd": 0.0
+        }
+      }
+    },
+    "online_boutique": {
+      "gcn": {
+        "mae": {
+          "mean": 0.079,
+          "sd": 0.015
+        },
+        "spearman": {
+          "mean": 0.914,
+          "sd": 0.014
+        },
+        "kendall": {
+          "mean": 0.833,
+          "sd": 0.019
+        },
+        "top5_jaccard": {
+          "mean": 0.714,
+          "sd": 0.0
+        }
+      },
+      "gin": {
+        "mae": {
+          "mean": 0.123,
+          "sd": 0.024
+        },
+        "spearman": {
+          "mean": 0.839,
+          "sd": 0.067
+        },
+        "kendall": {
+          "mean": 0.717,
+          "sd": 0.064
+        },
+        "top5_jaccard": {
+          "mean": 0.671,
+          "sd": 0.096
+        }
+      },
+      "graphgps": {
+        "mae": {
+          "mean": 0.067,
+          "sd": 0.029
+        },
+        "spearman": {
+          "mean": 0.864,
+          "sd": 0.081
+        },
+        "kendall": {
+          "mean": 0.778,
+          "sd": 0.095
+        },
+        "top5_jaccard": {
+          "mean": 0.629,
+          "sd": 0.117
+        }
+      },
+      "random_forest": {
+        "mae": {
+          "mean": 0.107,
+          "sd": 0.01
+        },
+        "spearman": {
+          "mean": -0.001,
+          "sd": 0.347
+        },
+        "kendall": {
+          "mean": -0.02,
+          "sd": 0.291
+        },
+        "top5_jaccard": {
+          "mean": 0.287,
+          "sd": 0.132
+        }
+      },
+      "simulation_on_extracted": {
+        "mae": {
+          "mean": 0.015,
+          "sd": 0.0
+        },
+        "spearman": {
+          "mean": 0.909,
+          "sd": 0.0
+        },
+        "kendall": {
+          "mean": 0.883,
+          "sd": 0.0
+        },
+        "top5_jaccard": {
+          "mean": 0.857,
+          "sd": 0.0
+        }
+      }
+    },
+    "social_network": {
+      "gcn": {
+        "mae": {
+          "mean": 0.05,
+          "sd": 0.009
+        },
+        "spearman": {
+          "mean": 0.725,
+          "sd": 0.034
+        },
+        "kendall": {
+          "mean": 0.594,
+          "sd": 0.026
+        },
+        "top5_jaccard": {
+          "mean": 0.686,
+          "sd": 0.204
+        }
+      },
+      "gin": {
+        "mae": {
+          "mean": 0.14,
+          "sd": 0.011
+        },
+        "spearman": {
+          "mean": 0.483,
+          "sd": 0.053
+        },
+        "kendall": {
+          "mean": 0.363,
+          "sd": 0.048
+        },
+        "top5_jaccard": {
+          "mean": 0.067,
+          "sd": 0.061
+        }
+      },
+      "graphgps": {
+        "mae": {
+          "mean": 0.144,
+          "sd": 0.022
+        },
+        "spearman": {
+          "mean": 0.508,
+          "sd": 0.006
+        },
+        "kendall": {
+          "mean": 0.397,
+          "sd": 0.01
+        },
+        "top5_jaccard": {
+          "mean": 0.111,
+          "sd": 0.0
+        }
+      },
+      "random_forest": {
+        "mae": {
+          "mean": 0.109,
+          "sd": 0.015
+        },
+        "spearman": {
+          "mean": 0.394,
+          "sd": 0.081
+        },
+        "kendall": {
+          "mean": 0.3,
+          "sd": 0.07
+        },
+        "top5_jaccard": {
+          "mean": 0.222,
+          "sd": 0.062
+        }
+      },
+      "simulation_on_extracted": {
+        "mae": {
+          "mean": 0.162,
+          "sd": 0.0
+        },
+        "spearman": {
+          "mean": 0.648,
+          "sd": 0.0
+        },
+        "kendall": {
+          "mean": 0.52,
+          "sd": 0.0
+        },
+        "top5_jaccard": {
+          "mean": 0.5,
+          "sd": 0.0
+        }
+      }
+    }
+  }
+}

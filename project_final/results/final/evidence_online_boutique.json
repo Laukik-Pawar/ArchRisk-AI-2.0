@@ -1,0 +1,167 @@
+{
+  "system": "Online Boutique",
+  "facts": [
+    {
+      "key": "E1",
+      "text": "The system has 12 components and 16 dependencies (edges point from the consumer to the provider).",
+      "components": []
+    },
+    {
+      "key": "E2",
+      "text": "redis-cart (cache): the GraphGPS model predicts that a failure takes down 33% of the other components; the simulation label is 36%; risk tier high.",
+      "components": [
+        "redis-cart"
+      ]
+    },
+    {
+      "key": "E3",
+      "text": "If redis-cart fails, these 4 components fail with it: cartservice, checkoutservice, frontend, loadgenerator.",
+      "components": [
+        "cartservice",
+        "checkoutservice",
+        "frontend",
+        "loadgenerator",
+        "redis-cart"
+      ]
+    },
+    {
+      "key": "E4",
+      "text": "productcatalogservice (service): the GraphGPS model predicts that a failure takes down 29% of the other components; the simulation label is 36%; risk tier high.",
+      "components": [
+        "productcatalogservice"
+      ]
+    },
+    {
+      "key": "E5",
+      "text": "If productcatalogservice fails, these 4 components fail with it: checkoutservice, frontend, loadgenerator, recommendationservice.",
+      "components": [
+        "checkoutservice",
+        "frontend",
+        "loadgenerator",
+        "productcatalogservice",
+        "recommendationservice"
+      ]
+    },
+    {
+      "key": "E6",
+      "text": "cartservice (service): the GraphGPS model predicts that a failure takes down 24% of the other components; the simulation label is 27%; risk tier high.",
+      "components": [
+        "cartservice"
+      ]
+    },
+    {
+      "key": "E7",
+      "text": "If cartservice fails, these 3 components fail with it: checkoutservice, frontend, loadgenerator.",
+      "components": [
+        "cartservice",
+        "checkoutservice",
+        "frontend",
+        "loadgenerator"
+      ]
+    },
+    {
+      "key": "E8",
+      "text": "currencyservice (service): the GraphGPS model predicts that a failure takes down 24% of the other components; the simulation label is 27%; risk tier high.",
+      "components": [
+        "currencyservice"
+      ]
+    },
+    {
+      "key": "E9",
+      "text": "If currencyservice fails, these 3 components fail with it: checkoutservice, frontend, loadgenerator.",
+      "components": [
+        "checkoutservice",
+        "currencyservice",
+        "frontend",
+        "loadgenerator"
+      ]
+    },
+    {
+      "key": "E10",
+      "text": "shippingservice (service): the GraphGPS model predicts that a failure takes down 23% of the other components; the simulation label is 27%; risk tier high.",
+      "components": [
+        "shippingservice"
+      ]
+    },
+    {
+      "key": "E11",
+      "text": "If shippingservice fails, these 3 components fail with it: checkoutservice, frontend, loadgenerator.",
+      "components": [
+        "checkoutservice",
+        "frontend",
+        "loadgenerator",
+        "shippingservice"
+      ]
+    },
+    {
+      "key": "E12",
+      "text": "paymentservice (service): the GraphGPS model predicts that a failure takes down 14% of the other components; the simulation label is 27%; risk tier medium.",
+      "components": [
+        "paymentservice"
+      ]
+    },
+    {
+      "key": "E13",
+      "text": "If paymentservice fails, these 3 components fail with it: checkoutservice, frontend, loadgenerator.",
+      "components": [
+        "checkoutservice",
+        "frontend",
+        "loadgenerator",
+        "paymentservice"
+      ]
+    },
+    {
+      "key": "E14",
+      "text": "checkoutservice calls 6 other components directly: cartservice, currencyservice, emailservice, paymentservice, productcatalogservice, shippingservice.",
+      "components": [
+        "cartservice",
+        "checkoutservice",
+        "currencyservice",
+        "emailservice",
+        "paymentservice",
+        "productcatalogservice",
+        "shippingservice"
+      ]
+    },
+    {
+      "key": "E15",
+      "text": "frontend calls 7 other components directly: adservice, cartservice, checkoutservice, currencyservice, productcatalogservice, recommendationservice, shippingservice.",
+      "components": [
+        "adservice",
+        "cartservice",
+        "checkoutservice",
+        "currencyservice",
+        "frontend",
+        "productcatalogservice",
+        "recommendationservice",
+        "shippingservice"
+      ]
+    },
+    {
+      "key": "E16",
+      "text": "productcatalogservice is called directly by 3 components: checkoutservice, frontend, recommendationservice.",
+      "components": [
+        "checkoutservice",
+        "frontend",
+        "productcatalogservice",
+        "recommendationservice"
+      ]
+    },
+    {
+      "key": "E17",
+      "text": "The design document does not mention that 1 components depend on currencyservice (checkoutservice); the LLM extraction missed these links.",
+      "components": [
+        "checkoutservice",
+        "currencyservice"
+      ]
+    },
+    {
+      "key": "E18",
+      "text": "The design document does not mention that 1 components depend on productcatalogservice (checkoutservice); the LLM extraction missed these links.",
+      "components": [
+        "checkoutservice",
+        "productcatalogservice"
+      ]
+    }
+  ]
+}

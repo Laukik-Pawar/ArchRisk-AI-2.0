@@ -1,0 +1,119 @@
+{
+  "system": "Online Boutique",
+  "components": [
+    {
+      "id": "frontend",
+      "type": "frontend",
+      "stateful": false,
+      "description": "Exposes an HTTP server to serve the website and automatically generates user session IDs."
+    },
+    {
+      "id": "cartservice",
+      "type": "service",
+      "stateful": false,
+      "description": "Stores and retrieves items in the user's shopping cart."
+    },
+    {
+      "id": "redis",
+      "type": "cache",
+      "stateful": true,
+      "description": "Provides data storage for user shopping cart items."
+    },
+    {
+      "id": "productcatalogservice",
+      "type": "service",
+      "stateful": false,
+      "description": "Provides a product list from a JSON file and enables searching and retrieving individual products."
+    },
+    {
+      "id": "currencyservice",
+      "type": "service",
+      "stateful": false,
+      "description": "Converts money amounts between different currencies using fetched exchange rates."
+    },
+    {
+      "id": "paymentservice",
+      "type": "service",
+      "stateful": false,
+      "description": "Processes credit card charges and returns transaction IDs."
+    },
+    {
+      "id": "shippingservice",
+      "type": "service",
+      "stateful": false,
+      "description": "Calculates shipping cost estimates and handles mock item shipments."
+    },
+    {
+      "id": "emailservice",
+      "type": "service",
+      "stateful": false,
+      "description": "Sends mock order confirmation emails to users."
+    },
+    {
+      "id": "checkoutservice",
+      "type": "service",
+      "stateful": false,
+      "description": "Retrieves the cart, prepares orders, and orchestrates payment, shipping, and email notifications."
+    },
+    {
+      "id": "recommendationservice",
+      "type": "service",
+      "stateful": false,
+      "description": "Recommends other products based on items in the shopping cart."
+    },
+    {
+      "id": "adservice",
+      "type": "service",
+      "stateful": false,
+      "description": "Provides text advertisements based on contextual keywords."
+    },
+    {
+      "id": "loadgenerator",
+      "type": "load_generator",
+      "stateful": false,
+      "description": "Continuously generates synthetic user shopping requests directed at the frontend."
+    }
+  ],
+  "dependencies": [
+    {
+      "source": "loadgenerator",
+      "target": "frontend",
+      "evidence": "explicit",
+      "reason": "Continuously sends requests imitating realistic user shopping flows to the frontend."
+    },
+    {
+      "source": "cartservice",
+      "target": "redis",
+      "evidence": "explicit",
+      "reason": "Stores the items in the user's shopping cart in Redis and retrieves it."
+    },
+    {
+      "source": "checkoutservice",
+      "target": "cartservice",
+      "evidence": "implied",
+      "reason": "Retrieves user cart, prepares order"
+    },
+    {
+      "source": "checkoutservice",
+      "target": "paymentservice",
+      "evidence": "implied",
+      "reason": "orchestrates the payment, shipping and the email notification."
+    },
+    {
+      "source": "checkoutservice",
+      "target": "shippingservice",
+      "evidence": "implied",
+      "reason": "orchestrates the payment, shipping and the email notification."
+    },
+    {
+      "source": "checkoutservice",
+      "target": "emailservice",
+      "evidence": "implied",
+      "reason": "orchestrates the payment, shipping and the email notification."
+    }
+  ],
+  "llm": "gemini-3.8-flash",
+  "prompt": "prompts/extraction_prompt.md v1",
+  "input": "data/docs/online_boutique.md",
+  "attempts": 1
+}

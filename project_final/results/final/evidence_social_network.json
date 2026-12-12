@@ -1,0 +1,207 @@
+{
+  "system": "Social Network",
+  "facts": [
+    {
+      "key": "E1",
+      "text": "The system has 26 components and 33 dependencies (edges point from the consumer to the provider).",
+      "components": []
+    },
+    {
+      "key": "E2",
+      "text": "social-graph-service (service): the GraphGPS model predicts that a failure takes down 42% of the other components; the simulation label is 16%; risk tier high.",
+      "components": [
+        "social-graph-service"
+      ]
+    },
+    {
+      "key": "E3",
+      "text": "If social-graph-service fails, these 4 components fail with it: compose-post-service, home-timeline-service, nginx-thrift, user-service.",
+      "components": [
+        "compose-post-service",
+        "home-timeline-service",
+        "nginx-thrift",
+        "social-graph-service",
+        "user-service"
+      ]
+    },
+    {
+      "key": "E4",
+      "text": "user-mongodb (datastore): the GraphGPS model predicts that a failure takes down 42% of the other components; the simulation label is 28%; risk tier high.",
+      "components": [
+        "user-mongodb"
+      ]
+    },
+    {
+      "key": "E5",
+      "text": "If user-mongodb fails, these 7 components fail with it: compose-post-service, home-timeline-service, nginx-thrift, social-graph-service, text-service, user-mention-service, user-service.",
+      "components": [
+        "compose-post-service",
+        "home-timeline-service",
+        "nginx-thrift",
+        "social-graph-service",
+        "text-service",
+        "user-mention-service",
+        "user-mongodb",
+        "user-service"
+      ]
+    },
+    {
+      "key": "E6",
+      "text": "post-storage-service (service): the GraphGPS model predicts that a failure takes down 41% of the other components; the simulation label is 16%; risk tier high.",
+      "components": [
+        "post-storage-service"
+      ]
+    },
+    {
+      "key": "E7",
+      "text": "If post-storage-service fails, these 4 components fail with it: compose-post-service, home-timeline-service, nginx-thrift, user-timeline-service.",
+      "components": [
+        "compose-post-service",
+        "home-timeline-service",
+        "nginx-thrift",
+        "post-storage-service",
+        "user-timeline-service"
+      ]
+    },
+    {
+      "key": "E8",
+      "text": "user-memcached (cache): the GraphGPS model predicts that a failure takes down 39% of the other components; the simulation label is 28%; risk tier high.",
+      "components": [
+        "user-memcached"
+      ]
+    },
+    {
+      "key": "E9",
+      "text": "If user-memcached fails, these 7 components fail with it: compose-post-service, home-timeline-service, nginx-thrift, social-graph-service, text-service, user-mention-service, user-service.",
+      "components": [
+        "compose-post-service",
+        "home-timeline-service",
+        "nginx-thrift",
+        "social-graph-service",
+        "text-service",
+        "user-memcached",
+        "user-mention-service",
+        "user-service"
+      ]
+    },
+    {
+      "key": "E10",
+      "text": "user-service (service): the GraphGPS model predicts that a failure takes down 39% of the other components; the simulation label is 16%; risk tier high.",
+      "components": [
+        "user-service"
+      ]
+    },
+    {
+      "key": "E11",
+      "text": "If user-service fails, these 4 components fail with it: compose-post-service, home-timeline-service, nginx-thrift, social-graph-service.",
+      "components": [
+        "compose-post-service",
+        "home-timeline-service",
+        "nginx-thrift",
+        "social-graph-service",
+        "user-service"
+      ]
+    },
+    {
+      "key": "E12",
+      "text": "social-graph-redis (cache): the GraphGPS model predicts that a failure takes down 36% of the other components; the simulation label is 20%; risk tier high.",
+      "components": [
+        "social-graph-redis"
+      ]
+    },
+    {
+      "key": "E13",
+      "text": "If social-graph-redis fails, these 5 components fail with it: compose-post-service, home-timeline-service, nginx-thrift, social-graph-service, user-service.",
+      "components": [
+        "compose-post-service",
+        "home-timeline-service",
+        "nginx-thrift",
+        "social-graph-redis",
+        "social-graph-service",
+        "user-service"
+      ]
+    },
+    {
+      "key": "E14",
+      "text": "compose-post-service calls 7 other components directly: home-timeline-service, media-service, post-storage-service, text-service, unique-id-service, user-service, user-timeline-service.",
+      "components": [
+        "compose-post-service",
+        "home-timeline-service",
+        "media-service",
+        "post-storage-service",
+        "text-service",
+        "unique-id-service",
+        "user-service",
+        "user-timeline-service"
+      ]
+    },
+    {
+      "key": "E15",
+      "text": "nginx-thrift calls 5 other components directly: compose-post-service, home-timeline-service, social-graph-service, user-service, user-timeline-service.",
+      "components": [
+        "compose-post-service",
+        "home-timeline-service",
+        "nginx-thrift",
+        "social-graph-service",
+        "user-service",
+        "user-timeline-service"
+      ]
+    },
+    {
+      "key": "E16",
+      "text": "post-storage-service is called directly by 3 components: compose-post-service, home-timeline-service, user-timeline-service.",
+      "components": [
+        "compose-post-service",
+        "home-timeline-service",
+        "post-storage-service",
+        "user-timeline-service"
+      ]
+    },
+    {
+      "key": "E17",
+      "text": "social-graph-service is called directly by 3 components: home-timeline-service, nginx-thrift, user-service.",
+      "components": [
+        "home-timeline-service",
+        "nginx-thrift",
+        "social-graph-service",
+        "user-service"
+      ]
+    },
+    {
+      "key": "E18",
+      "text": "user-service is called directly by 3 components: compose-post-service, nginx-thrift, social-graph-service.",
+      "components": [
+        "compose-post-service",
+        "nginx-thrift",
+        "social-graph-service",
+        "user-service"
+      ]
+    },
+    {
+      "key": "E19",
+      "text": "The design document does not mention that 2 components depend on user-service (compose-post-service, nginx-thrift); the LLM extraction missed these links.",
+      "components": [
+        "compose-post-service",
+        "nginx-thrift",
+        "user-service"
+      ]
+    },
+    {
+      "key": "E20",
+      "text": "The design document does not mention that 2 components depend on social-graph-service (home-timeline-service, user-service); the LLM extraction missed these links.",
+      "components": [
+        "home-timeline-service",
+        "social-graph-service",
+        "user-service"
+      ]
+    },
+    {
+      "key": "E21",
+      "text": "The design document does not mention that 1 components depend on home-timeline-service (compose-post-service); the LLM extraction missed these links.",
+      "components": [
+        "compose-post-service",
+        "home-timeline-service"
+      ]
+    }
+  ]
+}

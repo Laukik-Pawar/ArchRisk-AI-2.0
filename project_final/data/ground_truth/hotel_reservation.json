@@ -1,0 +1,312 @@
+{
+  "system": "DeathStarBench Hotel Reservation",
+  "nodes": [
+    "attractions",
+    "consul",
+    "frontend",
+    "geo",
+    "memcached-profile",
+    "memcached-rate",
+    "memcached-reserve",
+    "memcached-review",
+    "mongodb-attractions",
+    "mongodb-geo",
+    "mongodb-profile",
+    "mongodb-rate",
+    "mongodb-recommendation",
+    "mongodb-reservation",
+    "mongodb-review",
+    "mongodb-user",
+    "profile",
+    "rate",
+    "recommendation",
+    "reservation",
+    "review",
+    "search",
+    "user"
+  ],
+  "edges": [
+    [
+      "attractions",
+      "consul"
+    ],
+    [
+      "attractions",
+      "mongodb-attractions"
+    ],
+    [
+      "frontend",
+      "attractions"
+    ],
+    [
+      "frontend",
+      "consul"
+    ],
+    [
+      "frontend",
+      "profile"
+    ],
+    [
+      "frontend",
+      "recommendation"
+    ],
+    [
+      "frontend",
+      "reservation"
+    ],
+    [
+      "frontend",
+      "review"
+    ],
+    [
+      "frontend",
+      "search"
+    ],
+    [
+      "frontend",
+      "user"
+    ],
+    [
+      "geo",
+      "consul"
+    ],
+    [
+      "geo",
+      "mongodb-geo"
+    ],
+    [
+      "profile",
+      "consul"
+    ],
+    [
+      "profile",
+      "memcached-profile"
+    ],
+    [
+      "profile",
+      "mongodb-profile"
+    ],
+    [
+      "rate",
+      "consul"
+    ],
+    [
+      "rate",
+      "memcached-rate"
+    ],
+    [
+      "rate",
+      "mongodb-rate"
+    ],
+    [
+      "recommendation",
+      "consul"
+    ],
+    [
+      "recommendation",
+      "mongodb-recommendation"
+    ],
+    [
+      "reservation",
+      "consul"
+    ],
+    [
+      "reservation",
+      "memcached-reserve"
+    ],
+    [
+      "reservation",
+      "mongodb-reservation"
+    ],
+    [
+      "review",
+      "consul"
+    ],
+    [
+      "review",
+      "memcached-review"
+    ],
+    [
+      "review",
+      "mongodb-review"
+    ],
+    [
+      "search",
+      "consul"
+    ],
+    [
+      "search",
+      "geo"
+    ],
+    [
+      "search",
+      "rate"
+    ],
+    [
+      "user",
+      "consul"
+    ],
+    [
+      "user",
+      "mongodb-user"
+    ]
+  ],
+  "evidence": [
+    [
+      "attractions",
+      "consul",
+      "cmd/attractions/main.go: consulAddress=consul:8500"
+    ],
+    [
+      "attractions",
+      "mongodb-attractions",
+      "cmd/attractions/main.go: AttractionsMongoAddress=mongodb-attractions:27017"
+    ],
+    [
+      "frontend",
+      "attractions",
+      "services/frontend/server.go: \"srv-attractions\""
+    ],
+    [
+      "frontend",
+      "consul",
+      "cmd/frontend/main.go: consulAddress=consul:8500"
+    ],
+    [
+      "frontend",
+      "profile",
+      "services/frontend/server.go: \"srv-profile\""
+    ],
+    [
+      "frontend",
+      "recommendation",
+      "services/frontend/server.go: \"srv-recommendation\""
+    ],
+    [
+      "frontend",
+      "reservation",
+      "services/frontend/server.go: \"srv-reservation\""
+    ],
+    [
+      "frontend",
+      "review",
+      "services/frontend/server.go: \"srv-review\""
+    ],
+    [
+      "frontend",
+      "search",
+      "services/frontend/server.go: \"srv-search\""
+    ],
+    [
+      "frontend",
+      "user",
+      "services/frontend/server.go: \"srv-user\""
+    ],
+    [
+      "geo",
+      "consul",
+      "cmd/geo/main.go: consulAddress=consul:8500"
+    ],
+    [
+      "geo",
+      "mongodb-geo",
+      "cmd/geo/main.go: GeoMongoAddress=mongodb-geo:27017"
+    ],
+    [
+      "profile",
+      "consul",
+      "cmd/profile/main.go: consulAddress=consul:8500"
+    ],
+    [
+      "profile",
+      "memcached-profile",
+      "cmd/profile/main.go: ProfileMemcAddress=memcached-profile:11211"
+    ],
+    [
+      "profile",
+      "mongodb-profile",
+      "cmd/profile/main.go: ProfileMongoAddress=mongodb-profile:27017"
+    ],
+    [
+      "rate",
+      "consul",
+      "cmd/rate/main.go: consulAddress=consul:8500"
+    ],
+    [
+      "rate",
+      "memcached-rate",
+      "cmd/rate/main.go: RateMemcAddress=memcached-rate:11211"
+    ],
+    [
+      "rate",
+      "mongodb-rate",
+      "cmd/rate/main.go: RateMongoAddress=mongodb-rate:27017"
+    ],
+    [
+      "recommendation",
+      "consul",
+      "cmd/recommendation/main.go: consulAddress=consul:8500"
+    ],
+    [
+      "recommendation",
+      "mongodb-recommendation",
+      "cmd/recommendation/main.go: RecommendMongoAddress=mongodb-recommendation:27017"
+    ],
+    [
+      "reservation",
+      "consul",
+      "cmd/reservation/main.go: consulAddress=consul:8500"
+    ],
+    [
+      "reservation",
+      "memcached-reserve",
+      "cmd/reservation/main.go: ReserveMemcAddress=memcached-reserve:11211"
+    ],
+    [
+      "reservation",
+      "mongodb-reservation",
+      "cmd/reservation/main.go: ReserveMongoAddress=mongodb-reservation:27017"
+    ],
+    [
+      "review",
+      "consul",
+      "cmd/review/main.go: consulAddress=consul:8500"
+    ],
+    [
+      "review",
+      "memcached-review",
+      "cmd/review/main.go: ReviewMemcAddress=memcached-review:11211"
+    ],
+    [
+      "review",
+      "mongodb-review",
+      "cmd/review/main.go: ReviewMongoAddress=mongodb-review:27017"
+    ],
+    [
+      "search",
+      "consul",
+      "cmd/search/main.go: consulAddress=consul:8500"
+    ],
+    [
+      "search",
+      "geo",
+      "services/search/server.go: \"srv-geo\""
+    ],
+    [
+      "search",
+      "rate",
+      "services/search/server.go: \"srv-rate\""
+    ],
+    [
+      "user",
+      "consul",
+      "cmd/user/main.go: consulAddress=consul:8500"
+    ],
+    [
+      "user",
+      "mongodb-user",
+      "cmd/user/main.go: UserMongoAddress=mongodb-user:27017"
+    ]
+  ],
+  "source": "delimitrou/DeathStarBench @ 6ecb097 (hotelReservation/)"
+}

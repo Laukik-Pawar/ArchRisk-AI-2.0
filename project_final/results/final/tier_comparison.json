@@ -1,0 +1,73 @@
+{
+  "embedding_kmeans (reported)": {
+    "ari": {
+      "mean": 0.436,
+      "sd": 0.085
+    },
+    "high_tier_recall": {
+      "mean": 0.731,
+      "sd": 0.094
+    },
+    "share_called_high": {
+      "mean": 0.492,
+      "sd": 0.061
+    }
+  },
+  "score_kmeans (gcn)": {
+    "ari": {
+      "mean": 0.509,
+      "sd": 0.062
+    },
+    "high_tier_recall": {
+      "mean": 0.57,
+      "sd": 0.101
+    },
+    "share_called_high": {
+      "mean": 0.261,
+      "sd": 0.026
+    }
+  },
+  "score_kmeans (gin)": {
+    "ari": {
+      "mean": 0.348,
+      "sd": 0.056
+    },
+    "high_tier_recall": {
+      "mean": 0.542,
+      "sd": 0.135
+    },
+    "share_called_high": {
+      "mean": 0.238,
+      "sd": 0.036
+    }
+  },
+  "score_kmeans (graphgps)": {
+    "ari": {
+      "mean": 0.429,
+      "sd": 0.111
+    },
+    "high_tier_recall": {
+      "mean": 0.535,
+      "sd": 0.141
+    },
+    "share_called_high": {
+      "mean": 0.237,
+      "sd": 0.045
+    }
+  },
+  "score_kmeans (random_forest)": {
+    "ari": {
+      "mean": 0.073,
+      "sd": 0.034
+    },
+    "high_tier_recall": {
+      "mean": 0.263,
+      "sd": 0.106
+    },
+    "share_called_high": {
+      "mean": 0.255,
+      "sd": 0.082
+    }
+  },
+  "share_high_in_label_tiers": 0.237
+}

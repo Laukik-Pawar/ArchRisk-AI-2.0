@@ -1,0 +1,264 @@
+{
+  "system": "Astronomy Shop",
+  "facts": [
+    {
+      "key": "E1",
+      "text": "The system has 21 components and 37 dependencies (edges point from the consumer to the provider).",
+      "components": []
+    },
+    {
+      "key": "E2",
+      "text": "flagd (config): the GraphGPS model predicts that a failure takes down 72% of the other components; the simulation label is 10%; risk tier high.",
+      "components": [
+        "flagd"
+      ]
+    },
+    {
+      "key": "E3",
+      "text": "If flagd fails, these 2 components fail with it: frontend-proxy, load-generator.",
+      "components": [
+        "flagd",
+        "frontend-proxy",
+        "load-generator"
+      ]
+    },
+    {
+      "key": "E4",
+      "text": "astronomy-db (datastore): the GraphGPS model predicts that a failure takes down 45% of the other components; the simulation label is 30%; risk tier high.",
+      "components": [
+        "astronomy-db"
+      ]
+    },
+    {
+      "key": "E5",
+      "text": "If astronomy-db fails, these 6 components fail with it: checkout, frontend, frontend-proxy, load-generator, product-catalog, recommendation.",
+      "components": [
+        "astronomy-db",
+        "checkout",
+        "frontend",
+        "frontend-proxy",
+        "load-generator",
+        "product-catalog",
+        "recommendation"
+      ]
+    },
+    {
+      "key": "E6",
+      "text": "valkey-cart (cache): the GraphGPS model predicts that a failure takes down 31% of the other components; the simulation label is 25%; risk tier high.",
+      "components": [
+        "valkey-cart"
+      ]
+    },
+    {
+      "key": "E7",
+      "text": "If valkey-cart fails, these 5 components fail with it: cart, checkout, frontend, frontend-proxy, load-generator.",
+      "components": [
+        "cart",
+        "checkout",
+        "frontend",
+        "frontend-proxy",
+        "load-generator",
+        "valkey-cart"
+      ]
+    },
+    {
+      "key": "E8",
+      "text": "quote (service): the GraphGPS model predicts that a failure takes down 30% of the other components; the simulation label is 25%; risk tier high.",
+      "components": [
+        "quote"
+      ]
+    },
+    {
+      "key": "E9",
+      "text": "If quote fails, these 5 components fail with it: checkout, frontend, frontend-proxy, load-generator, shipping.",
+      "components": [
+        "checkout",
+        "frontend",
+        "frontend-proxy",
+        "load-generator",
+        "quote",
+        "shipping"
+      ]
+    },
+    {
+      "key": "E10",
+      "text": "product-catalog (service): the GraphGPS model predicts that a failure takes down 30% of the other components; the simulation label is 25%; risk tier high.",
+      "components": [
+        "product-catalog"
+      ]
+    },
+    {
+      "key": "E11",
+      "text": "If product-catalog fails, these 5 components fail with it: checkout, frontend, frontend-proxy, load-generator, recommendation.",
+      "components": [
+        "checkout",
+        "frontend",
+        "frontend-proxy",
+        "load-generator",
+        "product-catalog",
+        "recommendation"
+      ]
+    },
+    {
+      "key": "E12",
+      "text": "kafka (queue): the GraphGPS model predicts that a failure takes down 26% of the other components; the simulation label is 10%; risk tier high.",
+      "components": [
+        "kafka"
+      ]
+    },
+    {
+      "key": "E13",
+      "text": "If kafka fails, these 2 components fail with it: accounting, fraud-detection.",
+      "components": [
+        "accounting",
+        "fraud-detection",
+        "kafka"
+      ]
+    },
+    {
+      "key": "E14",
+      "text": "checkout calls 8 other components directly: cart, currency, email, flagd, kafka, payment, product-catalog, shipping.",
+      "components": [
+        "cart",
+        "checkout",
+        "currency",
+        "email",
+        "flagd",
+        "kafka",
+        "payment",
+        "product-catalog",
+        "shipping"
+      ]
+    },
+    {
+      "key": "E15",
+      "text": "flagd is called directly by 12 components: ad, cart, checkout, email, fraud-detection, frontend, frontend-proxy, load-generator, payment, product-catalog, recommendation, shipping.",
+      "components": [
+        "ad",
+        "cart",
+        "checkout",
+        "email",
+        "flagd",
+        "fraud-detection",
+        "frontend",
+        "frontend-proxy",
+        "load-generator",
+        "payment",
+        "product-catalog",
+        "recommendation",
+        "shipping"
+      ]
+    },
+    {
+      "key": "E16",
+      "text": "frontend calls 8 other components directly: ad, cart, checkout, currency, flagd, product-catalog, recommendation, shipping.",
+      "components": [
+        "ad",
+        "cart",
+        "checkout",
+        "currency",
+        "flagd",
+        "frontend",
+        "product-catalog",
+        "recommendation",
+        "shipping"
+      ]
+    },
+    {
+      "key": "E17",
+      "text": "frontend-proxy calls 5 other components directly: flagd, flagd-ui, frontend, image-provider, load-generator.",
+      "components": [
+        "flagd",
+        "flagd-ui",
+        "frontend",
+        "frontend-proxy",
+        "image-provider",
+        "load-generator"
+      ]
+    },
+    {
+      "key": "E18",
+      "text": "kafka is called directly by 3 components: accounting, checkout, fraud-detection.",
+      "components": [
+        "accounting",
+        "checkout",
+        "fraud-detection",
+        "kafka"
+      ]
+    },
+    {
+      "key": "E19",
+      "text": "product-catalog is called directly by 3 components: checkout, frontend, recommendation.",
+      "components": [
+        "checkout",
+        "frontend",
+        "product-catalog",
+        "recommendation"
+      ]
+    },
+    {
+      "key": "E20",
+      "text": "Source code shows that 1 dependencies on email are soft: the callers keep working if email fails (checkout).",
+      "components": [
+        "checkout",
+        "email"
+      ]
+    },
+    {
+      "key": "E21",
+      "text": "Source code shows that 11 dependencies on flagd are soft: the callers keep working if flagd fails (ad, cart, checkout, email, fraud-detection, frontend, load-generator, payment, product-catalog, recommendation, shipping).",
+      "components": [
+        "ad",
+        "cart",
+        "checkout",
+        "email",
+        "flagd",
+        "fraud-detection",
+        "frontend",
+        "load-generator",
+        "payment",
+        "product-catalog",
+        "recommendation",
+        "shipping"
+      ]
+    },
+    {
+      "key": "E22",
+      "text": "Source code shows that 1 dependencies on kafka are soft: the callers keep working if kafka fails (checkout).",
+      "components": [
+        "checkout",
+        "kafka"
+      ]
+    },
+    {
+      "key": "E23",
+      "text": "The design document does not mention that 7 components depend on flagd (email, fraud-detection, frontend, frontend-proxy, load-generator, payment, recommendation); the LLM extraction missed these links.",
+      "components": [
+        "email",
+        "flagd",
+        "fraud-detection",
+        "frontend",
+        "frontend-proxy",
+        "load-generator",
+        "payment",
+        "recommendation"
+      ]
+    },
+    {
+      "key": "E24",
+      "text": "The design document does not mention that 1 components depend on currency (checkout); the LLM extraction missed these links.",
+      "components": [
+        "checkout",
+        "currency"
+      ]
+    },
+    {
+      "key": "E25",
+      "text": "The design document does not mention that 1 components depend on product-catalog (checkout); the LLM extraction missed these links.",
+      "components": [
+        "checkout",
+        "product-catalog"
+      ]
+    }
+  ]
+}

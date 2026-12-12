@@ -1,0 +1,119 @@
+{
+  "system": "System X",
+  "components": [
+    {
+      "id": "frontend",
+      "type": "frontend",
+      "stateful": false,
+      "description": "Exposes an HTTP server to serve the website and automatically generates session IDs."
+    },
+    {
+      "id": "cartservice",
+      "type": "service",
+      "stateful": false,
+      "description": "Manages storage and retrieval of items in the user's shopping cart using Redis."
+    },
+    {
+      "id": "redis",
+      "type": "cache",
+      "stateful": true,
+      "description": "Stores user shopping cart data."
+    },
+    {
+      "id": "productcatalogservice",
+      "type": "service",
+      "stateful": false,
+      "description": "Provides product catalog information and search capabilities from a JSON file."
+    },
+    {
+      "id": "currencyservice",
+      "type": "service",
+      "stateful": false,
+      "description": "Converts currency amounts using rates fetched from the European Central Bank."
+    },
+    {
+      "id": "paymentservice",
+      "type": "service",
+      "stateful": false,
+      "description": "Processes credit card payments and returns transaction IDs."
+    },
+    {
+      "id": "shippingservice",
+      "type": "service",
+      "stateful": false,
+      "description": "Provides shipping cost estimates and handles mock item shipping."
+    },
+    {
+      "id": "emailservice",
+      "type": "service",
+      "stateful": false,
+      "description": "Sends mock order confirmation emails to users."
+    },
+    {
+      "id": "checkoutservice",
+      "type": "service",
+      "stateful": false,
+      "description": "Orchestrates order preparation, payments, shipping, and email notifications."
+    },
+    {
+      "id": "recommendationservice",
+      "type": "service",
+      "stateful": false,
+      "description": "Provides product recommendations based on items in the cart."
+    },
+    {
+      "id": "adservice",
+      "type": "service",
+      "stateful": false,
+      "description": "Provides text advertisements based on given context words."
+    },
+    {
+      "id": "loadgenerator",
+      "type": "load_generator",
+      "stateful": false,
+      "description": "Generates mock user traffic and shopping flows directed at svc-08."
+    }
+  ],
+  "dependencies": [
+    {
+      "source": "loadgenerator",
+      "target": "frontend",
+      "evidence": "explicit",
+      "reason": "Continuously sends requests imitating realistic user shopping flows to the svc-08."
+    },
+    {
+      "source": "cartservice",
+      "target": "redis",
+      "evidence": "explicit",
+      "reason": "Stores the items in the user's shopping cart in Redis"
+    },
+    {
+      "source": "checkoutservice",
+      "target": "cartservice",
+      "evidence": "implied",
+      "reason": "Retrieves user cart, prepares order"
+    },
+    {
+      "source": "checkoutservice",
+      "target": "paymentservice",
+      "evidence": "implied",
+      "reason": "orchestrates the payment"
+    },
+    {
+      "source": "checkoutservice",
+      "target": "shippingservice",
+      "evidence": "implied",
+      "reason": "orchestrates the payment, shipping"
+    },
+    {
+      "source": "checkoutservice",
+      "target": "emailservice",
+      "evidence": "implied",
+      "reason": "and the email notification."
+    }
+  ],
+  "llm": "gemini-3.8-flash",
+  "prompt": "prompts/extraction_prompt.md v1",
+  "input": "data/docs/online_boutique_anon.md",
+  "attempts": 1
+}

@@ -1,0 +1,134 @@
+{
+  "system": "Bank of Anthos",
+  "facts": [
+    {
+      "key": "E1",
+      "text": "The system has 9 components and 12 dependencies (edges point from the consumer to the provider).",
+      "components": []
+    },
+    {
+      "key": "E2",
+      "text": "ledger-db (datastore): the GraphGPS model predicts that a failure takes down 34% of the other components; the simulation label is 62%; risk tier high.",
+      "components": [
+        "ledger-db"
+      ]
+    },
+    {
+      "key": "E3",
+      "text": "If ledger-db fails, these 5 components fail with it: balancereader, frontend, ledgerwriter, loadgenerator, transactionhistory.",
+      "components": [
+        "balancereader",
+        "frontend",
+        "ledger-db",
+        "ledgerwriter",
+        "loadgenerator",
+        "transactionhistory"
+      ]
+    },
+    {
+      "key": "E4",
+      "text": "accounts-db (datastore): the GraphGPS model predicts that a failure takes down 24% of the other components; the simulation label is 50%; risk tier high.",
+      "components": [
+        "accounts-db"
+      ]
+    },
+    {
+      "key": "E5",
+      "text": "If accounts-db fails, these 4 components fail with it: contacts, frontend, loadgenerator, userservice.",
+      "components": [
+        "accounts-db",
+        "contacts",
+        "frontend",
+        "loadgenerator",
+        "userservice"
+      ]
+    },
+    {
+      "key": "E6",
+      "text": "balancereader (service): the GraphGPS model predicts that a failure takes down 18% of the other components; the simulation label is 38%; risk tier medium.",
+      "components": [
+        "balancereader"
+      ]
+    },
+    {
+      "key": "E7",
+      "text": "If balancereader fails, these 3 components fail with it: frontend, ledgerwriter, loadgenerator.",
+      "components": [
+        "balancereader",
+        "frontend",
+        "ledgerwriter",
+        "loadgenerator"
+      ]
+    },
+    {
+      "key": "E8",
+      "text": "userservice (service): the GraphGPS model predicts that a failure takes down 14% of the other components; the simulation label is 25%; risk tier medium.",
+      "components": [
+        "userservice"
+      ]
+    },
+    {
+      "key": "E9",
+      "text": "If userservice fails, these 2 components fail with it: frontend, loadgenerator.",
+      "components": [
+        "frontend",
+        "loadgenerator",
+        "userservice"
+      ]
+    },
+    {
+      "key": "E10",
+      "text": "contacts (service): the GraphGPS model predicts that a failure takes down 14% of the other components; the simulation label is 25%; risk tier medium.",
+      "components": [
+        "contacts"
+      ]
+    },
+    {
+      "key": "E11",
+      "text": "If contacts fails, these 2 components fail with it: frontend, loadgenerator.",
+      "components": [
+        "contacts",
+        "frontend",
+        "loadgenerator"
+      ]
+    },
+    {
+      "key": "E12",
+      "text": "transactionhistory (service): the GraphGPS model predicts that a failure takes down 13% of the other components; the simulation label is 25%; risk tier medium.",
+      "components": [
+        "transactionhistory"
+      ]
+    },
+    {
+      "key": "E13",
+      "text": "If transactionhistory fails, these 2 components fail with it: frontend, loadgenerator.",
+      "components": [
+        "frontend",
+        "loadgenerator",
+        "transactionhistory"
+      ]
+    },
+    {
+      "key": "E14",
+      "text": "frontend calls 5 other components directly: balancereader, contacts, ledgerwriter, transactionhistory, userservice.",
+      "components": [
+        "balancereader",
+        "contacts",
+        "frontend",
+        "ledgerwriter",
+        "transactionhistory",
+        "userservice"
+      ]
+    },
+    {
+      "key": "E15",
+      "text": "ledger-db is called directly by 3 components: balancereader, ledgerwriter, transactionhistory.",
+      "components": [
+        "balancereader",
+        "ledger-db",
+        "ledgerwriter",
+        "transactionhistory"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,588 @@
+{
+  "review_method": "AI-assisted non-blind functional criticality assessment",
+  "limitation": "Agreement only; not independent expert validation or predictive accuracy.",
+  "matrix_labels": [
+    "low",
+    "medium",
+    "high"
+  ],
+  "matrix_orientation": "rows=AI ratings; columns=comparison ratings",
+  "overall": {
+    "graphgps": {
+      "n": 33,
+      "exact_agreement": 0.5757575757575758,
+      "cohen_kappa": 0.34745762711864403,
+      "macro_f1": 0.5094474153297682,
+      "confusion_matrix": [
+        [
+          2,
+          6,
+          0
+        ],
+        [
+          0,
+          4,
+          1
+        ],
+        [
+          0,
+          7,
+          13
+        ]
+      ],
+      "disagreements": [
+        {
+          "system": "astronomy_shop",
+          "component": "ad",
+          "ai_tier": "low",
+          "comparison_tier": "medium",
+          "ai_reason": "Advertising is supplementary to browsing and purchasing."
+        },
+        {
+          "system": "astronomy_shop",
+          "component": "checkout",
+          "ai_tier": "high",
+          "comparison_tier": "medium",
+          "ai_reason": "Coordinates order completion; failure prevents purchases."
+        },
+        {
+          "system": "astronomy_shop",
+          "component": "flagd-ui",
+          "ai_tier": "low",
+          "comparison_tier": "medium",
+          "ai_reason": "Administrative flag interface is not essential to ordinary purchases."
+        },
+        {
+          "system": "astronomy_shop",
+          "component": "frontend",
+          "ai_tier": "high",
+          "comparison_tier": "medium",
+          "ai_reason": "Primary storefront interface; failure prevents most customer interactions."
+        },
+        {
+          "system": "astronomy_shop",
+          "component": "frontend-proxy",
+          "ai_tier": "high",
+          "comparison_tier": "medium",
+          "ai_reason": "Shared ingress gateway; failure can make otherwise healthy services inaccessible."
+        },
+        {
+          "system": "astronomy_shop",
+          "component": "image-provider",
+          "ai_tier": "low",
+          "comparison_tier": "medium",
+          "ai_reason": "Product image delivery affects presentation rather than core transaction processing."
+        },
+        {
+          "system": "astronomy_shop",
+          "component": "kafka",
+          "ai_tier": "medium",
+          "comparison_tier": "high",
+          "ai_reason": "Asynchronous event transport supports downstream processing; backlog or loss can affect business operations."
+        },
+        {
+          "system": "astronomy_shop",
+          "component": "payment",
+          "ai_tier": "high",
+          "comparison_tier": "medium",
+          "ai_reason": "Payment processing is essential to successful purchase completion."
+        },
+        {
+          "system": "astronomy_shop",
+          "component": "recommendation",
+          "ai_tier": "low",
+          "comparison_tier": "medium",
+          "ai_reason": "Recommendations enhance discovery but are not inherently required for purchases."
+        },
+        {
+          "system": "online_boutique",
+          "component": "adservice",
+          "ai_tier": "low",
+          "comparison_tier": "medium",
+          "ai_reason": "Advertising is supplementary to core shopping operations."
+        },
+        {
+          "system": "online_boutique",
+          "component": "checkoutservice",
+          "ai_tier": "high",
+          "comparison_tier": "medium",
+          "ai_reason": "Coordinates checkout and order completion."
+        },
+        {
+          "system": "online_boutique",
+          "component": "frontend",
+          "ai_tier": "high",
+          "comparison_tier": "medium",
+          "ai_reason": "Primary customer-facing storefront; outage can prevent access to shopping functions."
+        },
+        {
+          "system": "online_boutique",
+          "component": "paymentservice",
+          "ai_tier": "high",
+          "comparison_tier": "medium",
+          "ai_reason": "Payment authorization is required for purchase completion."
+        },
+        {
+          "system": "online_boutique",
+          "component": "recommendationservice",
+          "ai_tier": "low",
+          "comparison_tier": "medium",
+          "ai_reason": "Recommendations are supplementary; actual fallback behavior requires verification."
+        }
+      ]
+    },
+    "structural_simulation": {
+      "n": 33,
+      "exact_agreement": 0.5151515151515151,
+      "cohen_kappa": 0.22123893805309736,
+      "macro_f1": 0.3972222222222222,
+      "confusion_matrix": [
+        [
+          2,
+          6,
+          0
+        ],
+        [
+          3,
+          1,
+          1
+        ],
+        [
+          2,
+          4,
+          14
+        ]
+      ],
+      "disagreements": [
+        {
+          "system": "astronomy_shop",
+          "component": "accounting",
+          "ai_tier": "medium",
+          "comparison_tier": "low",
+          "ai_reason": "Loss of accounting processing can delay financial reconciliation even if storefront requests succeed."
+        },
+        {
+          "system": "astronomy_shop",
+          "component": "ad",
+          "ai_tier": "low",
+          "comparison_tier": "medium",
+          "ai_reason": "Advertising is supplementary to browsing and purchasing."
+        },
+        {
+          "system": "astronomy_shop",
+          "component": "checkout",
+          "ai_tier": "high",
+          "comparison_tier": "medium",
+          "ai_reason": "Coordinates order completion; failure prevents purchases."
+        },
+        {
+          "system": "astronomy_shop",
+          "component": "email",
+          "ai_tier": "medium",
+          "comparison_tier": "low",
+          "ai_reason": "Confirmation delivery can fail without immediately blocking purchases."
+        },
+        {
+          "system": "astronomy_shop",
+          "component": "flagd",
+          "ai_tier": "high",
+          "comparison_tier": "medium",
+          "ai_reason": "Shared feature configuration can disrupt cart operations and checkout when unavailable."
+        },
+        {
+          "system": "astronomy_shop",
+          "component": "flagd-ui",
+          "ai_tier": "low",
+          "comparison_tier": "medium",
+          "ai_reason": "Administrative flag interface is not essential to ordinary purchases."
+        },
+        {
+          "system": "astronomy_shop",
+          "component": "fraud-detection",
+          "ai_tier": "medium",
+          "comparison_tier": "low",
+          "ai_reason": "Loss of fraud screening can increase financial exposure or delay downstream processing."
+        },
+        {
+          "system": "astronomy_shop",
+          "component": "frontend",
+          "ai_tier": "high",
+          "comparison_tier": "medium",
+          "ai_reason": "Primary storefront interface; failure prevents most customer interactions."
+        },
+        {
+          "system": "astronomy_shop",
+          "component": "frontend-proxy",
+          "ai_tier": "high",
+          "comparison_tier": "low",
+          "ai_reason": "Shared ingress gateway; failure can make otherwise healthy services inaccessible."
+        },
+        {
+          "system": "astronomy_shop",
+          "component": "image-provider",
+          "ai_tier": "low",
+          "comparison_tier": "medium",
+          "ai_reason": "Product image delivery affects presentation rather than core transaction processing."
+        },
+        {
+          "system": "astronomy_shop",
+          "component": "recommendation",
+          "ai_tier": "low",
+          "comparison_tier": "medium",
+          "ai_reason": "Recommendations enhance discovery but are not inherently required for purchases."
+        },
+        {
+          "system": "online_boutique",
+          "component": "adservice",
+          "ai_tier": "low",
+          "comparison_tier": "medium",
+          "ai_reason": "Advertising is supplementary to core shopping operations."
+        },
+        {
+          "system": "online_boutique",
+          "component": "checkoutservice",
+          "ai_tier": "high",
+          "comparison_tier": "medium",
+          "ai_reason": "Coordinates checkout and order completion."
+        },
+        {
+          "system": "online_boutique",
+          "component": "emailservice",
+          "ai_tier": "medium",
+          "comparison_tier": "high",
+          "ai_reason": "Order confirmation delivery matters to customers; whether failure blocks checkout requires code or runtime verification."
+        },
+        {
+          "system": "online_boutique",
+          "component": "frontend",
+          "ai_tier": "high",
+          "comparison_tier": "low",
+          "ai_reason": "Primary customer-facing storefront; outage can prevent access to shopping functions."
+        },
+        {
+          "system": "online_boutique",
+          "component": "recommendationservice",
+          "ai_tier": "low",
+          "comparison_tier": "medium",
+          "ai_reason": "Recommendations are supplementary; actual fallback behavior requires verification."
+        }
+      ]
+    }
+  },
+  "per_system": {
+    "astronomy_shop": {
+      "graphgps": {
+        "n": 21,
+        "exact_agreement": 0.5714285714285714,
+        "cohen_kappa": 0.3345070422535211,
+        "macro_f1": 0.4984126984126984,
+        "confusion_matrix": [
+          [
+            1,
+            4,
+            0
+          ],
+          [
+            0,
+            3,
+            1
+          ],
+          [
+            0,
+            4,
+            8
+          ]
+        ],
+        "disagreements": [
+          {
+            "system": "astronomy_shop",
+            "component": "ad",
+            "ai_tier": "low",
+            "comparison_tier": "medium",
+            "ai_reason": "Advertising is supplementary to browsing and purchasing."
+          },
+          {
+            "system": "astronomy_shop",
+            "component": "checkout",
+            "ai_tier": "high",
+            "comparison_tier": "medium",
+            "ai_reason": "Coordinates order completion; failure prevents purchases."
+          },
+          {
+            "system": "astronomy_shop",
+            "component": "flagd-ui",
+            "ai_tier": "low",
+            "comparison_tier": "medium",
+            "ai_reason": "Administrative flag interface is not essential to ordinary purchases."
+          },
+          {
+            "system": "astronomy_shop",
+            "component": "frontend",
+            "ai_tier": "high",
+            "comparison_tier": "medium",
+            "ai_reason": "Primary storefront interface; failure prevents most customer interactions."
+          },
+          {
+            "system": "astronomy_shop",
+            "component": "frontend-proxy",
+            "ai_tier": "high",
+            "comparison_tier": "medium",
+            "ai_reason": "Shared ingress gateway; failure can make otherwise healthy services inaccessible."
+          },
+          {
+            "system": "astronomy_shop",
+            "component": "image-provider",
+            "ai_tier": "low",
+            "comparison_tier": "medium",
+            "ai_reason": "Product image delivery affects presentation rather than core transaction processing."
+          },
+          {
+            "system": "astronomy_shop",
+            "component": "kafka",
+            "ai_tier": "medium",
+            "comparison_tier": "high",
+            "ai_reason": "Asynchronous event transport supports downstream processing; backlog or loss can affect business operations."
+          },
+          {
+            "system": "astronomy_shop",
+            "component": "payment",
+            "ai_tier": "high",
+            "comparison_tier": "medium",
+            "ai_reason": "Payment processing is essential to successful purchase completion."
+          },
+          {
+            "system": "astronomy_shop",
+            "component": "recommendation",
+            "ai_tier": "low",
+            "comparison_tier": "medium",
+            "ai_reason": "Recommendations enhance discovery but are not inherently required for purchases."
+          }
+        ]
+      },
+      "structural_simulation": {
+        "n": 21,
+        "exact_agreement": 0.47619047619047616,
+        "cohen_kappa": 0.19791666666666674,
+        "macro_f1": 0.3888888888888889,
+        "confusion_matrix": [
+          [
+            1,
+            4,
+            0
+          ],
+          [
+            3,
+            1,
+            0
+          ],
+          [
+            1,
+            3,
+            8
+          ]
+        ],
+        "disagreements": [
+          {
+            "system": "astronomy_shop",
+            "component": "accounting",
+            "ai_tier": "medium",
+            "comparison_tier": "low",
+            "ai_reason": "Loss of accounting processing can delay financial reconciliation even if storefront requests succeed."
+          },
+          {
+            "system": "astronomy_shop",
+            "component": "ad",
+            "ai_tier": "low",
+            "comparison_tier": "medium",
+            "ai_reason": "Advertising is supplementary to browsing and purchasing."
+          },
+          {
+            "system": "astronomy_shop",
+            "component": "checkout",
+            "ai_tier": "high",
+            "comparison_tier": "medium",
+            "ai_reason": "Coordinates order completion; failure prevents purchases."
+          },
+          {
+            "system": "astronomy_shop",
+            "component": "email",
+            "ai_tier": "medium",
+            "comparison_tier": "low",
+            "ai_reason": "Confirmation delivery can fail without immediately blocking purchases."
+          },
+          {
+            "system": "astronomy_shop",
+            "component": "flagd",
+            "ai_tier": "high",
+            "comparison_tier": "medium",
+            "ai_reason": "Shared feature configuration can disrupt cart operations and checkout when unavailable."
+          },
+          {
+            "system": "astronomy_shop",
+            "component": "flagd-ui",
+            "ai_tier": "low",
+            "comparison_tier": "medium",
+            "ai_reason": "Administrative flag interface is not essential to ordinary purchases."
+          },
+          {
+            "system": "astronomy_shop",
+            "component": "fraud-detection",
+            "ai_tier": "medium",
+            "comparison_tier": "low",
+            "ai_reason": "Loss of fraud screening can increase financial exposure or delay downstream processing."
+          },
+          {
+            "system": "astronomy_shop",
+            "component": "frontend",
+            "ai_tier": "high",
+            "comparison_tier": "medium",
+            "ai_reason": "Primary storefront interface; failure prevents most customer interactions."
+          },
+          {
+            "system": "astronomy_shop",
+            "component": "frontend-proxy",
+            "ai_tier": "high",
+            "comparison_tier": "low",
+            "ai_reason": "Shared ingress gateway; failure can make otherwise healthy services inaccessible."
+          },
+          {
+            "system": "astronomy_shop",
+            "component": "image-provider",
+            "ai_tier": "low",
+            "comparison_tier": "medium",
+            "ai_reason": "Product image delivery affects presentation rather than core transaction processing."
+          },
+          {
+            "system": "astronomy_shop",
+            "component": "recommendation",
+            "ai_tier": "low",
+            "comparison_tier": "medium",
+            "ai_reason": "Recommendations enhance discovery but are not inherently required for purchases."
+          }
+        ]
+      }
+    },
+    "online_boutique": {
+      "graphgps": {
+        "n": 12,
+        "exact_agreement": 0.5833333333333334,
+        "cohen_kappa": 0.368421052631579,
+        "macro_f1": 0.5183150183150184,
+        "confusion_matrix": [
+          [
+            1,
+            2,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            3,
+            5
+          ]
+        ],
+        "disagreements": [
+          {
+            "system": "online_boutique",
+            "component": "adservice",
+            "ai_tier": "low",
+            "comparison_tier": "medium",
+            "ai_reason": "Advertising is supplementary to core shopping operations."
+          },
+          {
+            "system": "online_boutique",
+            "component": "checkoutservice",
+            "ai_tier": "high",
+            "comparison_tier": "medium",
+            "ai_reason": "Coordinates checkout and order completion."
+          },
+          {
+            "system": "online_boutique",
+            "component": "frontend",
+            "ai_tier": "high",
+            "comparison_tier": "medium",
+            "ai_reason": "Primary customer-facing storefront; outage can prevent access to shopping functions."
+          },
+          {
+            "system": "online_boutique",
+            "component": "paymentservice",
+            "ai_tier": "high",
+            "comparison_tier": "medium",
+            "ai_reason": "Payment authorization is required for purchase completion."
+          },
+          {
+            "system": "online_boutique",
+            "component": "recommendationservice",
+            "ai_tier": "low",
+            "comparison_tier": "medium",
+            "ai_reason": "Recommendations are supplementary; actual fallback behavior requires verification."
+          }
+        ]
+      },
+      "structural_simulation": {
+        "n": 12,
+        "exact_agreement": 0.5833333333333334,
+        "cohen_kappa": 0.2405063291139241,
+        "macro_f1": 0.4000000000000001,
+        "confusion_matrix": [
+          [
+            1,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            6
+          ]
+        ],
+        "disagreements": [
+          {
+            "system": "online_boutique",
+            "component": "adservice",
+            "ai_tier": "low",
+            "comparison_tier": "medium",
+            "ai_reason": "Advertising is supplementary to core shopping operations."
+          },
+          {
+            "system": "online_boutique",
+            "component": "checkoutservice",
+            "ai_tier": "high",
+            "comparison_tier": "medium",
+            "ai_reason": "Coordinates checkout and order completion."
+          },
+          {
+            "system": "online_boutique",
+            "component": "emailservice",
+            "ai_tier": "medium",
+            "comparison_tier": "high",
+            "ai_reason": "Order confirmation delivery matters to customers; whether failure blocks checkout requires code or runtime verification."
+          },
+          {
+            "system": "online_boutique",
+            "component": "frontend",
+            "ai_tier": "high",
+            "comparison_tier": "low",
+            "ai_reason": "Primary customer-facing storefront; outage can prevent access to shopping functions."
+          },
+          {
+            "system": "online_boutique",
+            "component": "recommendationservice",
+            "ai_tier": "low",
+            "comparison_tier": "medium",
+            "ai_reason": "Recommendations are supplementary; actual fallback behavior requires verification."
+          }
+        ]
+      }
+    }
+  }
+}

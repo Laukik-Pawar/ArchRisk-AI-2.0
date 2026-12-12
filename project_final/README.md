@@ -66,6 +66,30 @@ direction.
 
 All numbers: `results/final/summary.json`, `results/extraction_more.json`.
 
+## Streamlit frontend (interactive demo)
+
+From `project_final/`, with the project dependencies installed:
+
+```powershell
+python -m pip install streamlit
+python -m streamlit run app.py
+```
+
+Open http://localhost:8501. The dashboard provides four pages:
+
+| Page | Features |
+|---|---|
+| Architecture explorer | Five benchmark systems, saved seed-0 held-out GraphGPS predictions, network figures and saved advice |
+| New design analysis | Select a saved extraction or upload JSON or a Markdown/text design document; run the actual prediction pipeline and download the risk CSV |
+| Research results | Saved full-training model comparisons and extraction overview |
+| Fault injection | Saved observed journey impact and correlations from the Docker experiment |
+
+For a new design, select **None** as the excluded benchmark; for a known benchmark, exclude that system from training. Quick demo training uses two variants and five epochs, not the full benchmark protocol. The frontend saves new predictions under unique `ui_*` names in `results/predictions/` and `figures/predictions/`.
+
+Saved results and JSON-based analysis require no API key. Live document extraction requires a local `.env` (copy `.env.example`), with `LLM_PROVIDER`, `LLM_MODEL` and the corresponding provider API key. Use a model available to your key. Never commit secrets or upload confidential documents: live extraction sends document text to the configured provider. Fresh advice generation remains a separate CLI operation; the dashboard displays saved advice. Fault injection is displayed from saved evidence, not executed by the dashboard.
+
+The frontend is a local demonstration interface; runtime verification is pending.
+
 ## How to run it
 
 ### 1. Set up (once)
@@ -159,6 +183,7 @@ Independent human SME review and arbitrary repository scanning are out of scope.
 ## Layout
 
 ```
+app.py                      Streamlit demonstration dashboard
 data/docs/                  design documents given to the LLM (text, one diagram)
 data/ground_truth/          true graphs (5 systems)
 data/components/            node attributes the models may use (no graph metrics)

@@ -1,0 +1,78 @@
+{
+  "source": "..\\midterm_research\\extracted\\astronomy_shop.json",
+  "node_coverage": 0.9047619047619048,
+  "missing_nodes": [
+    "flagd-ui",
+    "image-provider"
+  ],
+  "edge_metrics": {
+    "tp": 28,
+    "pred": 28,
+    "true": 37,
+    "precision": 1.0,
+    "recall": 0.757,
+    "f1": 0.862
+  },
+  "missing_edges": [
+    [
+      "email",
+      "flagd"
+    ],
+    [
+      "fraud-detection",
+      "flagd"
+    ],
+    [
+      "frontend",
+      "flagd"
+    ],
+    [
+      "frontend-proxy",
+      "flagd"
+    ],
+    [
+      "frontend-proxy",
+      "flagd-ui"
+    ],
+    [
+      "frontend-proxy",
+      "image-provider"
+    ],
+    [
+      "load-generator",
+      "flagd"
+    ],
+    [
+      "payment",
+      "flagd"
+    ],
+    [
+      "recommendation",
+      "flagd"
+    ]
+  ],
+  "invented_edges": [],
+  "full_observed_spearman_21": 0.5562471178434462,
+  "comparisons": {
+    "full": {
+      "shared_spearman": 0.9999999999999999,
+      "shared_observed_spearman": 0.5300890874169393,
+      "shared_mae": 0.0,
+      "top5_jaccard_vs_full": 1.0
+    },
+    "reduced": {
+      "shared_spearman": 0.9999999999999999,
+      "shared_observed_spearman": 0.5300890874169393,
+      "shared_mae": 0.01578947368421052,
+      "top5_jaccard_vs_full": 1.0,
+      "fixed_denominator_mae": 0.0
+    },
+    "extracted": {
+      "shared_spearman": 0.9788582912709937,
+      "shared_observed_spearman": 0.48777894291329205,
+      "shared_mae": 0.020467836257309937,
+      "top5_jaccard_vs_full": 1.0,
+      "fixed_denominator_mae": 0.005263157894736842
+    }
+  }
+}

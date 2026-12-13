@@ -40,23 +40,24 @@ def call_gemini(client, model, prompt, image=None):
     return r.text
 
 
-def extract(client, model, key, out_dir):
+def extract(client, model, key, out_dir, max_attempts=6):
     doc, image = DOCS[key]
     prompt = ex.build_prompt(doc)
     if image:
         prompt += "\n\nThe architecture diagram of this document is attached as an image."
-    for attempt in (1, 2):
+    for attempt in range(1, max_attempts + 1):
         try:
             obj = ex.parse_json(call_gemini(client, model, prompt, image))
             errs = ex.validate(obj)
         except Exception as e:          # invalid JSON or a temporary API error
-            errs = [f"{type(e).__name__}: {str(e)[:120]}"]
+            errs = [f"{type(e).__name__}: {str(e)}"]
         if not errs:
             break
         print(f"    attempt {attempt}: {errs[:2]}")
-        time.sleep(20)
+        if attempt < max_attempts:
+            time.sleep(min(120, 20 * 2 ** (attempt - 1)))
     else:
-        raise RuntimeError(f"{key}: failed twice")
+        raise RuntimeError(f"{key}: failed after {max_attempts} attempts")
     obj.update({"llm": model, "prompt": "prompts/extraction_prompt.md v1", "input": doc,
                 "image": image, "attempts": attempt})
     Path(out_dir).mkdir(parents=True, exist_ok=True)
@@ -67,7 +68,11 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model")
     ap.add_argument("--sleep", type=float, default=5)
+    ap.add_argument("--max-attempts", type=int, default=6)
+    ap.add_argument("--fresh", action="store_true", help="Repeat even valid saved runs")
     a = ap.parse_args()
+    if a.max_attempts < 1:
+        ap.error("--max-attempts must be positive")
     try:
         from dotenv import load_dotenv
         load_dotenv()
@@ -84,9 +89,20 @@ def main():
         for r in (1, 2, 3):
             out = f"extracted_api/{model}/run{r}"
             print(f"  {key} run {r}")
-            extract(client, model, key, out)
+            saved = Path(out, f"{key}.json")
+            valid = False
+            if saved.exists() and not a.fresh:
+                try:
+                    obj = json.loads(saved.read_text(encoding="utf-8"))
+                    valid = obj.get("llm") == model and not ex.validate(obj)
+                except Exception:
+                    pass
+            if valid:
+                print("    Reusing validated saved extraction")
+            else:
+                extract(client, model, key, out, a.max_attempts)
+                time.sleep(a.sleep)
             folders.append(out)
-            time.sleep(a.sleep)
         rows = []
         for f in folders:
             m = br.run_metrics(key, f)

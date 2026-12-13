@@ -1,0 +1,138 @@
+{
+  "system": "Bank of Anthos",
+  "components": [
+    {
+      "id": "frontend",
+      "type": "frontend",
+      "stateful": false,
+      "description": "Exposes an HTTP server to serve the website, including login, signup, and home pages."
+    },
+    {
+      "id": "ledger-writer",
+      "type": "service",
+      "stateful": false,
+      "description": "Accepts and validates incoming transactions before writing them to the ledger database."
+    },
+    {
+      "id": "balance-reader",
+      "type": "service",
+      "stateful": false,
+      "description": "Provides an efficient readable cache of user balances read from ledger-db."
+    },
+    {
+      "id": "transaction-history",
+      "type": "service",
+      "stateful": false,
+      "description": "Provides an efficient readable cache of past transactions read from ledger-db."
+    },
+    {
+      "id": "ledger-db",
+      "type": "datastore",
+      "stateful": true,
+      "description": "PostgreSQL database acting as the append-only ledger and source of truth for all transactions."
+    },
+    {
+      "id": "user-service",
+      "type": "service",
+      "stateful": false,
+      "description": "Manages user accounts, authentication, and JWT signing for other services."
+    },
+    {
+      "id": "contacts",
+      "type": "service",
+      "stateful": false,
+      "description": "Stores and manages lists of other accounts associated with a user."
+    },
+    {
+      "id": "accounts-db",
+      "type": "datastore",
+      "stateful": true,
+      "description": "PostgreSQL database storing user accounts and associated account data."
+    },
+    {
+      "id": "loadgenerator",
+      "type": "load_generator",
+      "stateful": false,
+      "description": "Continuously sends simulated user requests to the frontend service."
+    }
+  ],
+  "dependencies": [
+    {
+      "source": "frontend",
+      "target": "ledger-writer",
+      "evidence": "explicit",
+      "reason": "Submits a new internal payment transaction to ledgerwriter"
+    },
+    {
+      "source": "frontend",
+      "target": "balance-reader",
+      "evidence": "explicit",
+      "reason": "the address and port of the balancereader service"
+    },
+    {
+      "source": "frontend",
+      "target": "transaction-history",
+      "evidence": "explicit",
+      "reason": "the address and port of the transactionhistory service"
+    },
+    {
+      "source": "frontend",
+      "target": "contacts",
+      "evidence": "explicit",
+      "reason": "the address and port of the contacts service"
+    },
+    {
+      "source": "frontend",
+      "target": "user-service",
+      "evidence": "explicit",
+      "reason": "Submits login request to userservice"
+    },
+    {
+      "source": "ledger-writer",
+      "target": "balance-reader",
+      "evidence": "explicit",
+      "reason": "the address and port of the balancereader service"
+    },
+    {
+      "source": "ledger-writer",
+      "target": "ledger-db",
+      "evidence": "explicit",
+      "reason": "URL of the ledger-db service"
+    },
+    {
+      "source": "balance-reader",
+      "target": "ledger-db",
+      "evidence": "explicit",
+      "reason": "reads and caches data from the ledger-db"
+    },
+    {
+      "source": "transaction-history",
+      "target": "ledger-db",
+      "evidence": "explicit",
+      "reason": "reads and caches data from the ledger-db"
+    },
+    {
+      "source": "user-service",
+      "target": "accounts-db",
+      "evidence": "explicit",
+      "reason": "the complete URI for the accounts-db database"
+    },
+    {
+      "source": "contacts",
+      "target": "accounts-db",
+      "evidence": "explicit",
+      "reason": "the complete URI for the accounts-db database"
+    },
+    {
+      "source": "loadgenerator",
+      "target": "frontend",
+      "evidence": "explicit",
+      "reason": "continuously sends requests imitating users to the frontend service"
+    }
+  ],
+  "llm": "gemini-3.8-flash",
+  "prompt": "prompts/extraction_prompt.md v1",
+  "input": "data/docs/bank_of_anthos.md",
+  "image": null,
+  "attempts": 2
+}

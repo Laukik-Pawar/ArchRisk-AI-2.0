@@ -1,0 +1,444 @@
+{
+  "system": "Social Network Microservices",
+  "components": [
+    {
+      "id": "load-balancer",
+      "type": "gateway",
+      "stateful": false,
+      "description": "Distributes incoming client traffic between the media frontend and the NGINX gateway."
+    },
+    {
+      "id": "media-frontend",
+      "type": "frontend",
+      "stateful": false,
+      "description": "Frontend service that handles client media upload and retrieval traffic."
+    },
+    {
+      "id": "nginx",
+      "type": "gateway",
+      "stateful": false,
+      "description": "Reverse proxy and web gateway routing incoming client requests to backend logic microservices."
+    },
+    {
+      "id": "unique-id",
+      "type": "service",
+      "stateful": false,
+      "description": "Generates unique identifiers for newly created posts."
+    },
+    {
+      "id": "url-shorten",
+      "type": "service",
+      "stateful": false,
+      "description": "Shortens extended URLs included in post text."
+    },
+    {
+      "id": "media",
+      "type": "service",
+      "stateful": false,
+      "description": "Processes media attachments such as images and videos for posts."
+    },
+    {
+      "id": "text",
+      "type": "service",
+      "stateful": false,
+      "description": "Processes post text content and coordinates URL shortening and user tagging."
+    },
+    {
+      "id": "user-tag",
+      "type": "service",
+      "stateful": false,
+      "description": "Extracts and verifies tagged user mentions within post text."
+    },
+    {
+      "id": "recommender",
+      "type": "service",
+      "stateful": false,
+      "description": "Computes follow recommendations for users based on social graph data."
+    },
+    {
+      "id": "read-home-timeline",
+      "type": "service",
+      "stateful": false,
+      "description": "Retrieves and assembles the home timeline of posts for a user."
+    },
+    {
+      "id": "compose-post",
+      "type": "service",
+      "stateful": false,
+      "description": "Coordinates the creation, assembly, and fan-out of new social network posts."
+    },
+    {
+      "id": "user",
+      "type": "service",
+      "stateful": false,
+      "description": "Manages user registration, authentication, and profile information."
+    },
+    {
+      "id": "social-graph",
+      "type": "service",
+      "stateful": false,
+      "description": "Manages unidirectional follow and unfollow relationships between users."
+    },
+    {
+      "id": "search",
+      "type": "service",
+      "stateful": false,
+      "description": "Executes search queries across users and posts."
+    },
+    {
+      "id": "post-storage",
+      "type": "service",
+      "stateful": false,
+      "description": "Handles persistent storage and retrieval of post records."
+    },
+    {
+      "id": "user-timeline",
+      "type": "service",
+      "stateful": false,
+      "description": "Manages and retrieves the timeline of posts authored by a specific user."
+    },
+    {
+      "id": "rabbitmq",
+      "type": "queue",
+      "stateful": true,
+      "description": "Message queue buffering asynchronous timeline write tasks from post composition."
+    },
+    {
+      "id": "write-home-timeline",
+      "type": "service",
+      "stateful": false,
+      "description": "Consumes post write events from RabbitMQ and updates follower home timelines."
+    },
+    {
+      "id": "user-memcached",
+      "type": "cache",
+      "stateful": true,
+      "description": "In-memory caching layer for user profile data."
+    },
+    {
+      "id": "user-mongodb",
+      "type": "datastore",
+      "stateful": true,
+      "description": "Persistent document database storing user profile records."
+    },
+    {
+      "id": "post-memcached",
+      "type": "cache",
+      "stateful": true,
+      "description": "In-memory caching layer for post content and metadata."
+    },
+    {
+      "id": "post-mongodb",
+      "type": "datastore",
+      "stateful": true,
+      "description": "Persistent document database storing post contents and attributes."
+    },
+    {
+      "id": "search-index",
+      "type": "datastore",
+      "stateful": true,
+      "description": "Partitioned search index used for querying posts."
+    },
+    {
+      "id": "user-timeline-redis",
+      "type": "cache",
+      "stateful": true,
+      "description": "Redis cache storing user timeline post IDs."
+    },
+    {
+      "id": "user-timeline-mongodb",
+      "type": "datastore",
+      "stateful": true,
+      "description": "Persistent database storing complete user timeline histories."
+    },
+    {
+      "id": "home-timeline-redis",
+      "type": "cache",
+      "stateful": true,
+      "description": "Redis cache storing pre-aggregated home timeline post IDs for users."
+    },
+    {
+      "id": "social-graph-memcached",
+      "type": "cache",
+      "stateful": true,
+      "description": "In-memory caching layer for user social graph and follow relationships."
+    },
+    {
+      "id": "social-graph-mongodb",
+      "type": "datastore",
+      "stateful": true,
+      "description": "Persistent document database storing user follow relationships."
+    },
+    {
+      "id": "media-memcached",
+      "type": "cache",
+      "stateful": true,
+      "description": "In-memory caching layer for media object metadata and data."
+    },
+    {
+      "id": "media-mongodb",
+      "type": "datastore",
+      "stateful": true,
+      "description": "Persistent document database storing media files and metadata."
+    }
+  ],
+  "dependencies": [
+    {
+      "source": "load-balancer",
+      "target": "media-frontend",
+      "evidence": "explicit",
+      "reason": "The architecture diagram (social_network_arch.png) is attached."
+    },
+    {
+      "source": "load-balancer",
+      "target": "nginx",
+      "evidence": "explicit",
+      "reason": "The architecture diagram (social_network_arch.png) is attached."
+    },
+    {
+      "source": "media-frontend",
+      "target": "media",
+      "evidence": "explicit",
+      "reason": "The architecture diagram (social_network_arch.png) is attached."
+    },
+    {
+      "source": "nginx",
+      "target": "read-home-timeline",
+      "evidence": "explicit",
+      "reason": "The architecture diagram (social_network_arch.png) is attached."
+    },
+    {
+      "source": "nginx",
+      "target": "compose-post",
+      "evidence": "explicit",
+      "reason": "Create text post"
+    },
+    {
+      "source": "nginx",
+      "target": "user-timeline",
+      "evidence": "explicit",
+      "reason": "Read entire user timeline"
+    },
+    {
+      "source": "nginx",
+      "target": "user",
+      "evidence": "explicit",
+      "reason": "Register/Login using user credentials"
+    },
+    {
+      "source": "nginx",
+      "target": "social-graph",
+      "evidence": "explicit",
+      "reason": "Follow/Unfollow user"
+    },
+    {
+      "source": "nginx",
+      "target": "recommender",
+      "evidence": "explicit",
+      "reason": "Receive recommendations on which users to follow"
+    },
+    {
+      "source": "nginx",
+      "target": "search",
+      "evidence": "explicit",
+      "reason": "Search database for user or post"
+    },
+    {
+      "source": "compose-post",
+      "target": "unique-id",
+      "evidence": "explicit",
+      "reason": "The architecture diagram (social_network_arch.png) is attached."
+    },
+    {
+      "source": "compose-post",
+      "target": "url-shorten",
+      "evidence": "explicit",
+      "reason": "optional media: image, video, shortened URL, user tag"
+    },
+    {
+      "source": "compose-post",
+      "target": "media",
+      "evidence": "explicit",
+      "reason": "optional media: image, video, shortened URL, user tag"
+    },
+    {
+      "source": "compose-post",
+      "target": "text",
+      "evidence": "explicit",
+      "reason": "Create text post"
+    },
+    {
+      "source": "compose-post",
+      "target": "user-tag",
+      "evidence": "explicit",
+      "reason": "optional media: image, video, shortened URL, user tag"
+    },
+    {
+      "source": "compose-post",
+      "target": "user",
+      "evidence": "explicit",
+      "reason": "The architecture diagram (social_network_arch.png) is attached."
+    },
+    {
+      "source": "compose-post",
+      "target": "post-storage",
+      "evidence": "explicit",
+      "reason": "The architecture diagram (social_network_arch.png) is attached."
+    },
+    {
+      "source": "compose-post",
+      "target": "user-timeline",
+      "evidence": "explicit",
+      "reason": "The architecture diagram (social_network_arch.png) is attached."
+    },
+    {
+      "source": "compose-post",
+      "target": "rabbitmq",
+      "evidence": "explicit",
+      "reason": "The architecture diagram (social_network_arch.png) is attached."
+    },
+    {
+      "source": "write-home-timeline",
+      "target": "rabbitmq",
+      "evidence": "explicit",
+      "reason": "The architecture diagram (social_network_arch.png) is attached."
+    },
+    {
+      "source": "write-home-timeline",
+      "target": "social-graph",
+      "evidence": "explicit",
+      "reason": "The architecture diagram (social_network_arch.png) is attached."
+    },
+    {
+      "source": "write-home-timeline",
+      "target": "home-timeline-redis",
+      "evidence": "explicit",
+      "reason": "The architecture diagram (social_network_arch.png) is attached."
+    },
+    {
+      "source": "read-home-timeline",
+      "target": "post-storage",
+      "evidence": "explicit",
+      "reason": "Read post"
+    },
+    {
+      "source": "read-home-timeline",
+      "target": "home-timeline-redis",
+      "evidence": "explicit",
+      "reason": "The architecture diagram (social_network_arch.png) is attached."
+    },
+    {
+      "source": "user-timeline",
+      "target": "post-storage",
+      "evidence": "explicit",
+      "reason": "Read entire user timeline"
+    },
+    {
+      "source": "user-timeline",
+      "target": "user-timeline-redis",
+      "evidence": "explicit",
+      "reason": "The architecture diagram (social_network_arch.png) is attached."
+    },
+    {
+      "source": "user-tag",
+      "target": "user",
+      "evidence": "explicit",
+      "reason": "The architecture diagram (social_network_arch.png) is attached."
+    },
+    {
+      "source": "recommender",
+      "target": "user",
+      "evidence": "explicit",
+      "reason": "Receive recommendations on which users to follow"
+    },
+    {
+      "source": "recommender",
+      "target": "social-graph",
+      "evidence": "explicit",
+      "reason": "unidirectional follow relationships"
+    },
+    {
+      "source": "search",
+      "target": "user-memcached",
+      "evidence": "explicit",
+      "reason": "Search database for user or post"
+    },
+    {
+      "source": "search",
+      "target": "post-memcached",
+      "evidence": "explicit",
+      "reason": "Search database for user or post"
+    },
+    {
+      "source": "search",
+      "target": "search-index",
+      "evidence": "explicit",
+      "reason": "The architecture diagram (social_network_arch.png) is attached."
+    },
+    {
+      "source": "search-index",
+      "target": "post-mongodb",
+      "evidence": "explicit",
+      "reason": "The architecture diagram (social_network_arch.png) is attached."
+    },
+    {
+      "source": "post-storage",
+      "target": "post-memcached",
+      "evidence": "explicit",
+      "reason": "The architecture diagram (social_network_arch.png) is attached."
+    },
+    {
+      "source": "user",
+      "target": "user-memcached",
+      "evidence": "explicit",
+      "reason": "The architecture diagram (social_network_arch.png) is attached."
+    },
+    {
+      "source": "social-graph",
+      "target": "social-graph-memcached",
+      "evidence": "explicit",
+      "reason": "The architecture diagram (social_network_arch.png) is attached."
+    },
+    {
+      "source": "media",
+      "target": "media-memcached",
+      "evidence": "explicit",
+      "reason": "The architecture diagram (social_network_arch.png) is attached."
+    },
+    {
+      "source": "user-memcached",
+      "target": "user-mongodb",
+      "evidence": "explicit",
+      "reason": "The architecture diagram (social_network_arch.png) is attached."
+    },
+    {
+      "source": "post-memcached",
+      "target": "post-mongodb",
+      "evidence": "explicit",
+      "reason": "The architecture diagram (social_network_arch.png) is attached."
+    },
+    {
+      "source": "user-timeline-redis",
+      "target": "user-timeline-mongodb",
+      "evidence": "explicit",
+      "reason": "The architecture diagram (social_network_arch.png) is attached."
+    },
+    {
+      "source": "social-graph-memcached",
+      "target": "social-graph-mongodb",
+      "evidence": "explicit",
+      "reason": "The architecture diagram (social_network_arch.png) is attached."
+    },
+    {
+      "source": "media-memcached",
+      "target": "media-mongodb",
+      "evidence": "explicit",
+      "reason": "The architecture diagram (social_network_arch.png) is attached."
+    }
+  ],
+  "llm": "gemini-3.8-flash",
+  "prompt": "prompts/extraction_prompt.md v1",
+  "input": "data/docs/social_network.md",
+  "image": "data/docs/social_network_arch.png",
+  "attempts": 1
+}

@@ -1,0 +1,981 @@
+{
+  "model": "gemini-3.8-flash",
+  "bank_of_anthos": {
+    "runs": [
+      {
+        "node_f1": 1.0,
+        "edge_precision": 1.0,
+        "edge_recall": 1.0,
+        "edge_f1": 1.0,
+        "explicit_recall": 1.0,
+        "implied_correct": 0,
+        "implied_total": 0,
+        "n_edges": 12,
+        "missed_edges": [],
+        "invented_edges": [],
+        "rank_spearman_vs_truth": 1.0,
+        "undirected_recall": 1.0,
+        "reversed_edges": []
+      },
+      {
+        "node_f1": 1.0,
+        "edge_precision": 1.0,
+        "edge_recall": 1.0,
+        "edge_f1": 1.0,
+        "explicit_recall": 1.0,
+        "implied_correct": 0,
+        "implied_total": 0,
+        "n_edges": 12,
+        "missed_edges": [],
+        "invented_edges": [],
+        "rank_spearman_vs_truth": 1.0,
+        "undirected_recall": 1.0,
+        "reversed_edges": []
+      },
+      {
+        "node_f1": 1.0,
+        "edge_precision": 1.0,
+        "edge_recall": 1.0,
+        "edge_f1": 1.0,
+        "explicit_recall": 1.0,
+        "implied_correct": 0,
+        "implied_total": 0,
+        "n_edges": 12,
+        "missed_edges": [],
+        "invented_edges": [],
+        "rank_spearman_vs_truth": 1.0,
+        "undirected_recall": 1.0,
+        "reversed_edges": []
+      }
+    ],
+    "summary": {
+      "edge_precision": {
+        "mean": 1.0,
+        "sd": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "edge_recall": {
+        "mean": 1.0,
+        "sd": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "edge_f1": {
+        "mean": 1.0,
+        "sd": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "undirected_recall": {
+        "mean": 1.0,
+        "sd": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "rank_spearman_vs_truth": {
+        "mean": 1.0,
+        "sd": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    },
+    "consistency": {
+      "edges_in_every_run": 12,
+      "edges_in_any_run": 12,
+      "mean_pairwise_jaccard": 1.0
+    }
+  },
+  "social_network": {
+    "runs": [
+      {
+        "node_f1": 0.138,
+        "edge_precision": 0.02,
+        "edge_recall": 0.03,
+        "edge_f1": 0.024,
+        "explicit_recall": 0.03,
+        "implied_correct": 0,
+        "implied_total": 1,
+        "n_edges": 50,
+        "missed_edges": [
+          [
+            "compose-post-service",
+            "home-timeline-service"
+          ],
+          [
+            "compose-post-service",
+            "media-service"
+          ],
+          [
+            "compose-post-service",
+            "post-storage-service"
+          ],
+          [
+            "compose-post-service",
+            "text-service"
+          ],
+          [
+            "compose-post-service",
+            "unique-id-service"
+          ],
+          [
+            "compose-post-service",
+            "user-service"
+          ],
+          [
+            "compose-post-service",
+            "user-timeline-service"
+          ],
+          [
+            "home-timeline-service",
+            "home-timeline-redis"
+          ],
+          [
+            "home-timeline-service",
+            "post-storage-service"
+          ],
+          [
+            "home-timeline-service",
+            "social-graph-service"
+          ],
+          [
+            "media-frontend",
+            "media-mongodb"
+          ],
+          [
+            "nginx-thrift",
+            "compose-post-service"
+          ],
+          [
+            "nginx-thrift",
+            "home-timeline-service"
+          ],
+          [
+            "nginx-thrift",
+            "social-graph-service"
+          ],
+          [
+            "nginx-thrift",
+            "user-timeline-service"
+          ],
+          [
+            "post-storage-service",
+            "post-storage-memcached"
+          ],
+          [
+            "post-storage-service",
+            "post-storage-mongodb"
+          ],
+          [
+            "social-graph-service",
+            "social-graph-mongodb"
+          ],
+          [
+            "social-graph-service",
+            "social-graph-redis"
+          ],
+          [
+            "social-graph-service",
+            "user-service"
+          ],
+          [
+            "text-service",
+            "url-shorten-service"
+          ],
+          [
+            "text-service",
+            "user-mention-service"
+          ],
+          [
+            "url-shorten-service",
+            "url-shorten-memcached"
+          ],
+          [
+            "url-shorten-service",
+            "url-shorten-mongodb"
+          ],
+          [
+            "user-mention-service",
+            "user-memcached"
+          ],
+          [
+            "user-mention-service",
+            "user-mongodb"
+          ],
+          [
+            "user-service",
+            "social-graph-service"
+          ],
+          [
+            "user-service",
+            "user-memcached"
+          ],
+          [
+            "user-service",
+            "user-mongodb"
+          ],
+          [
+            "user-timeline-service",
+            "post-storage-service"
+          ],
+          [
+            "user-timeline-service",
+            "user-timeline-mongodb"
+          ],
+          [
+            "user-timeline-service",
+            "user-timeline-redis"
+          ]
+        ],
+        "invented_edges": [
+          [
+            "compose_post",
+            "post_storage"
+          ],
+          [
+            "compose_post",
+            "rabbitmq"
+          ],
+          [
+            "compose_post",
+            "user_timeline"
+          ],
+          [
+            "index_0",
+            "mongodb_post"
+          ],
+          [
+            "index_1",
+            "mongodb_post"
+          ],
+          [
+            "index_n",
+            "mongodb_post"
+          ],
+          [
+            "load_balancer",
+            "media_frontend"
+          ],
+          [
+            "load_balancer",
+            "nginx-thrift"
+          ],
+          [
+            "media-service",
+            "compose_post"
+          ],
+          [
+            "media-service",
+            "memcached_media"
+          ],
+          [
+            "media-service",
+            "mongodb_media"
+          ],
+          [
+            "media_frontend",
+            "media-service"
+          ],
+          [
+            "nginx-thrift",
+            "media-service"
+          ],
+          [
+            "nginx-thrift",
+            "read_home_timeline"
+          ],
+          [
+            "nginx-thrift",
+            "recommender"
+          ],
+          [
+            "nginx-thrift",
+            "text-service"
+          ],
+          [
+            "nginx-thrift",
+            "unique_id"
+          ],
+          [
+            "nginx-thrift",
+            "user_tag"
+          ],
+          [
+            "nginx-thrift",
+            "user_timeline"
+          ],
+          [
+            "post_storage",
+            "memcached_post"
+          ],
+          [
+            "post_storage",
+            "mongodb_post"
+          ],
+          [
+            "read_home_timeline",
+            "post_storage"
+          ],
+          [
+            "read_home_timeline",
+            "redis_home_timeline"
+          ],
+          [
+            "read_home_timeline",
+            "search"
+          ],
+          [
+            "recommender",
+            "social_graph"
+          ],
+          [
+            "recommender",
+            "user-service"
+          ],
+          [
+            "redis_user_timeline",
+            "mongodb_user_timeline"
+          ],
+          [
+            "search",
+            "index_0"
+          ],
+          [
+            "search",
+            "index_1"
+          ],
+          [
+            "search",
+            "index_n"
+          ],
+          [
+            "search",
+            "memcached_post"
+          ],
+          [
+            "search",
+            "memcached_user"
+          ],
+          [
+            "social_graph",
+            "memcached_social_graph"
+          ],
+          [
+            "social_graph",
+            "mongodb_social_graph"
+          ],
+          [
+            "social_graph",
+            "user-service"
+          ],
+          [
+            "text-service",
+            "compose_post"
+          ],
+          [
+            "text-service",
+            "url_shorten"
+          ],
+          [
+            "text-service",
+            "user_tag"
+          ],
+          [
+            "unique_id",
+            "compose_post"
+          ],
+          [
+            "url_shorten",
+            "compose_post"
+          ],
+          [
+            "user-service",
+            "compose_post"
+          ],
+          [
+            "user-service",
+            "memcached_user"
+          ],
+          [
+            "user-service",
+            "mongodb_user"
+          ],
+          [
+            "user_tag",
+            "compose_post"
+          ],
+          [
+            "user_timeline",
+            "post_storage"
+          ],
+          [
+            "user_timeline",
+            "redis_user_timeline"
+          ],
+          [
+            "write_home_timeline",
+            "rabbitmq"
+          ],
+          [
+            "write_home_timeline",
+            "redis_home_timeline"
+          ],
+          [
+            "write_home_timeline",
+            "social_graph"
+          ]
+        ],
+        "rank_spearman_vs_truth": 0.949,
+        "undirected_recall": 0.03,
+        "reversed_edges": []
+      },
+      {
+        "node_f1": 0.138,
+        "edge_precision": 0.021,
+        "edge_recall": 0.03,
+        "edge_f1": 0.025,
+        "explicit_recall": 0.03,
+        "implied_correct": 0,
+        "implied_total": 0,
+        "n_edges": 47,
+        "missed_edges": [
+          [
+            "compose-post-service",
+            "home-timeline-service"
+          ],
+          [
+            "compose-post-service",
+            "media-service"
+          ],
+          [
+            "compose-post-service",
+            "post-storage-service"
+          ],
+          [
+            "compose-post-service",
+            "text-service"
+          ],
+          [
+            "compose-post-service",
+            "unique-id-service"
+          ],
+          [
+            "compose-post-service",
+            "user-service"
+          ],
+          [
+            "compose-post-service",
+            "user-timeline-service"
+          ],
+          [
+            "home-timeline-service",
+            "home-timeline-redis"
+          ],
+          [
+            "home-timeline-service",
+            "post-storage-service"
+          ],
+          [
+            "home-timeline-service",
+            "social-graph-service"
+          ],
+          [
+            "media-frontend",
+            "media-mongodb"
+          ],
+          [
+            "nginx-thrift",
+            "compose-post-service"
+          ],
+          [
+            "nginx-thrift",
+            "home-timeline-service"
+          ],
+          [
+            "nginx-thrift",
+            "social-graph-service"
+          ],
+          [
+            "nginx-thrift",
+            "user-timeline-service"
+          ],
+          [
+            "post-storage-service",
+            "post-storage-memcached"
+          ],
+          [
+            "post-storage-service",
+            "post-storage-mongodb"
+          ],
+          [
+            "social-graph-service",
+            "social-graph-mongodb"
+          ],
+          [
+            "social-graph-service",
+            "social-graph-redis"
+          ],
+          [
+            "social-graph-service",
+            "user-service"
+          ],
+          [
+            "text-service",
+            "url-shorten-service"
+          ],
+          [
+            "text-service",
+            "user-mention-service"
+          ],
+          [
+            "url-shorten-service",
+            "url-shorten-memcached"
+          ],
+          [
+            "url-shorten-service",
+            "url-shorten-mongodb"
+          ],
+          [
+            "user-mention-service",
+            "user-memcached"
+          ],
+          [
+            "user-mention-service",
+            "user-mongodb"
+          ],
+          [
+            "user-service",
+            "social-graph-service"
+          ],
+          [
+            "user-service",
+            "user-memcached"
+          ],
+          [
+            "user-service",
+            "user-mongodb"
+          ],
+          [
+            "user-timeline-service",
+            "post-storage-service"
+          ],
+          [
+            "user-timeline-service",
+            "user-timeline-mongodb"
+          ],
+          [
+            "user-timeline-service",
+            "user-timeline-redis"
+          ]
+        ],
+        "invented_edges": [
+          [
+            "compose_post",
+            "post_storage"
+          ],
+          [
+            "compose_post",
+            "rabbitmq"
+          ],
+          [
+            "compose_post",
+            "user_timeline"
+          ],
+          [
+            "index_0",
+            "post_memcached"
+          ],
+          [
+            "index_1",
+            "post_mongodb"
+          ],
+          [
+            "index_n",
+            "post_mongodb"
+          ],
+          [
+            "load_balancer",
+            "media_frontend"
+          ],
+          [
+            "load_balancer",
+            "nginx-thrift"
+          ],
+          [
+            "media-service",
+            "compose_post"
+          ],
+          [
+            "media-service",
+            "media_memcached"
+          ],
+          [
+            "media_memcached",
+            "media_mongodb"
+          ],
+          [
+            "nginx-thrift",
+            "media-service"
+          ],
+          [
+            "nginx-thrift",
+            "read_home_timeline"
+          ],
+          [
+            "nginx-thrift",
+            "recommender"
+          ],
+          [
+            "nginx-thrift",
+            "search"
+          ],
+          [
+            "nginx-thrift",
+            "text-service"
+          ],
+          [
+            "nginx-thrift",
+            "unique_id"
+          ],
+          [
+            "nginx-thrift",
+            "user_timeline"
+          ],
+          [
+            "post_memcached",
+            "post_mongodb"
+          ],
+          [
+            "post_storage",
+            "post_memcached"
+          ],
+          [
+            "rabbitmq",
+            "write_home_timeline"
+          ],
+          [
+            "read_home_timeline",
+            "home_timeline_redis"
+          ],
+          [
+            "read_home_timeline",
+            "post_storage"
+          ],
+          [
+            "recommender",
+            "social_graph"
+          ],
+          [
+            "recommender",
+            "user-service"
+          ],
+          [
+            "search",
+            "index_0"
+          ],
+          [
+            "search",
+            "index_1"
+          ],
+          [
+            "search",
+            "index_n"
+          ],
+          [
+            "search",
+            "user_memcached"
+          ],
+          [
+            "social_graph",
+            "social_graph_memcached"
+          ],
+          [
+            "social_graph_memcached",
+            "social_graph_mongodb"
+          ],
+          [
+            "text-service",
+            "compose_post"
+          ],
+          [
+            "text-service",
+            "url_shorten"
+          ],
+          [
+            "text-service",
+            "user_tag"
+          ],
+          [
+            "unique_id",
+            "compose_post"
+          ],
+          [
+            "url_shorten",
+            "compose_post"
+          ],
+          [
+            "user-service",
+            "social_graph"
+          ],
+          [
+            "user-service",
+            "user_memcached"
+          ],
+          [
+            "user_memcached",
+            "user_mongodb"
+          ],
+          [
+            "user_tag",
+            "compose_post"
+          ],
+          [
+            "user_tag",
+            "social_graph"
+          ],
+          [
+            "user_timeline",
+            "post_storage"
+          ],
+          [
+            "user_timeline",
+            "user_timeline_redis"
+          ],
+          [
+            "user_timeline_redis",
+            "user_timeline_mongodb"
+          ],
+          [
+            "write_home_timeline",
+            "home_timeline_redis"
+          ],
+          [
+            "write_home_timeline",
+            "social_graph"
+          ]
+        ],
+        "rank_spearman_vs_truth": 1.0,
+        "undirected_recall": 0.03,
+        "reversed_edges": []
+      },
+      {
+        "node_f1": 0.821,
+        "edge_precision": 0.405,
+        "edge_recall": 0.515,
+        "edge_f1": 0.453,
+        "explicit_recall": 0.515,
+        "implied_correct": 0,
+        "implied_total": 0,
+        "n_edges": 42,
+        "missed_edges": [
+          [
+            "compose-post-service",
+            "home-timeline-service"
+          ],
+          [
+            "home-timeline-service",
+            "social-graph-service"
+          ],
+          [
+            "media-frontend",
+            "media-mongodb"
+          ],
+          [
+            "post-storage-service",
+            "post-storage-mongodb"
+          ],
+          [
+            "social-graph-service",
+            "social-graph-mongodb"
+          ],
+          [
+            "social-graph-service",
+            "social-graph-redis"
+          ],
+          [
+            "social-graph-service",
+            "user-service"
+          ],
+          [
+            "text-service",
+            "url-shorten-service"
+          ],
+          [
+            "text-service",
+            "user-mention-service"
+          ],
+          [
+            "url-shorten-service",
+            "url-shorten-memcached"
+          ],
+          [
+            "url-shorten-service",
+            "url-shorten-mongodb"
+          ],
+          [
+            "user-mention-service",
+            "user-memcached"
+          ],
+          [
+            "user-mention-service",
+            "user-mongodb"
+          ],
+          [
+            "user-service",
+            "social-graph-service"
+          ],
+          [
+            "user-service",
+            "user-mongodb"
+          ],
+          [
+            "user-timeline-service",
+            "user-timeline-mongodb"
+          ]
+        ],
+        "invented_edges": [
+          [
+            "compose-post-service",
+            "rabbitmq"
+          ],
+          [
+            "compose-post-service",
+            "url-shorten-service"
+          ],
+          [
+            "compose-post-service",
+            "user-mention-service"
+          ],
+          [
+            "load-balancer",
+            "media-frontend"
+          ],
+          [
+            "load-balancer",
+            "nginx-thrift"
+          ],
+          [
+            "media-frontend",
+            "media-service"
+          ],
+          [
+            "media-memcached",
+            "media-mongodb"
+          ],
+          [
+            "media-service",
+            "media-memcached"
+          ],
+          [
+            "nginx-thrift",
+            "recommender"
+          ],
+          [
+            "nginx-thrift",
+            "search"
+          ],
+          [
+            "post-storage-memcached",
+            "post-storage-mongodb"
+          ],
+          [
+            "recommender",
+            "social-graph-service"
+          ],
+          [
+            "recommender",
+            "user-service"
+          ],
+          [
+            "search",
+            "post-storage-memcached"
+          ],
+          [
+            "search",
+            "search-index"
+          ],
+          [
+            "search",
+            "user-memcached"
+          ],
+          [
+            "search-index",
+            "post-storage-mongodb"
+          ],
+          [
+            "social-graph-memcached",
+            "social-graph-mongodb"
+          ],
+          [
+            "social-graph-service",
+            "social-graph-memcached"
+          ],
+          [
+            "user-memcached",
+            "user-mongodb"
+          ],
+          [
+            "user-mention-service",
+            "user-service"
+          ],
+          [
+            "user-timeline-redis",
+            "user-timeline-mongodb"
+          ],
+          [
+            "write-home-timeline",
+            "home-timeline-redis"
+          ],
+          [
+            "write-home-timeline",
+            "rabbitmq"
+          ],
+          [
+            "write-home-timeline",
+            "social-graph-service"
+          ]
+        ],
+        "rank_spearman_vs_truth": 0.722,
+        "undirected_recall": 0.515,
+        "reversed_edges": []
+      }
+    ],
+    "summary": {
+      "edge_precision": {
+        "mean": 0.149,
+        "sd": 0.222,
+        "min": 0.02,
+        "max": 0.405
+      },
+      "edge_recall": {
+        "mean": 0.192,
+        "sd": 0.28,
+        "min": 0.03,
+        "max": 0.515
+      },
+      "edge_f1": {
+        "mean": 0.167,
+        "sd": 0.247,
+        "min": 0.024,
+        "max": 0.453
+      },
+      "undirected_recall": {
+        "mean": 0.192,
+        "sd": 0.28,
+        "min": 0.03,
+        "max": 0.515
+      },
+      "rank_spearman_vs_truth": {
+        "mean": 0.89,
+        "sd": 0.148,
+        "min": 0.722,
+        "max": 1.0
+      }
+    },
+    "consistency": {
+      "edges_in_every_run": 3,
+      "edges_in_any_run": 108,
+      "mean_pairwise_jaccard": 0.155
+    }
+  }
+}

@@ -1,0 +1,486 @@
+{
+  "system": "Social Network Microservices",
+  "components": [
+    {
+      "id": "load_balancer",
+      "type": "gateway",
+      "stateful": false,
+      "description": "Distributes incoming client traffic between the media frontend and NGINX."
+    },
+    {
+      "id": "media_frontend",
+      "type": "frontend",
+      "stateful": false,
+      "description": "Handles client-facing media upload and download requests."
+    },
+    {
+      "id": "nginx",
+      "type": "gateway",
+      "stateful": false,
+      "description": "Reverse proxy and web server routing client requests to backend microservices."
+    },
+    {
+      "id": "unique_id",
+      "type": "service",
+      "stateful": false,
+      "description": "Generates globally unique identifiers for newly created posts."
+    },
+    {
+      "id": "url_shorten",
+      "type": "service",
+      "stateful": false,
+      "description": "Shortens URLs embedded in post text."
+    },
+    {
+      "id": "media",
+      "type": "service",
+      "stateful": false,
+      "description": "Processes and manages post media attachments such as images and videos."
+    },
+    {
+      "id": "text",
+      "type": "service",
+      "stateful": false,
+      "description": "Parses post text to extract URLs and user mentions."
+    },
+    {
+      "id": "user_tag",
+      "type": "service",
+      "stateful": false,
+      "description": "Processes user tags extracted from post text."
+    },
+    {
+      "id": "recommender",
+      "type": "service",
+      "stateful": false,
+      "description": "Computes follow recommendations for users based on social graph data."
+    },
+    {
+      "id": "read_home_timeline",
+      "type": "service",
+      "stateful": false,
+      "description": "Retrieves and constructs a user's home timeline from followed users' posts."
+    },
+    {
+      "id": "compose_post",
+      "type": "service",
+      "stateful": false,
+      "description": "Aggregates post attributes and coordinates storage and timeline fan-out."
+    },
+    {
+      "id": "search",
+      "type": "service",
+      "stateful": false,
+      "description": "Executes search queries across users and posts."
+    },
+    {
+      "id": "post_storage",
+      "type": "service",
+      "stateful": false,
+      "description": "Handles storage and retrieval operations for post data."
+    },
+    {
+      "id": "user_timeline",
+      "type": "service",
+      "stateful": false,
+      "description": "Manages reading and writing individual user post timelines."
+    },
+    {
+      "id": "user",
+      "type": "service",
+      "stateful": false,
+      "description": "Manages user registration, login credentials, and profile information."
+    },
+    {
+      "id": "social_graph",
+      "type": "service",
+      "stateful": false,
+      "description": "Maintains user follow and unfollow relationship records."
+    },
+    {
+      "id": "write_home_timeline",
+      "type": "service",
+      "stateful": false,
+      "description": "Asynchronously writes new post IDs into followers' home timelines."
+    },
+    {
+      "id": "rabbitmq",
+      "type": "queue",
+      "stateful": true,
+      "description": "Message queue buffering post events for asynchronous home timeline fan-out."
+    },
+    {
+      "id": "user_memcached",
+      "type": "cache",
+      "stateful": false,
+      "description": "In-memory cache for user account and profile data."
+    },
+    {
+      "id": "user_mongodb",
+      "type": "datastore",
+      "stateful": true,
+      "description": "Persistent database for user account and profile data."
+    },
+    {
+      "id": "post_memcached",
+      "type": "cache",
+      "stateful": false,
+      "description": "In-memory cache for post content."
+    },
+    {
+      "id": "post_mongodb",
+      "type": "datastore",
+      "stateful": true,
+      "description": "Persistent database for post content."
+    },
+    {
+      "id": "index_0",
+      "type": "datastore",
+      "stateful": true,
+      "description": "Search index shard 0 for post lookup."
+    },
+    {
+      "id": "index_1",
+      "type": "datastore",
+      "stateful": true,
+      "description": "Search index shard 1 for post lookup."
+    },
+    {
+      "id": "index_n",
+      "type": "datastore",
+      "stateful": true,
+      "description": "Search index shard n for post lookup."
+    },
+    {
+      "id": "user_timeline_redis",
+      "type": "cache",
+      "stateful": true,
+      "description": "In-memory cache for user timelines."
+    },
+    {
+      "id": "user_timeline_mongodb",
+      "type": "datastore",
+      "stateful": true,
+      "description": "Persistent database for user timelines."
+    },
+    {
+      "id": "home_timeline_redis",
+      "type": "datastore",
+      "stateful": true,
+      "description": "In-memory datastore for home timelines."
+    },
+    {
+      "id": "social_graph_memcached",
+      "type": "cache",
+      "stateful": false,
+      "description": "In-memory cache for user follow relationships."
+    },
+    {
+      "id": "social_graph_mongodb",
+      "type": "datastore",
+      "stateful": true,
+      "description": "Persistent database for user follow relationships."
+    },
+    {
+      "id": "media_memcached",
+      "type": "cache",
+      "stateful": false,
+      "description": "In-memory cache for media metadata and files."
+    },
+    {
+      "id": "media_mongodb",
+      "type": "datastore",
+      "stateful": true,
+      "description": "Persistent database for media files and metadata."
+    }
+  ],
+  "dependencies": [
+    {
+      "source": "load_balancer",
+      "target": "media_frontend",
+      "evidence": "explicit",
+      "reason": "The architecture diagram (social_network_arch.png) is attached."
+    },
+    {
+      "source": "load_balancer",
+      "target": "nginx",
+      "evidence": "explicit",
+      "reason": "The architecture diagram (social_network_arch.png) is attached."
+    },
+    {
+      "source": "nginx",
+      "target": "unique_id",
+      "evidence": "explicit",
+      "reason": "Create text post (optional media: image, video, shortened URL, user tag)"
+    },
+    {
+      "source": "nginx",
+      "target": "media",
+      "evidence": "explicit",
+      "reason": "Create text post (optional media: image, video, shortened URL, user tag)"
+    },
+    {
+      "source": "nginx",
+      "target": "text",
+      "evidence": "explicit",
+      "reason": "Create text post (optional media: image, video, shortened URL, user tag)"
+    },
+    {
+      "source": "nginx",
+      "target": "user",
+      "evidence": "explicit",
+      "reason": "Register/Login using user credentials"
+    },
+    {
+      "source": "nginx",
+      "target": "user_timeline",
+      "evidence": "explicit",
+      "reason": "Read entire user timeline"
+    },
+    {
+      "source": "nginx",
+      "target": "read_home_timeline",
+      "evidence": "explicit",
+      "reason": "Read post"
+    },
+    {
+      "source": "nginx",
+      "target": "search",
+      "evidence": "explicit",
+      "reason": "Search database for user or post"
+    },
+    {
+      "source": "nginx",
+      "target": "recommender",
+      "evidence": "explicit",
+      "reason": "Receive recommendations on which users to follow"
+    },
+    {
+      "source": "text",
+      "target": "url_shorten",
+      "evidence": "explicit",
+      "reason": "Create text post (optional media: image, video, shortened URL, user tag)"
+    },
+    {
+      "source": "text",
+      "target": "user_tag",
+      "evidence": "explicit",
+      "reason": "Create text post (optional media: image, video, shortened URL, user tag)"
+    },
+    {
+      "source": "text",
+      "target": "compose_post",
+      "evidence": "explicit",
+      "reason": "The architecture diagram (social_network_arch.png) is attached."
+    },
+    {
+      "source": "unique_id",
+      "target": "compose_post",
+      "evidence": "explicit",
+      "reason": "The architecture diagram (social_network_arch.png) is attached."
+    },
+    {
+      "source": "url_shorten",
+      "target": "compose_post",
+      "evidence": "explicit",
+      "reason": "The architecture diagram (social_network_arch.png) is attached."
+    },
+    {
+      "source": "media",
+      "target": "compose_post",
+      "evidence": "explicit",
+      "reason": "The architecture diagram (social_network_arch.png) is attached."
+    },
+    {
+      "source": "media",
+      "target": "media_memcached",
+      "evidence": "explicit",
+      "reason": "The architecture diagram (social_network_arch.png) is attached."
+    },
+    {
+      "source": "media_memcached",
+      "target": "media_mongodb",
+      "evidence": "explicit",
+      "reason": "The architecture diagram (social_network_arch.png) is attached."
+    },
+    {
+      "source": "user_tag",
+      "target": "compose_post",
+      "evidence": "explicit",
+      "reason": "The architecture diagram (social_network_arch.png) is attached."
+    },
+    {
+      "source": "user_tag",
+      "target": "social_graph",
+      "evidence": "explicit",
+      "reason": "The architecture diagram (social_network_arch.png) is attached."
+    },
+    {
+      "source": "compose_post",
+      "target": "post_storage",
+      "evidence": "explicit",
+      "reason": "Create text post"
+    },
+    {
+      "source": "compose_post",
+      "target": "user_timeline",
+      "evidence": "explicit",
+      "reason": "The architecture diagram (social_network_arch.png) is attached."
+    },
+    {
+      "source": "compose_post",
+      "target": "rabbitmq",
+      "evidence": "explicit",
+      "reason": "The architecture diagram (social_network_arch.png) is attached."
+    },
+    {
+      "source": "rabbitmq",
+      "target": "write_home_timeline",
+      "evidence": "explicit",
+      "reason": "The architecture diagram (social_network_arch.png) is attached."
+    },
+    {
+      "source": "write_home_timeline",
+      "target": "social_graph",
+      "evidence": "explicit",
+      "reason": "The architecture diagram (social_network_arch.png) is attached."
+    },
+    {
+      "source": "write_home_timeline",
+      "target": "home_timeline_redis",
+      "evidence": "explicit",
+      "reason": "The architecture diagram (social_network_arch.png) is attached."
+    },
+    {
+      "source": "read_home_timeline",
+      "target": "post_storage",
+      "evidence": "explicit",
+      "reason": "Read post"
+    },
+    {
+      "source": "read_home_timeline",
+      "target": "home_timeline_redis",
+      "evidence": "explicit",
+      "reason": "The architecture diagram (social_network_arch.png) is attached."
+    },
+    {
+      "source": "user_timeline",
+      "target": "post_storage",
+      "evidence": "explicit",
+      "reason": "Read entire user timeline"
+    },
+    {
+      "source": "user_timeline",
+      "target": "user_timeline_redis",
+      "evidence": "explicit",
+      "reason": "The architecture diagram (social_network_arch.png) is attached."
+    },
+    {
+      "source": "user_timeline_redis",
+      "target": "user_timeline_mongodb",
+      "evidence": "explicit",
+      "reason": "The architecture diagram (social_network_arch.png) is attached."
+    },
+    {
+      "source": "post_storage",
+      "target": "post_memcached",
+      "evidence": "explicit",
+      "reason": "The architecture diagram (social_network_arch.png) is attached."
+    },
+    {
+      "source": "post_memcached",
+      "target": "post_mongodb",
+      "evidence": "explicit",
+      "reason": "The architecture diagram (social_network_arch.png) is attached."
+    },
+    {
+      "source": "search",
+      "target": "user_memcached",
+      "evidence": "explicit",
+      "reason": "Search database for user or post"
+    },
+    {
+      "source": "search",
+      "target": "index_0",
+      "evidence": "explicit",
+      "reason": "Search database for user or post"
+    },
+    {
+      "source": "search",
+      "target": "index_1",
+      "evidence": "explicit",
+      "reason": "Search database for user or post"
+    },
+    {
+      "source": "search",
+      "target": "index_n",
+      "evidence": "explicit",
+      "reason": "Search database for user or post"
+    },
+    {
+      "source": "index_0",
+      "target": "post_memcached",
+      "evidence": "explicit",
+      "reason": "The architecture diagram (social_network_arch.png) is attached."
+    },
+    {
+      "source": "index_1",
+      "target": "post_mongodb",
+      "evidence": "explicit",
+      "reason": "The architecture diagram (social_network_arch.png) is attached."
+    },
+    {
+      "source": "index_n",
+      "target": "post_mongodb",
+      "evidence": "explicit",
+      "reason": "The architecture diagram (social_network_arch.png) is attached."
+    },
+    {
+      "source": "user",
+      "target": "user_memcached",
+      "evidence": "explicit",
+      "reason": "Register/Login using user credentials"
+    },
+    {
+      "source": "user_memcached",
+      "target": "user_mongodb",
+      "evidence": "explicit",
+      "reason": "The architecture diagram (social_network_arch.png) is attached."
+    },
+    {
+      "source": "user",
+      "target": "social_graph",
+      "evidence": "explicit",
+      "reason": "Follow/Unfollow user"
+    },
+    {
+      "source": "recommender",
+      "target": "user",
+      "evidence": "explicit",
+      "reason": "Receive recommendations on which users to follow"
+    },
+    {
+      "source": "recommender",
+      "target": "social_graph",
+      "evidence": "explicit",
+      "reason": "Receive recommendations on which users to follow"
+    },
+    {
+      "source": "social_graph",
+      "target": "social_graph_memcached",
+      "evidence": "explicit",
+      "reason": "The architecture diagram (social_network_arch.png) is attached."
+    },
+    {
+      "source": "social_graph_memcached",
+      "target": "social_graph_mongodb",
+      "evidence": "explicit",
+      "reason": "The architecture diagram (social_network_arch.png) is attached."
+    }
+  ],
+  "llm": "gemini-3.8-flash",
+  "prompt": "prompts/extraction_prompt.md v1",
+  "input": "data/docs/social_network.md",
+  "image": "data/docs/social_network_arch.png",
+  "attempts": 2
+}

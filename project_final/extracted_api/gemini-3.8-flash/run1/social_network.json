@@ -1,0 +1,504 @@
+{
+  "system": "Social Network Microservices",
+  "components": [
+    {
+      "id": "load_balancer",
+      "type": "gateway",
+      "stateful": false,
+      "description": "Distributes incoming client requests between the NGINX web server and the media frontend."
+    },
+    {
+      "id": "media_frontend",
+      "type": "frontend",
+      "stateful": false,
+      "description": "Frontend service handling media upload and streaming requests."
+    },
+    {
+      "id": "nginx",
+      "type": "gateway",
+      "stateful": false,
+      "description": "Main reverse proxy and API gateway dispatching client requests to backend microservices."
+    },
+    {
+      "id": "unique_id",
+      "type": "service",
+      "stateful": false,
+      "description": "Generates unique identifiers for newly created posts."
+    },
+    {
+      "id": "url_shorten",
+      "type": "service",
+      "stateful": false,
+      "description": "Shortens URLs embedded within post text."
+    },
+    {
+      "id": "media",
+      "type": "service",
+      "stateful": false,
+      "description": "Processes and manages post media attachments such as images and videos."
+    },
+    {
+      "id": "text",
+      "type": "service",
+      "stateful": false,
+      "description": "Parses post text to extract user mentions and URLs."
+    },
+    {
+      "id": "user_tag",
+      "type": "service",
+      "stateful": false,
+      "description": "Resolves user mentions and tags included in post content."
+    },
+    {
+      "id": "recommender",
+      "type": "service",
+      "stateful": false,
+      "description": "Computes follow recommendations for users based on social graph data."
+    },
+    {
+      "id": "read_home_timeline",
+      "type": "service",
+      "stateful": false,
+      "description": "Retrieves and constructs home timelines for users."
+    },
+    {
+      "id": "compose_post",
+      "type": "service",
+      "stateful": false,
+      "description": "Coordinates post creation by assembling components and persisting the post."
+    },
+    {
+      "id": "user",
+      "type": "service",
+      "stateful": false,
+      "description": "Manages user registration, authentication, and profile information."
+    },
+    {
+      "id": "social_graph",
+      "type": "service",
+      "stateful": false,
+      "description": "Manages unidirectional follow and unfollow relationships between users."
+    },
+    {
+      "id": "search",
+      "type": "service",
+      "stateful": false,
+      "description": "Executes search queries across users and posts."
+    },
+    {
+      "id": "post_storage",
+      "type": "service",
+      "stateful": false,
+      "description": "Handles persistence and retrieval of post content."
+    },
+    {
+      "id": "user_timeline",
+      "type": "service",
+      "stateful": false,
+      "description": "Manages and retrieves individual user post timelines."
+    },
+    {
+      "id": "write_home_timeline",
+      "type": "service",
+      "stateful": false,
+      "description": "Asynchronously fans out new posts to followers' home timelines."
+    },
+    {
+      "id": "rabbitmq",
+      "type": "queue",
+      "stateful": true,
+      "description": "Message broker queuing post creation events for timeline fanout."
+    },
+    {
+      "id": "memcached_user",
+      "type": "cache",
+      "stateful": true,
+      "description": "In-memory cache for user profile data."
+    },
+    {
+      "id": "mongodb_user",
+      "type": "datastore",
+      "stateful": true,
+      "description": "Persistent document store for user profiles and credentials."
+    },
+    {
+      "id": "memcached_post",
+      "type": "cache",
+      "stateful": true,
+      "description": "In-memory cache for post contents."
+    },
+    {
+      "id": "mongodb_post",
+      "type": "datastore",
+      "stateful": true,
+      "description": "Persistent document store for posts."
+    },
+    {
+      "id": "index_0",
+      "type": "datastore",
+      "stateful": true,
+      "description": "Search index shard 0 for post text and search indexing."
+    },
+    {
+      "id": "index_1",
+      "type": "datastore",
+      "stateful": true,
+      "description": "Search index shard 1 for post text and search indexing."
+    },
+    {
+      "id": "index_n",
+      "type": "datastore",
+      "stateful": true,
+      "description": "Search index shard n for post text and search indexing."
+    },
+    {
+      "id": "redis_user_timeline",
+      "type": "cache",
+      "stateful": true,
+      "description": "In-memory cache for user timelines."
+    },
+    {
+      "id": "mongodb_user_timeline",
+      "type": "datastore",
+      "stateful": true,
+      "description": "Persistent storage for user timelines."
+    },
+    {
+      "id": "redis_home_timeline",
+      "type": "cache",
+      "stateful": true,
+      "description": "In-memory storage for home timelines."
+    },
+    {
+      "id": "memcached_social_graph",
+      "type": "cache",
+      "stateful": true,
+      "description": "In-memory cache for user follower and followee relationships."
+    },
+    {
+      "id": "mongodb_social_graph",
+      "type": "datastore",
+      "stateful": true,
+      "description": "Persistent database for social graph relationships."
+    },
+    {
+      "id": "memcached_media",
+      "type": "cache",
+      "stateful": true,
+      "description": "In-memory cache for media metadata and files."
+    },
+    {
+      "id": "mongodb_media",
+      "type": "datastore",
+      "stateful": true,
+      "description": "Persistent storage for media objects."
+    }
+  ],
+  "dependencies": [
+    {
+      "source": "load_balancer",
+      "target": "media_frontend",
+      "evidence": "explicit",
+      "reason": "Diagram displays direct arrow from Load Balancer to Media Frontend."
+    },
+    {
+      "source": "load_balancer",
+      "target": "nginx",
+      "evidence": "explicit",
+      "reason": "Diagram displays direct arrow from Load Balancer to NGINX."
+    },
+    {
+      "source": "media_frontend",
+      "target": "media",
+      "evidence": "explicit",
+      "reason": "Diagram displays direct arrow from Media Frontend to Media."
+    },
+    {
+      "source": "nginx",
+      "target": "read_home_timeline",
+      "evidence": "explicit",
+      "reason": "Diagram shows arrow from NGINX to Read Home Timeline."
+    },
+    {
+      "source": "nginx",
+      "target": "unique_id",
+      "evidence": "explicit",
+      "reason": "Diagram shows arrow from NGINX to Unique ID."
+    },
+    {
+      "source": "nginx",
+      "target": "media",
+      "evidence": "explicit",
+      "reason": "Diagram shows arrow from NGINX to Media."
+    },
+    {
+      "source": "nginx",
+      "target": "text",
+      "evidence": "explicit",
+      "reason": "Diagram shows arrow from NGINX to Text."
+    },
+    {
+      "source": "nginx",
+      "target": "user_tag",
+      "evidence": "explicit",
+      "reason": "Diagram shows arrow from NGINX to User Tag."
+    },
+    {
+      "source": "nginx",
+      "target": "user",
+      "evidence": "explicit",
+      "reason": "Diagram shows arrow from NGINX to User."
+    },
+    {
+      "source": "nginx",
+      "target": "recommender",
+      "evidence": "explicit",
+      "reason": "Diagram shows arrow from NGINX to Recommender."
+    },
+    {
+      "source": "nginx",
+      "target": "user_timeline",
+      "evidence": "explicit",
+      "reason": "Diagram shows arrow from NGINX to User Timeline."
+    },
+    {
+      "source": "text",
+      "target": "url_shorten",
+      "evidence": "explicit",
+      "reason": "Diagram shows arrow from Text to URL Shorten."
+    },
+    {
+      "source": "text",
+      "target": "user_tag",
+      "evidence": "explicit",
+      "reason": "Diagram shows arrow from Text to User Tag."
+    },
+    {
+      "source": "text",
+      "target": "compose_post",
+      "evidence": "explicit",
+      "reason": "Diagram shows arrow from Text to Compose Post."
+    },
+    {
+      "source": "unique_id",
+      "target": "compose_post",
+      "evidence": "explicit",
+      "reason": "Diagram shows arrow from Unique ID to Compose Post."
+    },
+    {
+      "source": "url_shorten",
+      "target": "compose_post",
+      "evidence": "explicit",
+      "reason": "Diagram shows arrow from URL Shorten to Compose Post."
+    },
+    {
+      "source": "media",
+      "target": "compose_post",
+      "evidence": "explicit",
+      "reason": "Diagram shows arrow from Media to Compose Post."
+    },
+    {
+      "source": "user_tag",
+      "target": "compose_post",
+      "evidence": "explicit",
+      "reason": "Diagram shows arrow from User Tag to Compose Post."
+    },
+    {
+      "source": "user",
+      "target": "compose_post",
+      "evidence": "explicit",
+      "reason": "Diagram shows arrow from User to Compose Post."
+    },
+    {
+      "source": "compose_post",
+      "target": "post_storage",
+      "evidence": "explicit",
+      "reason": "Diagram shows arrow from Compose Post to Post Storage."
+    },
+    {
+      "source": "compose_post",
+      "target": "user_timeline",
+      "evidence": "explicit",
+      "reason": "Diagram shows arrow from Compose Post to User Timeline."
+    },
+    {
+      "source": "compose_post",
+      "target": "rabbitmq",
+      "evidence": "explicit",
+      "reason": "Diagram shows arrow from Compose Post to RabbitMQ."
+    },
+    {
+      "source": "write_home_timeline",
+      "target": "rabbitmq",
+      "evidence": "implied",
+      "reason": "Write Home Timeline consumes post events published to RabbitMQ."
+    },
+    {
+      "source": "write_home_timeline",
+      "target": "social_graph",
+      "evidence": "explicit",
+      "reason": "Diagram shows arrow from Write Home Timeline to Social Graph."
+    },
+    {
+      "source": "write_home_timeline",
+      "target": "redis_home_timeline",
+      "evidence": "explicit",
+      "reason": "Diagram shows arrow from Write Home Timeline to Home timeline storage Redis."
+    },
+    {
+      "source": "read_home_timeline",
+      "target": "post_storage",
+      "evidence": "explicit",
+      "reason": "Diagram shows arrow from Read Home Timeline to Post Storage."
+    },
+    {
+      "source": "read_home_timeline",
+      "target": "redis_home_timeline",
+      "evidence": "explicit",
+      "reason": "Diagram shows arrow from Read Home Timeline to Home timeline storage Redis."
+    },
+    {
+      "source": "read_home_timeline",
+      "target": "search",
+      "evidence": "explicit",
+      "reason": "Diagram shows arrow connecting Read Home Timeline to Search."
+    },
+    {
+      "source": "user_timeline",
+      "target": "post_storage",
+      "evidence": "explicit",
+      "reason": "Diagram shows arrow from User Timeline to Post Storage."
+    },
+    {
+      "source": "user_timeline",
+      "target": "redis_user_timeline",
+      "evidence": "explicit",
+      "reason": "Diagram shows arrow from User Timeline to User timeline storage Redis."
+    },
+    {
+      "source": "redis_user_timeline",
+      "target": "mongodb_user_timeline",
+      "evidence": "explicit",
+      "reason": "Diagram shows arrow from User timeline Redis to MongoDB."
+    },
+    {
+      "source": "recommender",
+      "target": "user",
+      "evidence": "explicit",
+      "reason": "Diagram shows arrow from Recommender to User."
+    },
+    {
+      "source": "recommender",
+      "target": "social_graph",
+      "evidence": "explicit",
+      "reason": "Diagram shows arrow from Recommender to Social Graph."
+    },
+    {
+      "source": "social_graph",
+      "target": "user",
+      "evidence": "explicit",
+      "reason": "Diagram shows arrow from Social Graph to User."
+    },
+    {
+      "source": "user",
+      "target": "memcached_user",
+      "evidence": "explicit",
+      "reason": "Diagram shows arrow from User to User storage Memcached."
+    },
+    {
+      "source": "user",
+      "target": "mongodb_user",
+      "evidence": "explicit",
+      "reason": "Diagram shows arrow from User to User storage MongoDB."
+    },
+    {
+      "source": "post_storage",
+      "target": "memcached_post",
+      "evidence": "explicit",
+      "reason": "Diagram shows arrow from Post Storage to Post storage Memcached."
+    },
+    {
+      "source": "post_storage",
+      "target": "mongodb_post",
+      "evidence": "explicit",
+      "reason": "Diagram shows arrow from Post Storage to Post storage MongoDB."
+    },
+    {
+      "source": "search",
+      "target": "memcached_user",
+      "evidence": "explicit",
+      "reason": "Diagram shows arrow from Search to User storage Memcached."
+    },
+    {
+      "source": "search",
+      "target": "memcached_post",
+      "evidence": "explicit",
+      "reason": "Diagram shows arrow from Search to Post storage Memcached."
+    },
+    {
+      "source": "search",
+      "target": "index_0",
+      "evidence": "explicit",
+      "reason": "Diagram shows arrow from Search to Index_0."
+    },
+    {
+      "source": "search",
+      "target": "index_1",
+      "evidence": "explicit",
+      "reason": "Diagram shows arrow from Search to Index_1."
+    },
+    {
+      "source": "search",
+      "target": "index_n",
+      "evidence": "explicit",
+      "reason": "Diagram shows arrow from Search to Index_n."
+    },
+    {
+      "source": "index_0",
+      "target": "mongodb_post",
+      "evidence": "explicit",
+      "reason": "Diagram shows arrow from Index_0 to Post storage MongoDB."
+    },
+    {
+      "source": "index_1",
+      "target": "mongodb_post",
+      "evidence": "explicit",
+      "reason": "Diagram shows arrow from Index_1 to Post storage MongoDB."
+    },
+    {
+      "source": "index_n",
+      "target": "mongodb_post",
+      "evidence": "explicit",
+      "reason": "Diagram shows arrow from Index_n to Post storage MongoDB."
+    },
+    {
+      "source": "social_graph",
+      "target": "memcached_social_graph",
+      "evidence": "explicit",
+      "reason": "Diagram shows arrow from Social Graph to Social graph storage Memcached."
+    },
+    {
+      "source": "social_graph",
+      "target": "mongodb_social_graph",
+      "evidence": "explicit",
+      "reason": "Diagram shows arrow from Social Graph to Social graph storage MongoDB."
+    },
+    {
+      "source": "media",
+      "target": "memcached_media",
+      "evidence": "explicit",
+      "reason": "Diagram shows arrow from Media to Media storage Memcached."
+    },
+    {
+      "source": "media",
+      "target": "mongodb_media",
+      "evidence": "explicit",
+      "reason": "Diagram shows arrow from Media to Media storage MongoDB."
+    }
+  ],
+  "llm": "gemini-3.8-flash",
+  "prompt": "prompts/extraction_prompt.md v1",
+  "input": "data/docs/social_network.md",
+  "image": "data/docs/social_network_arch.png",
+  "attempts": 1
+}

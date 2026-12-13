@@ -1,0 +1,30 @@
+{
+  "reference_nodes": 21,
+  "remaining_nodes": 19,
+  "node_coverage": 0.9047619047619048,
+  "missing_nodes": [
+    "flagd-ui",
+    "image-provider"
+  ],
+  "removed_hard_edges": 2,
+  "shared_node_spearman": 0.9999999999999999,
+  "mean_absolute_difference": 0.01578947368421052,
+  "fixed_denominator_mae": 0.0,
+  "top5_jaccard": 1.0,
+  "missing_node_effects": {
+    "flagd-ui": {
+      "structural_impact": 0.1,
+      "failed_journeys": [
+        "flag_admin_ui"
+      ],
+      "observed_impact": 0.08333333333333333
+    },
+    "image-provider": {
+      "structural_impact": 0.1,
+      "failed_journeys": [
+        "product_image"
+      ],
+      "observed_impact": 0.08333333333333333
+    }
+  }
+}

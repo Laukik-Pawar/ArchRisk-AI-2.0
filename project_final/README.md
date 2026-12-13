@@ -225,3 +225,32 @@ validation_log.md           test inputs, expected vs actual, fixes
 ## Completed Gemini extraction comparison
 
 Gemini `gemini-3.8-flash` completed three validated runs each on Bank of Anthos and Social Network, using the original extraction prompt. Bank of Anthos edge F1 was 1.000 in every run; Social Network edge F1 was 0.024, 0.025 and 0.453 (mean 0.167, sample SD 0.247). Social Network mean precision was 0.149 and recall 0.192; pairwise edge Jaccard was 0.155. Claude mean edge F1 on these systems was 1.00 and approximately 0.42, respectively. Naming mismatches (e.g. `compose_post` versus `compose-post-service`) contribute to the strict matching errors alongside diagram/deployment discrepancies. These are conditional results for validated extractions; API and schema failures required retries and were not counted as scored runs. No alias-aware re-scoring has been performed. See `project_final/results/gemini_runs_more.json` from the repository root.
+
+## Missing-node and dependency sensitivity (Astronomy Shop)
+
+The original midterm extraction recovered 19 of 21 reference nodes (90.48% coverage) and 28 of 37 edges (precision 1.000, recall 0.757, F1 0.862). Seven of the nine omitted edges involved flagd; the other two targeted flagd-ui and image-provider. No invented edges were found under the existing canonical-name mapping.
+
+Using the final hard-edge impact definition, we compared the complete reference, its induced subgraph after removing the two omitted nodes, and the original extraction. All shared-node comparisons use the same 19 components.
+
+| Metric | Full reference | Reduced reference | Original extraction |
+|---|---:|---:|---:|
+| Shared-node Spearman vs reference | 1.000 | 1.000 | 0.979 |
+| MAE vs reference | 0 | 0.01579 | 0.02047 |
+| MAE with fixed denominator of 20 | 0 | 0 | 0.00526 |
+| Tie-aware top-five Jaccard | 1.000 | 1.000 | 1.000 |
+| Spearman vs observed failures (19 nodes) | 0.530 | 0.530 | 0.488 |
+
+Removing the two nodes alone preserved all remaining hard-edge ancestor counts. Changing the denominator from 20 to 18 inflated nonzero scores by 11.11% relative; the fixed-denominator error was zero. The original extraction introduced additional reachability error. The 0.979 result uses the final hard-edge definition and is not an exact reproduction of the earlier midterm ranking metric.
+
+Both omitted nodes had structural impact 0.10 and each caused one of 12 tested journeys to fail (observed impact 0.0833): flagd-ui affected flag administration and image-provider affected product image retrieval. The complete reference's correlation with observed impact across all 21 nodes was 0.556. Perfect shared-node ranking therefore does not establish complete coverage or functional validity. Observed impact measures the tested journeys, not production outage probability.
+
+
+Reproduce from project_final with the original midterm repository cloned alongside it as ../midterm_research:
+
+```powershell
+python src/missing_node_analysis.py
+python src/midterm_comparison.py
+python src/plot_missing_nodes.py
+```
+
+Evidence: [comparison results](results/final/midterm_comparison.json), [component-level CSV](results/final/midterm_comparison.csv).

@@ -1,6 +1,59 @@
 # ArchRisk-AI 2.0
 
-LLM-assisted architecture extraction, knowledge graphs and graph learning for system integration risk assessment. EM 626 research project.
+**Which services matter most when a distributed system fails, and can we identify them from its architecture before running failure experiments?**
+
+An engineering research project for EM 626 at Stevens Institute of Technology.
+
+## The problem
+
+A microservice may have few direct callers but still sit on the critical path of several user journeys. Architecture documents can also disagree with deployed dependencies. A risk ranking based on an incomplete graph can therefore look convincing while missing a consequential failure.
+
+This project investigates whether evidence-backed dependency extraction and graph learning can help prioritize components for reliability review. It is a research prototype, not a production outage predictor.
+
+## How the system works
+
+```mermaid
+flowchart LR
+    A[Architecture documents] --> B[LLM extraction]
+    B --> C[Schema-validated dependency graph]
+    C --> D[Structural impact and graph models]
+    D --> E[Component risk ranking]
+    E --> F[Evidence-backed design advice]
+    G[Deployment configs and source code] --> H[Reference dependency graph]
+    H --> I[Extraction and ranking evaluation]
+    C --> I
+    D --> I
+    J[Docker fault injection] --> K[Observed user-journey failures]
+    K --> I
+```
+
+## Engineering decisions
+
+| Challenge | Approach |
+|---|---|
+| LLM-generated graphs may omit or invent dependencies | Validate structured extraction and compare it with reference graphs built from deployment configs and source code. |
+| Direct dependency count can miss transitive exposure | Compare simple heuristics, a random forest and graph models including GCN, GIN and GraphGPS. |
+| A model evaluated on the same architecture may not generalize | Use leave-one-system-out evaluation across five benchmark architectures and five seeds. |
+| Simulated structural impact is not the same as actual user impact | Compare rankings with Docker fault experiments and observed failures across 12 user journeys. |
+| Generated recommendations can overstate the evidence | Use numbered evidence and deterministic citation/claim-field checks; semantic correctness is not guaranteed. |
+
+## What the experiments established
+
+| Result | Interpretation |
+|---|---|
+| 91 components and 129 reference dependencies across five architectures | Benchmark scope for structural-risk evaluation. Four systems were used for LLM extraction. |
+| GraphGPS mean Spearman 0.857 | Ranked simulated structural impact well on held-out benchmark systems. |
+| 21 component outages and nine feature-flag scenarios in Astronomy Shop | Bounded real fault-injection evidence covering 12 user journeys. |
+| Hard-edge simulation Spearman 0.556; GraphGPS 0.435 against observed journey impact | GraphGPS did **not** outperform the simpler hard-edge method on this observed-failure target. |
+| 82 tests passed; five skipped | Reported local verification, not a fresh CI run. |
+
+**Key lesson:** Strong correlation with a simulated graph target does not establish strong correlation with real functional impact. Dependency semantics, missing edges and user journeys matter. The project preserves negative results so the distinction is visible.
+
+See the [final empirical findings](project_final/FINAL_FINDINGS.md) for evidence and limitations.
+
+## Project status
+
+Research evaluation and saved fault evidence are available. The Streamlit interface is a local research demonstration; frontend runtime verification is pending. The dashboard displays saved fault experiments, rather than executing them live. Independent human SME review and arbitrary repository scanning are outside scope.
 
 ## Interactive dashboard
 
